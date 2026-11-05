@@ -120,7 +120,7 @@ const useGoogleReviews = (placeId: string) => {
             author_name: attribution?.displayName || rev.author_name || 'Client Google',
             profile_photo_url:
               attribution?.photoURI || attribution?.photoUri || rev.profile_photo_url || '',
-            rating: typeof rev.rating === 'number' ? rev.rating : 5,
+            rating: typeof rev.rating === 'number' ? rev.rating : 0,
             relative_time_description:
               rev.relativePublishTimeDescription || rev.relative_time_description || '',
             text: typeof rev.text === 'string' ? rev.text : rev.text?.text || '',
