@@ -8,94 +8,86 @@ const Footer = () => {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-ink-deep border-t border-ink-border text-steel">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Coloana 1 - Despre */}
+    <footer className="border-t border-white/[0.08] bg-ink-deep text-steel">
+      <div className="mx-auto max-w-7xl px-4 pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-14 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1fr_0.8fr] lg:gap-12">
+          {/* About */}
           <div className="space-y-4">
-            <Link to="/" className="inline-block">
-              <img 
-                src={awdLogo} 
-                alt="AWD Auto Logo" 
-                className="h-10 md:h-12 w-auto object-contain"
+            <Link to="/" className="inline-block rounded-md" aria-label="AWD Auto, pagina principală">
+              <img
+                src={awdLogo}
+                alt="AWD Auto Logo"
+                className="h-12 w-auto object-contain md:h-14"
               />
             </Link>
-            <p className="text-steel text-sm leading-relaxed">
+            <p className="max-w-xs text-[13.5px] leading-relaxed text-ink-muted">
               AWD Auto - Partenerul tău de încredere pentru achiziționarea mașinii perfecte. Calitate, transparență și servicii premium în Cluj-Napoca.
             </p>
-            <div className="pt-2 text-xs text-steel/80 space-y-1">
-              <p className="text-white font-medium">AWD Auto Trade SRL</p>
+            <div className="space-y-1 pt-1 text-[11.5px] leading-relaxed text-steel">
+              <p className="font-semibold text-white">AWD Auto Trade SRL</p>
               <p>Sediul social: Cluj-Napoca, Str. Beclean Nr. 3, Ap. 1</p>
               <p>J12/306/2022</p>
               <p>CUI: RO45508352</p>
             </div>
           </div>
 
-          {/* Coloana 2 - Linkuri Rapide */}
-          <div className="space-y-4">
-            <h3 className="text-xs uppercase tracking-wider font-bold text-gold">Link-uri Utile</h3>
-            <nav className="flex flex-col space-y-2.5">
-              <Link to="/" className="text-steel hover:text-white transition-colors text-sm">
+          {/* Quick links */}
+          <div>
+            <h3 className="text-[10.5px] font-semibold uppercase tracking-[0.17em] text-gold">Link-uri Utile</h3>
+            <nav className="mt-5 flex flex-col space-y-2.5" aria-label="Link-uri utile">
+              <Link to="/" className="text-[13.5px] text-ink-muted transition-colors hover:text-white">
                 Acasă
               </Link>
-              <Link to="/masini-disponibile" className="text-steel hover:text-white transition-colors text-sm">
+              <Link to="/masini-disponibile" className="text-[13.5px] text-ink-muted transition-colors hover:text-white">
                 Mașini Disponibile
               </Link>
-              <Link to="/masini-la-comanda" className="text-steel hover:text-white transition-colors text-sm">
+              <Link to="/masini-la-comanda" className="text-[13.5px] text-ink-muted transition-colors hover:text-white">
                 Mașini la Comandă
               </Link>
-              <Link to="/finantare" className="text-steel hover:text-white transition-colors text-sm">
+              <Link to="/finantare" className="text-[13.5px] text-ink-muted transition-colors hover:text-white">
                 Finanțare
               </Link>
-              <Link to="/beneficii-si-garantie" className="text-steel hover:text-white transition-colors text-sm">
+              <Link to="/beneficii-si-garantie" className="text-[13.5px] text-ink-muted transition-colors hover:text-white">
                 Beneficii & Garanție
               </Link>
-              <Link to="/despre-noi" className="text-steel hover:text-white transition-colors text-sm">
+              <Link to="/despre-noi" className="text-[13.5px] text-ink-muted transition-colors hover:text-white">
                 Despre Noi
               </Link>
-              <Link to="/contact" className="text-steel hover:text-white transition-colors text-sm">
+              <Link to="/contact" className="text-[13.5px] text-ink-muted transition-colors hover:text-white">
                 Contact
               </Link>
             </nav>
           </div>
 
-          {/* Coloana 3 - Contact și Program */}
-          <div className="space-y-4">
-            <h3 className="text-xs uppercase tracking-wider font-bold text-gold">Contact și Program</h3>
-            <div className="space-y-3">
-              <a href="tel:0752228593" className="flex items-center space-x-3 group">
-                <div className="p-1.5 rounded-md bg-gold/10 text-gold group-hover:bg-gold/20 transition-colors">
-                  <Phone className="h-4 w-4" />
-                </div>
-                <span className="text-steel group-hover:text-white text-sm transition-colors">
+          {/* Contact */}
+          <div>
+            <h3 className="text-[10.5px] font-semibold uppercase tracking-[0.17em] text-gold">Contact și Program</h3>
+            <div className="mt-5 space-y-3.5">
+              <a href="tel:0752228593" className="group flex min-h-6 items-start gap-3">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <span className="text-[13.5px] text-ink-muted transition-colors group-hover:text-white">
                   0752 228 593
                 </span>
               </a>
-              <a href="tel:0752575616" className="flex items-center space-x-3 group">
-                <div className="p-1.5 rounded-md bg-gold/10 text-gold group-hover:bg-gold/20 transition-colors">
-                  <Phone className="h-4 w-4" />
-                </div>
-                <span className="text-steel group-hover:text-white text-sm transition-colors">
+              <a href="tel:0752575616" className="group flex min-h-6 items-start gap-3">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <span className="text-[13.5px] text-ink-muted transition-colors group-hover:text-white">
                   0752 575 616
                 </span>
               </a>
-              <div className="flex items-center space-x-3">
-                <div className="p-1.5 rounded-md bg-gold/10 text-gold">
-                  <MapPin className="h-4 w-4" />
-                </div>
-                <span className="text-steel text-sm">
+              <div className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <span className="text-[13.5px] leading-relaxed text-ink-muted">
                   Strada Plevnei 117, Cluj-Napoca, 400394
                 </span>
               </div>
-              <a href="mailto:contact@awdauto.ro" className="flex items-center space-x-3 group">
-                <div className="p-1.5 rounded-md bg-gold/10 text-gold group-hover:bg-gold/20 transition-colors">
-                  <Mail className="h-4 w-4" />
-                </div>
-                <span className="text-steel group-hover:text-white text-sm transition-colors">
+              <a href="mailto:contact@awdauto.ro" className="group flex min-h-6 items-start gap-3">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <span className="text-[13.5px] text-ink-muted transition-colors group-hover:text-white">
                   contact@awdauto.ro
                 </span>
               </a>
-              <div className="pt-2 text-xs text-steel/80 space-y-1 border-t border-ink-border">
+              <div className="space-y-1 border-t border-white/[0.08] pt-3.5 text-[11.5px] leading-relaxed text-steel">
                 <p>Luni - Vineri: 09:00 - 18:00</p>
                 <p>Sâmbătă: 09:00 - 14:00</p>
                 <p>Duminică: Închis</p>
@@ -103,38 +95,38 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Coloana 4 - Juridic și Social Media */}
-          <div className="space-y-4">
-            <h3 className="text-xs uppercase tracking-wider font-bold text-gold">Legal și Social</h3>
-            <div className="flex flex-col space-y-2.5">
-              <Link to="/termeni-conditii" className="text-steel hover:text-white transition-colors text-sm">
+          {/* Legal and social */}
+          <div>
+            <h3 className="text-[10.5px] font-semibold uppercase tracking-[0.17em] text-gold">Legal și Social</h3>
+            <div className="mt-5 flex flex-col space-y-2.5">
+              <Link to="/termeni-conditii" className="text-[13.5px] text-ink-muted transition-colors hover:text-white">
                 Termeni și Condiții
               </Link>
-              <Link to="/politica-confidentialitate" className="text-steel hover:text-white transition-colors text-sm">
+              <Link to="/politica-confidentialitate" className="text-[13.5px] text-ink-muted transition-colors hover:text-white">
                 Politica de Confidențialitate
               </Link>
-              <a 
-                href="https://anpc.ro/" 
-                target="_blank" 
+              <a
+                href="https://anpc.ro/"
+                target="_blank"
                 rel="noopener noreferrer"
-                className="text-steel hover:text-white transition-colors text-sm"
+                className="text-[13.5px] leading-relaxed text-ink-muted transition-colors hover:text-white"
               >
                 Soluționarea litigiilor (ANPC)
               </a>
             </div>
-            <div className="flex space-x-3 pt-3">
-              <a 
-                href="https://www.facebook.com/profile.php?id=100063581410840" 
-                className="p-2.5 rounded-lg border border-ink-border bg-ink-raised text-steel hover:text-gold hover:border-gold/40 transition-colors"
+            <div className="mt-5 flex gap-2.5">
+              <a
+                href="https://www.facebook.com/profile.php?id=100063581410840"
+                className="grid h-11 w-11 place-items-center rounded-lg border border-white/[0.09] bg-white/[0.03] text-steel transition-colors hover:border-gold/40 hover:text-gold"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook AWD Auto"
               >
                 <Facebook className="h-4 w-4" />
               </a>
-              <a 
-                href="#" 
-                className="p-2.5 rounded-lg border border-ink-border bg-ink-raised text-steel hover:text-gold hover:border-gold/40 transition-colors"
+              <a
+                href="#"
+                className="grid h-11 w-11 place-items-center rounded-lg border border-white/[0.09] bg-white/[0.03] text-steel transition-colors hover:border-gold/40 hover:text-gold"
                 aria-label="Instagram AWD Auto"
               >
                 <Instagram className="h-4 w-4" />
@@ -143,18 +135,24 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Linia de Copyright și Credit */}
-        <div className="mt-12 pt-8 border-t border-ink-border text-center">
-          <p className="text-xs text-steel">
-            © {currentYear} AWD Auto. Toate drepturile rezervate.
+        {/* Copyright */}
+        <div className="mt-12 flex flex-col gap-2 border-t border-white/[0.08] pt-7 text-[11px] text-steel sm:flex-row sm:items-center sm:justify-between">
+          <p>© {currentYear} AWD Auto. Toate drepturile rezervate.</p>
+          <p>
+            Dezvoltat de{" "}
+            <a
+              href="https://prezentareauto.maximfrancesco.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-white transition-colors hover:text-gold"
+            >
+              Maxim Francesco
+            </a>
+            <span className="mx-1.5 text-steel/40">|</span>
+            <a href="tel:+40783117797" className="font-medium text-white transition-colors hover:text-gold">
+              +40783117797
+            </a>
           </p>
-          <div className="text-[11px] text-steel/70 mt-2">
-            <p>
-              Dezvoltat de <a href="https://prezentareauto.maximfrancesco.com/" target="_blank" rel="noopener noreferrer" className="font-medium text-white hover:text-gold transition-colors">Maxim Francesco</a>
-              <span className="mx-2">|</span>
-              <a href="tel:+40783117797" className="font-medium text-white hover:text-gold transition-colors">+40783117797</a>
-            </p>
-          </div>
         </div>
       </div>
     </footer>

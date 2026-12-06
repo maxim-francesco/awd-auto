@@ -31,27 +31,32 @@ const CookieConsentModal = () => {
 
   // Otherwise, render the modal.
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-[1000]">
-      <div className="bg-[#1c1c1c] text-white p-8 rounded-xl shadow-lg max-w-md w-[90%] text-center border border-gray-700">
-        <h3 className="text-xl font-bold mb-4">
+    <div
+      className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cookie-consent-title"
+    >
+      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 bg-ink-deep p-6 text-center text-ink-foreground shadow-[0_24px_70px_-20px_rgba(0,0,0,0.75)] sm:p-8">
+        <h3 id="cookie-consent-title" className="text-xl font-bold leading-snug text-ink-foreground">
           Confidențialitatea ta este importantă pentru noi
         </h3>
-        <p className="text-sm text-gray-300 mb-6 leading-relaxed">
+        <p className="mt-3 text-sm leading-relaxed text-ink-muted">
           Acest site folosește cookie-uri pentru a îmbunătăți experiența. Prin acceptarea acestora, ne permiți să îți oferim un conținut mai relevant. Poți afla mai multe în{" "}
-          <Link to="/politica-confidentialitate" className="text-luxury-gold underline hover:text-luxury-gold-hover">
+          <Link to="/politica-confidentialitate" className="font-semibold text-gold underline underline-offset-2 hover:text-gold-soft">
             Politica noastră de Confidențialitate
           </Link>.
         </p>
-        <div className="flex flex-col sm:flex-row gap-4">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <button
             onClick={handleDecline}
-            className="w-full bg-[#333] hover:bg-[#444] text-white font-bold py-3 px-6 rounded-lg transition-colors"
+            className="min-h-[46px] w-full rounded-lg border border-white/15 bg-white/[0.04] px-6 text-sm font-bold text-ink-foreground transition-colors hover:border-white/25 hover:bg-white/[0.08]"
           >
             Refuză
           </button>
           <button
             onClick={handleAccept}
-            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold py-3 px-6 rounded-lg transition-colors"
+            className="btn-gold min-h-[46px] w-full rounded-lg px-6 text-sm font-bold text-ink"
           >
             Acceptă
           </button>

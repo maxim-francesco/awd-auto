@@ -11,26 +11,26 @@ const TermeniConditii = () => {
 
   return (
     <Layout>
-      {/* Dark Page Hero */}
-      <section className="relative bg-ink-deep border-b border-ink-border py-14 md:py-20 overflow-hidden">
-        <div className="absolute inset-0 bg-hero-fade pointer-events-none opacity-40" />
-        <Container className="relative z-10 text-center">
-          <span className="eyebrow mb-3">Informații Juridice</span>
-          <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4 max-w-4xl mx-auto">
-            Termeni și Condiții
-          </h1>
-          <p className="text-sm md:text-base text-steel">
-            Ultima actualizare: {currentDate}
-          </p>
+      {/* Compact dark editorial intro */}
+      <section className="relative overflow-hidden border-b border-white/[0.08] bg-ink-deep text-ink-foreground">
+        <Container>
+          <div className="max-w-3xl py-10 sm:py-12 lg:py-14">
+            <h1 className="text-[2rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-ink-foreground sm:text-4xl lg:text-[2.65rem]">
+              Termeni și Condiții
+            </h1>
+            <p className="mt-3 text-sm text-ink-muted">
+              Ultima actualizare: {currentDate}
+            </p>
+          </div>
         </Container>
       </section>
 
-      {/* Light Content Section */}
-      <section className="bg-background py-12 md:py-20">
+      {/* Light legal surface */}
+      <section className="bg-background py-10 text-foreground md:py-14">
         <Container className="max-w-4xl">
           <AnimatedSection>
-            <div className="bg-card border border-border rounded-2xl p-6 md:p-12 shadow-card">
-              <div className="prose prose-neutral max-w-none text-muted-foreground prose-headings:text-foreground prose-h2:text-xl prose-h2:font-bold prose-h2:mt-8 prose-h2:mb-4 prose-h3:text-foreground prose-strong:text-foreground prose-a:text-gold hover:prose-a:underline">
+            <div className="rounded-2xl border border-[#E4E1D8] bg-white p-5 sm:p-8 md:p-10">
+              <div className="prose prose-neutral max-w-none text-[14px] leading-[1.8] text-muted-foreground prose-headings:text-foreground prose-headings:tracking-[-0.02em] prose-h2:text-xl prose-h2:font-bold prose-h2:mt-8 prose-h2:mb-3 prose-h3:text-foreground prose-strong:text-foreground prose-ul:my-3 prose-li:my-1 prose-a:font-semibold prose-a:text-gold-contrast hover:prose-a:underline">
                 
                 <h2>1. Introducere și Datele Companiei</h2>
                 <p>

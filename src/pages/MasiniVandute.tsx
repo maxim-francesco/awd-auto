@@ -2,7 +2,6 @@
 
 import Layout from "@/components/layout/Layout"
 import Container from "@/components/ui/Container"
-import { AnimatedSection } from "@/components/ui/animated-section"
 import useSoldListings from "@/hooks/useSoldListings"
 import CarCard from "@/components/CarCard"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -13,48 +12,46 @@ const MasiniVandute = () => {
 
   return (
     <Layout>
-      {/* Page Hero - Auto Mivrus Style */}
-      <section className="bg-ink-deep border-b border-ink-border text-ink-foreground py-16 lg:py-20">
+      {/* Compact dark editorial intro */}
+      <section className="border-b border-white/[0.08] bg-ink-deep text-ink-foreground">
         <Container>
-          <div className="max-w-3xl">
-            <p className="eyebrow text-gold mb-3">Portofoliu</p>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink-foreground">
+          <div className="mx-auto max-w-3xl py-10 text-center sm:py-12 lg:py-14">
+            <h1 className="text-[2rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-ink-foreground sm:text-4xl lg:text-[2.65rem]">
               Mașini Vândute
             </h1>
-            <p className="mt-3 text-base sm:text-lg text-ink-muted">
-              Descoperă vehiculele livrate cu succes de echipa AWD Auto către clienții noștri.
-            </p>
           </div>
         </Container>
       </section>
 
-      {/* Grid Content - Warm Light Surface */}
-      <section className="py-12 lg:py-16 bg-background text-foreground">
+      {/* Dark photographic portfolio */}
+      <section className="bg-ink-deep py-10 text-ink-foreground lg:py-14">
         <Container>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {loading ? (
               [...Array(8)].map((_, index) => (
-                <div key={index} className="overflow-hidden rounded-xl border border-border bg-card shadow-card">
-                  <Skeleton className="aspect-[3/2] w-full rounded-t-xl bg-muted" />
-                  <div className="p-5 space-y-4">
-                    <Skeleton className="h-6 w-3/4 bg-muted" />
-                    <Skeleton className="h-4 w-1/2 bg-muted" />
-                    <Skeleton className="h-8 w-1/3 bg-muted" />
-                    <Skeleton className="h-11 w-full rounded-xl bg-muted" />
+                <div key={index} className="overflow-hidden rounded-2xl border border-white/[0.09] bg-[#141619]">
+                  <Skeleton className="aspect-[16/10] w-full bg-white/[0.06]" />
+                  <div className="space-y-4 p-5">
+                    <Skeleton className="h-5 w-4/5 bg-white/[0.08]" />
+                    <Skeleton className="h-4 w-3/5 bg-white/[0.08]" />
+                    <Skeleton className="h-9 w-1/2 bg-white/[0.08]" />
+                    <Skeleton className="h-3 w-2/5 bg-white/[0.08]" />
                   </div>
                 </div>
               ))
             ) : error ? (
-              <div className="col-span-full text-center text-red-600 bg-red-50 p-6 rounded-xl border border-red-200">
-                <AlertCircle className="mx-auto h-12 w-12 mb-4" />
-                <h3 className="text-xl font-bold">Eroare la încărcare</h3>
-                <p className="mt-1 text-sm text-red-700">Nu am putut prelua mașinile vândute. Te rugăm să încerci din nou mai târziu.</p>
+              <div className="col-span-full rounded-2xl border border-red-800/40 bg-red-950/30 p-8 text-center text-red-300">
+                <AlertCircle className="mx-auto mb-3 h-9 w-9" />
+                <h3 className="text-lg font-bold">Eroare la încărcare</h3>
+                <p className="mt-1 text-sm">Nu am putut prelua mașinile vândute. Te rugăm să încerci din nou mai târziu.</p>
               </div>
             ) : soldListings.length > 0 ? (
-              soldListings.map(listing => <CarCard key={listing.id} listing={{...listing, status: 'SOLD'}} />)
+              soldListings.map(listing => (
+                <CarCard key={listing.id} listing={{...listing, status: 'SOLD'}} tone="dark" />
+              ))
             ) : (
-              <div className="col-span-full text-center p-8 border border-dashed border-border bg-card rounded-xl">
-                <p className="text-lg text-muted-foreground">
+              <div className="col-span-full rounded-2xl border border-dashed border-white/[0.12] bg-white/[0.03] p-8 text-center">
+                <p className="text-base text-ink-muted">
                   Nu sunt mașini vândute de afișat momentan.
                 </p>
               </div>

@@ -1,15 +1,14 @@
 import Layout from "@/components/layout/Layout"
-import { Button } from "@/components/ui/luxury-button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Search, ListChecks, Truck, MessageSquare } from "lucide-react"
 import { AnimatedSection, StaggeredGrid, StaggeredItem } from "@/components/ui/animated-section"
 import { useState } from "react"
 import { Checkbox } from "@/components/ui/checkbox"
 import Container from "@/components/ui/Container"
 import { toast } from "sonner"
+import { API_BASE_URL, BUSINESS_ID } from "@/config/apiConfig"
 
 const MasiniLaComanda = () => {
   const [isGdprChecked, setIsGdprChecked] = useState(false);
@@ -24,15 +23,38 @@ const MasiniLaComanda = () => {
     if (!isGdprChecked) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/public/contact`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          businessId: BUSINESS_ID,
+          name,
+          email,
+          phone,
+          message,
+          type: "ORDER",
+        }),
+      });
+
+      if (response.ok) {
+        toast.success("Mesajul a fost trimis. Te contactăm în curând.");
+        setName("");
+        setEmail("");
+        setPhone("");
+        setMessage("");
+        setIsGdprChecked(false);
+      } else {
+        toast.error("A apărut o eroare. Încearcă din nou sau sună-ne.");
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("A apărut o eroare. Încearcă din nou sau sună-ne.");
+    } finally {
       setIsSubmitting(false);
-      toast.info("Mod demonstrativ de previzualizare: formularul este funcțional, dar nicio solicitare reală nu a fost transmisă către server.");
-      setName("");
-      setEmail("");
-      setPhone("");
-      setMessage("");
-      setIsGdprChecked(false);
-    }, 600);
+    }
   };
 
   const steps = [
@@ -60,45 +82,44 @@ const MasiniLaComanda = () => {
 
   return (
     <Layout>
-      {/* Hero Section - Auto Mivrus Style */}
-      <section className="bg-ink-deep border-b border-ink-border text-ink-foreground py-20 lg:py-28 text-center">
+      {/* Compact dark editorial intro */}
+      <section className="border-b border-white/[0.08] bg-ink-deep text-ink-foreground">
         <Container>
-          <AnimatedSection className="max-w-4xl mx-auto">
-            <p className="eyebrow text-gold mb-3">La comandă</p>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-ink-foreground mb-6">
-              Nu găsești mașina dorită? <br/><span className="text-gold-gradient">O aducem noi pentru tine!</span>
+          <AnimatedSection className="max-w-3xl py-10 sm:py-12 lg:py-14">
+            <h1 className="text-[2rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-ink-foreground sm:text-4xl lg:text-[2.65rem]">
+              Nu găsești mașina dorită?{" "}
+              <span className="block text-gold-soft">O aducem noi pentru tine!</span>
             </h1>
-            <p className="text-base sm:text-xl text-ink-muted max-w-3xl mx-auto">
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
               Spune-ne ce cauți și echipa noastră se va ocupa de tot procesul, de la căutare și verificare, până la livrare direct la ușa ta.
             </p>
           </AnimatedSection>
         </Container>
       </section>
 
-      {/* How it Works Section - Warm Light Surface */}
-      <section className="py-16 lg:py-24 bg-background text-foreground">
+      {/* Process — warm light */}
+      <section className="bg-background py-12 text-foreground lg:py-16">
         <Container>
-          <AnimatedSection className="text-center mb-16">
-            <p className="eyebrow text-gold-contrast mb-3">Proces simplificat</p>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-4">
+          <AnimatedSection className="mb-8 max-w-2xl lg:mb-10">
+            <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-foreground sm:text-4xl">
               Cum Funcționează?
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-base sm:text-lg">
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
               Procesul nostru este simplu, transparent și conceput pentru a-ți oferi liniște și siguranță.
             </p>
           </AnimatedSection>
 
-          <StaggeredGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <StaggeredGrid className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {steps.map((step, index) => (
               <StaggeredItem key={index}>
-                <div className="h-full flex flex-col rounded-xl border border-border bg-card shadow-card p-6 sm:p-8 text-center transition-all duration-300 hover:-translate-y-1">
-                  <div className="grid h-16 w-16 place-items-center rounded-full border border-gold/30 bg-gold/10 text-gold mx-auto mb-6">
-                    <step.icon className="h-8 w-8" />
+                <div className="flex h-full flex-col rounded-2xl border border-[#E4E1D8] bg-white p-5 transition-colors duration-300 hover:border-gold/40 sm:p-6">
+                  <div className="grid h-11 w-11 place-items-center rounded-full border border-gold/25 bg-gold/10 text-gold-contrast">
+                    <step.icon className="h-5 w-5" />
                   </div>
-                  <h3 className="text-xl font-bold text-foreground mb-3">
+                  <h3 className="mt-4 text-[15px] font-bold leading-snug text-foreground sm:text-base">
                     {step.title}
                   </h3>
-                  <p className="text-muted-foreground leading-relaxed text-sm">
+                  <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground sm:text-[13px]">
                     {step.description}
                   </p>
                 </div>
@@ -108,84 +129,84 @@ const MasiniLaComanda = () => {
         </Container>
       </section>
 
-      {/* Contact Form Section - Deep Dark Section */}
-      <section className="py-16 lg:py-24 bg-ink border-t border-ink-border text-ink-foreground">
+      {/* White refined form surface */}
+      <section className="border-t border-border/70 bg-background py-12 text-foreground lg:py-16">
         <Container>
-          <div className="max-w-3xl mx-auto">
-            <div className="rounded-xl border border-ink-border bg-ink-raised shadow-card p-6 sm:p-10">
-              <div className="text-center mb-8">
-                <p className="eyebrow text-gold mb-2">Configurare personalizată</p>
-                <h2 className="text-2xl md:text-3xl font-extrabold text-ink-foreground">
+          <div className="mx-auto max-w-3xl">
+            <div className="rounded-2xl border border-[#E4E1D8] bg-white p-5 shadow-[0_1px_2px_rgba(16,18,21,0.04),0_18px_40px_-30px_rgba(16,18,21,0.2)] sm:p-8 lg:p-10">
+              <div className="mb-6">
+                <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-foreground sm:text-[1.7rem]">
                   Trimite o Cerere de Ofertă
                 </h2>
               </div>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="name" className="text-xs font-semibold text-ink-foreground">Nume și Prenume</Label>
+
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="name" className="text-xs font-semibold text-foreground">Nume și Prenume</Label>
                     <Input
                       id="name"
                       placeholder="Numele tău"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="bg-ink border-ink-border text-ink-foreground focus-visible:ring-gold"
+                      className="min-h-[44px] border-[#DFDDD6] bg-white text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold"
                       required
                     />
                   </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="phone" className="text-xs font-semibold text-ink-foreground">Telefon</Label>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="phone" className="text-xs font-semibold text-foreground">Telefon</Label>
                     <Input
                       id="phone"
                       type="tel"
                       placeholder="+40 722 123 456"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="bg-ink border-ink-border text-ink-foreground focus-visible:ring-gold"
+                      className="min-h-[44px] border-[#DFDDD6] bg-white text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold"
                     />
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="email" className="text-xs font-semibold text-ink-foreground">Email</Label>
+                <div className="space-y-1.5">
+                  <Label htmlFor="email" className="text-xs font-semibold text-foreground">Email</Label>
                   <Input
                     id="email"
                     type="email"
                     placeholder="adresa@email.ro"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="bg-ink border-ink-border text-ink-foreground focus-visible:ring-gold"
+                    className="min-h-[44px] border-[#DFDDD6] bg-white text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold"
                     required
                   />
                 </div>
-                
-                <div className="space-y-2">
-                  <Label htmlFor="message" className="text-xs font-semibold text-ink-foreground">Descrie mașina dorită</Label>
-                  <Textarea 
-                    id="message" 
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="message" className="text-xs font-semibold text-foreground">Descrie mașina dorită</Label>
+                  <Textarea
+                    id="message"
                     placeholder="Ex: Audi A6, după 2019, sub 100.000 km, buget ~25.000€, scaune încălzite, trapă..."
-                    className="min-h-[140px] bg-ink border-ink-border text-ink-foreground focus-visible:ring-gold"
+                    className="min-h-[130px] border-[#DFDDD6] bg-white text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold"
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     required
                   />
                 </div>
-                
-                <div className="flex items-start space-x-3">
+
+                <div className="flex items-start space-x-3 pt-1">
                   <Checkbox
                     id="gdpr-comanda"
                     checked={isGdprChecked}
                     onCheckedChange={(checked) => setIsGdprChecked(checked as boolean)}
-                    className="data-[state=checked]:bg-gold data-[state=checked]:text-ink mt-0.5 border-ink-border"
+                    className="mt-0.5 border-[#CFCBC0] data-[state=checked]:bg-gold data-[state=checked]:text-ink"
                   />
-                  <Label htmlFor="gdpr-comanda" className="text-sm font-normal text-ink-muted leading-snug">
-                    Am citit și sunt de acord cu <a href="/politica-confidentialitate" target="_blank" rel="noopener noreferrer" className="underline text-gold hover:text-gold-soft font-semibold">Politica de Confidențialitate</a> a site-ului.
+                  <Label htmlFor="gdpr-comanda" className="text-sm font-normal leading-snug text-muted-foreground">
+                    Am citit și sunt de acord cu <a href="/politica-confidentialitate" target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-contrast underline hover:text-foreground">Politica de Confidențialitate</a> a site-ului.
                   </Label>
                 </div>
 
                 <button
                   type="submit"
                   disabled={!isGdprChecked || isSubmitting}
-                  className="btn-gold w-full min-h-[48px] text-base font-bold text-ink"
+                  className="btn-gold min-h-[48px] w-full text-base font-bold text-ink"
                 >
                   {isSubmitting ? "Se trimite..." : "Trimite Cererea"}
                 </button>

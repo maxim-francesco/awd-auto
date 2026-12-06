@@ -9,15 +9,14 @@ import useLatestListings from "@/hooks/useLatestListings"
 import useSoldListings from "@/hooks/useSoldListings"
 import CarCard from "@/components/CarCard"
 import { Skeleton } from "@/components/ui/skeleton"
-import { AlertCircle, Shield, Search, Handshake, ShieldCheck, ArrowRight } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
+import { AlertCircle, Shield, Search, Handshake, ShieldCheck } from "lucide-react"
 import heroBg from '@/assets/logos/herocar.jpg';
 import GoogleReviewsSection from '@/components/GoogleReviewsSection';
 
 const Index = () => {
   const { listings, loading, error } = useLatestListings();
   const { soldListings, loading: soldLoading, error: soldError } = useSoldListings(4);
-  
+
   const benefits = [
     {
       icon: Search,
@@ -40,105 +39,151 @@ const Index = () => {
       description: "Oferim soluții de finanțare rapide și flexibile prin partenerii noștri de încredere, adaptate perfect bugetului și nevoilor tale."
     }
   ]
-  
+
   return (
     <Layout>
-      {/* Hero Section */}
-      <section 
-        className="relative isolate overflow-hidden bg-ink-deep text-ink-foreground py-24 sm:py-32 lg:py-40"
+      {/* Hero — restored 1:1 from main */}
+      <section
+        className="awd-original-hero relative bg-cover bg-center py-24 md:py-32"
+        style={{ backgroundImage: `url(${heroBg})` }}
       >
-        <img
-          src={heroBg}
-          alt="AWD Auto parc auto Cluj-Napoca"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-40"
-          fetchPriority="high"
-        />
-        <div className="bg-hero-fade absolute inset-0 -z-10 lg:hidden" />
-        <div className="bg-side-fade absolute inset-0 -z-10 hidden lg:block" />
-        <div className="absolute inset-0 -z-10 bg-ink-deep/60" />
-      
+        <style>{`
+          .awd-original-hero {
+            --primary: 43 59% 59%;
+          }
+          .awd-original-hero h1 {
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.025em;
+          }
+          .awd-original-hero .awd-original-hero-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            border-radius: 12px;
+            border: 0 solid rgb(44, 49, 58);
+            padding: 16px 40px;
+            font-family: sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 28px;
+            color: rgb(0, 0, 0);
+            background-image: linear-gradient(to right, rgb(212, 177, 89), rgb(212, 177, 89));
+            transition: all 0.3s;
+          }
+          .awd-original-hero .awd-original-hero-button:hover {
+            background-image: linear-gradient(to right, hsl(43 62% 66%), hsl(43 62% 66%));
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+            transform: scale(1.05);
+          }
+          .awd-original-hero .awd-original-hero-button-outline {
+            border-width: 2px;
+            border-style: solid;
+            border-color: rgb(212, 177, 89);
+            color: rgb(212, 177, 89);
+            background-image: none;
+          }
+          .awd-original-hero .awd-original-hero-button-outline:hover {
+            background-color: rgb(212, 177, 89);
+            background-image: none;
+            color: rgb(0, 0, 0);
+            box-shadow: none;
+            transform: none;
+          }
+          .awd-original-hero .awd-original-hero-button:focus-visible {
+            outline: 2px solid rgb(212, 177, 89);
+            outline-offset: 2px;
+            box-shadow: 0 0 0 2px rgb(20, 22, 26);
+          }
+          .awd-original-hero .awd-original-hero-button:not(.awd-original-hero-button-outline):focus-visible:hover {
+            box-shadow: 0 0 0 2px rgb(20, 22, 26), 0 25px 50px -12px rgb(0 0 0 / 0.25);
+          }
+        `}</style>
+
+        <div className="absolute inset-0 bg-black/60"></div>
+
         <Container className="relative z-10">
           <AnimatedSection className="max-w-4xl mx-auto text-center">
-            <p className="eyebrow mb-4 text-gold tracking-[0.2em]">AWD Auto Trade · Cluj-Napoca</p>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.15] max-w-4xl mx-auto mb-8 text-ink-foreground">
-              Explorează oferta parcului nostru auto. <span className="text-gold-gradient">Toate vehiculele sunt verificate</span> și disponibile pentru test drive.
+            <h1 className="font-luxury text-4xl md:text-5xl font-bold leading-relaxed max-w-3xl mx-auto mb-8 bg-gradient-to-r from-primary to-white text-transparent bg-clip-text drop-shadow-md">
+              Explorează oferta parcului nostru auto. Toate vehiculele sunt verificate și disponibile pentru test drive.
             </h1>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button asChild size="lg" className="btn-gold min-w-48 text-ink font-bold shadow-gold">
-                <Link to="/masini-disponibile" className="inline-flex items-center gap-2">
-                  Vezi Toate Mașinile Disponibile <ArrowRight className="h-5 w-5" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline-light" size="lg" className="min-w-48 !text-white font-bold border-white/40 bg-white/10 hover:!border-gold hover:!text-gold-soft hover:bg-gold/15 shadow-sm">
-                <a href="tel:0752228593">Suna-ne</a>
-              </Button>
+              <Link to="/masini-disponibile" className="awd-original-hero-button">
+                Vezi Toate Mașinile Disponibile
+              </Link>
+              <a href="tel:0752228593" className="awd-original-hero-button awd-original-hero-button-outline">
+                Suna-ne
+              </a>
             </div>
           </AnimatedSection>
         </Container>
       </section>
 
-      {/* Latest Cars Teaser Section - Warm Light Surface */}
-      <section className="py-16 lg:py-24 bg-background text-foreground">
+      {/* Latest inventory */}
+      <section className="bg-background py-16 text-foreground lg:py-24">
         <Container>
-          <AnimatedSection className="text-center mb-14">
-            <p className="eyebrow text-gold-contrast mb-3">Stoc actualizat</p>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-4">
+          <AnimatedSection className="mb-10 text-center lg:mb-12">
+            <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-foreground sm:text-4xl">
               Ultimele Noutăți în Stoc
             </h2>
           </AnimatedSection>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             {loading ? (
               [...Array(4)].map((_, index) => (
-                <div key={index} className="overflow-hidden rounded-xl border border-border bg-card shadow-card">
-                  <Skeleton className="aspect-[3/2] w-full rounded-t-xl bg-muted" />
-                  <div className="p-5 space-y-4">
-                    <Skeleton className="h-6 w-3/4 bg-muted" />
-                    <Skeleton className="h-4 w-1/2 bg-muted" />
-                    <Skeleton className="h-8 w-1/3 bg-muted" />
-                    <Skeleton className="h-11 w-full rounded-xl bg-muted" />
+                <div key={index} className="overflow-hidden rounded-2xl border border-[#E4E1D8] bg-white shadow-[0_1px_2px_rgba(16,18,21,0.04)]">
+                  <Skeleton className="aspect-[16/10] w-full bg-muted" />
+                  <div className="space-y-4 p-5">
+                    <Skeleton className="h-5 w-4/5 bg-muted" />
+                    <Skeleton className="h-4 w-3/5 bg-muted" />
+                    <div className="grid grid-cols-2 gap-3 pt-2">
+                      <Skeleton className="h-3.5 w-full bg-muted" />
+                      <Skeleton className="h-3.5 w-full bg-muted" />
+                      <Skeleton className="h-3.5 w-full bg-muted" />
+                      <Skeleton className="h-3.5 w-full bg-muted" />
+                    </div>
+                    <Skeleton className="h-9 w-1/2 bg-muted" />
+                    <Skeleton className="h-11 w-full rounded-lg bg-muted" />
                   </div>
                 </div>
               ))
             ) : error ? (
-              <div className="col-span-full text-center text-red-600 bg-red-50 p-6 rounded-xl border border-red-200">
-                <AlertCircle className="mx-auto h-12 w-12 mb-4" />
-                <h3 className="text-xl font-bold">Eroare la încărcare</h3>
-                <p className="mt-1 text-sm text-red-700">Nu am putut prelua ultimele noutăți. Te rugăm să încerci din nou mai târziu.</p>
+              <div className="col-span-full rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-red-700">
+                <AlertCircle className="mx-auto mb-3 h-8 w-8" />
+                <h3 className="text-lg font-bold">Eroare la încărcare</h3>
+                <p className="mt-1 text-sm text-red-700/90">Nu am putut prelua ultimele noutăți. Te rugăm să încerci din nou mai târziu.</p>
               </div>
             ) : (
               listings.map(listing => <CarCard key={listing.id} listing={listing} />)
             )}
           </div>
-          
-          <AnimatedSection className="text-center">
-            <Button asChild variant="outline" className="btn-outline-dark min-w-48 font-bold">
+
+          <AnimatedSection className="mt-10 text-center lg:mt-12">
+            <Button asChild variant="outline" size="lg" className="min-h-12 px-6 text-sm font-semibold">
               <Link to="/masini-disponibile">Vezi Tot Stocul</Link>
             </Button>
           </AnimatedSection>
         </Container>
       </section>
 
-      {/* --- SECȚIUNEA ULTIMELE VÂNDUTE - Dark Section --- */}
-      <section className="py-16 lg:py-24 bg-ink-deep border-y border-ink-border text-ink-foreground">
+      {/* Sold portfolio */}
+      <section className="border-y border-white/[0.08] bg-ink-deep py-16 text-ink-foreground lg:py-24">
         <Container>
-          <AnimatedSection className="text-center mb-12">
-            <p className="eyebrow text-gold mb-3">Portofoliu</p>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-ink-foreground">
+          <AnimatedSection className="mb-10 text-center lg:mb-12">
+            <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-ink-foreground sm:text-4xl">
               Ultimele Vândute
             </h2>
           </AnimatedSection>
 
           {soldLoading && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
               {[...Array(4)].map((_, index) => (
-                <div key={index} className="overflow-hidden rounded-xl border border-ink-border bg-ink-raised shadow-card">
-                  <Skeleton className="aspect-[3/2] w-full rounded-t-xl bg-ink-border/50" />
-                  <div className="p-5 space-y-4">
-                    <Skeleton className="h-6 w-3/4 bg-ink-border/50" />
-                    <Skeleton className="h-4 w-1/2 bg-ink-border/50" />
-                    <Skeleton className="h-8 w-1/3 bg-ink-border/50" />
-                    <Skeleton className="h-11 w-full rounded-xl bg-ink-border/50" />
+                <div key={index} className="overflow-hidden rounded-2xl border border-white/[0.09] bg-[#141619] shadow-[0_20px_50px_-32px_rgba(0,0,0,0.9)]">
+                  <Skeleton className="aspect-[16/10] w-full bg-white/[0.06]" />
+                  <div className="space-y-4 p-5">
+                    <Skeleton className="h-5 w-4/5 bg-white/[0.08]" />
+                    <Skeleton className="h-4 w-3/5 bg-white/[0.08]" />
+                    <Skeleton className="h-9 w-1/2 bg-white/[0.08]" />
                   </div>
                 </div>
               ))}
@@ -146,64 +191,60 @@ const Index = () => {
           )}
 
           {soldError && (
-            <div className="col-span-full text-center text-red-400 bg-red-950/30 p-6 rounded-xl border border-red-800/40">
-              <AlertCircle className="mx-auto h-12 w-12 mb-4" />
-              <h3 className="text-xl font-bold">Eroare la încărcare</h3>
-              <p className="mt-1 text-sm text-red-300">Nu am putut prelua ultimele mașini vândute.</p>
+            <div className="rounded-2xl border border-red-800/40 bg-red-950/30 p-6 text-center text-red-300">
+              <AlertCircle className="mx-auto mb-3 h-8 w-8" />
+              <h3 className="text-lg font-bold">Eroare la încărcare</h3>
+              <p className="mt-1 text-sm">Nu am putut prelua ultimele mașini vândute.</p>
             </div>
           )}
 
           {!soldLoading && !soldError && soldListings.length === 0 && (
-            <div className="text-center p-8 border border-dashed border-ink-border bg-ink-raised/50 rounded-xl my-8">
-              <p className="text-lg text-ink-muted">
-                Nu sunt mașini vândute de afișat momentan.
-              </p>
+            <div className="rounded-2xl border border-dashed border-white/[0.12] bg-white/[0.03] p-8 text-center">
+              <p className="text-base text-ink-muted">Nu sunt mașini vândute de afișat momentan.</p>
             </div>
           )}
 
           {soldListings.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
               {soldListings.map((listing) => (
                 <CarCard key={listing.id} listing={{ ...listing, status: 'SOLD' }} tone="dark" />
               ))}
             </div>
           )}
-          
-          <AnimatedSection className="text-center mt-12">
-            <Button asChild variant="outline-light" className="min-w-48 !text-white font-semibold border-white/35 bg-white/10 hover:!border-gold hover:!text-gold-soft hover:bg-gold/15 shadow-sm">
+
+          <AnimatedSection className="mt-10 text-center lg:mt-12">
+            <Button asChild variant="outline-light" size="lg" className="min-h-12 px-6 text-sm font-semibold">
               <Link to="/masini-vandute">Vezi toate vândute</Link>
             </Button>
           </AnimatedSection>
         </Container>
       </section>
-      
-      {/* Google Reviews Section - Warm Light Surface */}
+
       <GoogleReviewsSection />
 
-      {/* Benefits Section - Dark Deep Surface */}
-      <section className="py-16 lg:py-24 bg-ink border-t border-ink-border text-ink-foreground">
+      {/* Benefits */}
+      <section className="border-t border-border/70 bg-background py-16 text-foreground lg:py-20">
         <Container>
-          <AnimatedSection className="text-center mb-16">
-            <p className="eyebrow text-gold mb-3">Garanția calității</p>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-ink-foreground mb-4">
+          <AnimatedSection className="mb-9 max-w-3xl text-center sm:mx-auto lg:mb-11">
+            <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-foreground sm:text-4xl">
               Promisiunea Noastră: Pasiune și Încredere
             </h2>
-            <p className="text-ink-muted max-w-2xl mx-auto text-base sm:text-lg">
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
               La AWD Auto, fiecare mașină este mai mult decât un produs. Este o promisiune a calității, siguranței și transparenței pe care o oferim fiecărui client.
             </p>
           </AnimatedSection>
 
-          <StaggeredGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {benefits.map((benefit, index) => (
-              <StaggeredItem key={index}>
-                <div className="group h-full flex flex-col items-center rounded-xl border border-ink-border bg-ink-raised p-8 text-center transition-all duration-300 hover:border-gold/60">
-                  <div className="grid h-16 w-16 place-items-center rounded-full border border-gold/30 bg-gold/10 text-gold mb-6 transition-transform duration-300 group-hover:scale-110 group-hover:border-gold/60 group-hover:bg-gold/20">
-                    <benefit.icon className="h-8 w-8 text-gold" />
+          <StaggeredGrid className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {benefits.map((benefit) => (
+              <StaggeredItem key={benefit.title}>
+                <div className="flex h-full flex-col rounded-2xl border border-border bg-white p-4 transition-colors duration-300 hover:border-gold/40 sm:p-6">
+                  <div className="grid h-10 w-10 place-items-center rounded-full border border-gold/20 bg-gold/10 text-gold-contrast sm:h-11 sm:w-11">
+                    <benefit.icon className="h-5 w-5" />
                   </div>
-                  <h3 className="text-xl font-bold text-ink-foreground mb-3">
+                  <h3 className="mt-4 text-[15px] font-bold leading-snug text-foreground sm:text-base">
                     {benefit.title}
                   </h3>
-                  <p className="text-ink-muted leading-relaxed text-sm">
+                  <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground sm:text-[13px]">
                     {benefit.description}
                   </p>
                 </div>

@@ -10,24 +10,20 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { 
-  Gauge, 
-  Fuel, 
-  Calendar, 
-  Cog, 
-  Zap, 
+import {
+  Gauge,
+  Fuel,
+  Calendar,
+  Cog,
+  Zap,
   Settings,
   ArrowLeft,
   Video,
   AlertCircle,
   Image as ImageIcon,
-  Send,
-  Phone
+  Send
 } from "lucide-react"
 import { AnimatedSection, StaggeredGrid, StaggeredItem } from "@/components/ui/animated-section"
-import { Badge } from "@/components/ui/badge"
-import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
 import useListingDetails from "@/hooks/useListingDetails"
 import { APIListing, getAttributeValueById } from "@/lib/attributes";
@@ -42,12 +38,12 @@ const CarDetails = () => {
   const { listingId } = useParams<{ listingId: string }>()
   const navigate = useNavigate()
   const location = useLocation()
-  
+
   const listingFromState = location.state?.listing as APIListing | undefined;
   const { listing: fetchedCar, loading: apiLoading, error: apiError } = useListingDetails(listingId);
 
   const car = fetchedCar || listingFromState;
-  
+
   // State to control if the fullscreen gallery is open
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
 
@@ -111,14 +107,38 @@ const CarDetails = () => {
     }
 
     setIsSubmittingEnquiry(true);
-    setTimeout(() => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/public/contact`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          businessId: BUSINESS_ID,
+          name: enquiryName.trim(),
+          phone: enquiryPhone.trim(),
+          email: enquiryEmail.trim(),
+          message: enquiryMessage.trim(),
+          type: "STOCK",
+          listingId: car.id,
+        }),
+      });
+
+      if (response.ok) {
+        toast.success("Mesajul a fost trimis. Te contactăm în curând.");
+        setEnquiryName("");
+        setEnquiryPhone("");
+        setEnquiryEmail("");
+        setEnquiryGdpr(false);
+      } else {
+        toast.error("A apărut o eroare. Încearcă din nou sau sună-ne.");
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("A apărut o eroare. Încearcă din nou sau sună-ne.");
+    } finally {
       setIsSubmittingEnquiry(false);
-      toast.info("Mod demonstrativ de previzualizare: formularul este funcțional, dar nicio solicitare reală nu a fost transmisă către server.");
-      setEnquiryName("");
-      setEnquiryPhone("");
-      setEnquiryEmail("");
-      setEnquiryGdpr(false);
-    }, 600);
+    }
   };
 
   if (loading) {
@@ -183,12 +203,12 @@ const CarDetails = () => {
       </Layout>
     )
   }
-  
+
   // Get video URL: check top-level youtubeVideoId first, fallback to "attr:videoUrl" / "link video" attribute
   const rawVideoLink = car?.youtubeVideoId?.trim() || getAttrVal(["attr:videoUrl"], ["link video"]);
   const videoUrl = formatVideoUrl(rawVideoLink);
   const hasVideo = Boolean(videoUrl);
-  
+
   // Processed values for display
   const kmString = getAttrVal(["attr:mileage"], ["kilometraj", "rulaj"]);
   const kmNum = parseInt(kmString, 10);
@@ -250,27 +270,78 @@ const CarDetails = () => {
           `}
         </script>
       </Helmet>
-      {/* --- PART 1: "AT-A-GLANCE" SECTION (Dark Mivrus Surface) --- */}
-      <section className="bg-ink-deep border-b border-ink-border text-ink-foreground py-8 sm:py-12">
+
+      {/* AT-A-GLANCE — dark gallery/information split */}
+      <section className="border-b border-white/[0.08] bg-ink-deep py-7 text-ink-foreground sm:py-10">
         <Container>
-          {/* Back Button */}
           <motion.button
             onClick={() => navigate(-1)}
-            className="flex items-center gap-2 text-ink-muted hover:text-gold transition-colors mb-6"
+            className="mb-6 flex items-center gap-2 text-ink-muted transition-colors hover:text-gold"
             whileHover={{ x: -4 }}
             transition={{ duration: 0.2 }}
           >
             <ArrowLeft className="h-5 w-5" />
             <span className="text-sm font-semibold">Înapoi la listă</span>
           </motion.button>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-            {/* Left Column - Gallery */}
-            <AnimatedSection>
-              <div className="space-y-4">
-                {/* Main Image */}
-                <motion.div 
-                  className="relative aspect-video rounded-2xl overflow-hidden border border-ink-border bg-ink-raised cursor-pointer shadow-card"
+
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
+            {/* Mobile-first information block; right column on desktop */}
+            <AnimatedSection className="order-1 min-w-0 lg:col-start-2 lg:row-start-1">
+              <div className="space-y-5">
+                <div>
+                  <h1 className="text-[1.9rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-ink-foreground sm:text-4xl lg:text-[2.55rem]">
+                    {carData.title}
+                  </h1>
+
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {carData.year && carData.year !== 'N/A' && (
+                      <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-semibold text-ink-muted">
+                        {carData.year}
+                      </span>
+                    )}
+                    {carData.variant && carData.variant !== 'N/A' && (
+                      <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-semibold text-ink-muted">
+                        {carData.variant}
+                      </span>
+                    )}
+                    {getAttrVal(["attr:fuelType"], ["combustibil"]) !== 'N/A' && (
+                      <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-semibold text-ink-muted">
+                        {getAttrVal(["attr:fuelType"], ["combustibil"])}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="border-t border-white/[0.08] pt-5">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span className="text-4xl font-extrabold tracking-[-0.04em] text-gold-soft sm:text-5xl">
+                      {carData.price.toLocaleString()} €
+                    </span>
+                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">(TVA Inclus)</span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap">
+                  {hasVideo && (
+                    <a
+                      href={videoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline-light inline-flex min-h-12 items-center justify-center gap-2 px-6 text-sm font-semibold"
+                    >
+                      <Video className="h-4 w-4 text-gold" />
+                      Vezi Video
+                    </a>
+                  )}
+                </div>
+              </div>
+            </AnimatedSection>
+
+            {/* Gallery */}
+            <AnimatedSection className="order-2 min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+              <div className="space-y-3">
+                <motion.div
+                  className="relative aspect-[4/3] cursor-pointer overflow-hidden rounded-2xl border border-white/[0.09] bg-ink-raised sm:aspect-video"
                   layoutId={`car-image-${car.id}`}
                   onClick={() => {
                     setCurrentImageIndex(selectedImage);
@@ -280,21 +351,19 @@ const CarDetails = () => {
                   <img
                     src={carData.images?.length > 0 ? carData.images[selectedImage].url : 'https://via.placeholder.com/1200x800.png?text=AWD+Auto'}
                     alt={carData.title}
-                    className="w-full h-full object-cover"
+                    className="h-full w-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                 </motion.div>
 
-                {/* Thumbnails slider */}
                 {carData.images && carData.images.length > 1 && (
                   <div className="space-y-2">
-                    {/* Photo counter */}
                     <div className="flex items-center justify-between px-1">
                       <span className="flex items-center gap-1.5 text-xs text-ink-muted">
                         <ImageIcon className="h-3.5 w-3.5 text-gold" />
                         {selectedImage + 1} / {carData.images.length} fotografii
                       </span>
-                      <span className="text-[10px] uppercase tracking-wider text-ink-muted/80 hidden sm:inline">
+                      <span className="hidden text-[10px] uppercase tracking-[0.12em] text-ink-muted/80 sm:inline">
                         Glisează pentru mai multe
                       </span>
                     </div>
@@ -311,18 +380,18 @@ const CarDetails = () => {
                           >
                             <motion.button
                               onClick={() => setSelectedImage(index)}
-                              className={`relative aspect-video w-full rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
+                              className={`relative aspect-video w-full overflow-hidden rounded-lg border-2 transition-all cursor-pointer ${
                                 selectedImage === index
                                   ? "border-gold ring-1 ring-gold/40"
-                                  : "border-ink-border hover:border-gold/50"
+                                  : "border-white/[0.09] hover:border-gold/50"
                               }`}
-                              whileHover={{ scale: 1.05 }}
-                              whileTap={{ scale: 0.95 }}
+                              whileHover={{ scale: 1.04 }}
+                              whileTap={{ scale: 0.96 }}
                             >
                               <img
                                 src={image.url}
                                 alt={`Thumbnail ${index + 1}`}
-                                className="w-full h-full object-cover"
+                                className="h-full w-full object-cover"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   setCurrentImageIndex(index);
@@ -330,7 +399,7 @@ const CarDetails = () => {
                                 }}
                               />
                               {selectedImage !== index && (
-                                <div className="absolute inset-0 bg-black/30 hover:bg-transparent transition-colors pointer-events-none" />
+                                <div className="pointer-events-none absolute inset-0 bg-black/30 transition-colors hover:bg-transparent" />
                               )}
                             </motion.button>
                           </CarouselItem>
@@ -344,207 +413,122 @@ const CarDetails = () => {
               </div>
             </AnimatedSection>
 
-            {/* Right Column - Information */}
-            <AnimatedSection delay={0.1}>
-              <div className="space-y-6">
-                {/* Title & Price */}
-                <div>
-                  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink-foreground mb-3">
-                    {carData.title}
-                  </h1>
-                  
-                  {/* Badges Row */}
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {carData.year && carData.year !== 'N/A' && (
-                      <span className="rounded-md border border-gold/40 text-gold-soft bg-gold/10 px-3 py-1 text-xs font-semibold">
-                        {carData.year}
-                      </span>
-                    )}
-                    {carData.variant && carData.variant !== 'N/A' && (
-                      <span className="rounded-md border border-gold/40 text-gold-soft bg-gold/10 px-3 py-1 text-xs font-semibold">
-                        {carData.variant}
-                      </span>
-                    )}
-                    {getAttrVal(["attr:fuelType"], ["combustibil"]) !== 'N/A' && (
-                      <span className="rounded-md border border-gold/40 text-gold-soft bg-gold/10 px-3 py-1 text-xs font-semibold">
-                        {getAttrVal(["attr:fuelType"], ["combustibil"])}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Price Row & Desktop Video CTA */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-4xl sm:text-5xl font-extrabold text-gold-soft">
-                        {carData.price.toLocaleString()} €
-                      </span>
-                      <span className="text-sm text-ink-muted">(TVA Inclus)</span>
-                    </div>
-
-                    {hasVideo && (
-                      <Button asChild variant="outline" className="btn-outline-light hidden lg:inline-flex min-h-[44px] px-6 gap-2" size="lg">
-                        <a href={videoUrl} target="_blank" rel="noopener noreferrer">
-                          <Video className="h-5 w-5 text-gold" />
-                          Vezi Video
-                        </a>
-                      </Button>
-                    )}
-                  </div>
-                </div>
-
-                {/* Key Specifications - Staggered Grid of Tiles */}
-                <StaggeredGrid className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 py-6 border-y border-ink-border">
-                  {carData.specs.map((spec, index) => (
-                    <StaggeredItem key={index} className="rounded-xl border border-ink-border bg-ink-raised p-4 flex items-start gap-3">
-                      <div className="p-2 rounded-full border border-gold/30 bg-gold/10 flex-shrink-0 text-gold">
-                        <spec.icon className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <p className="text-[10px] uppercase tracking-wider text-ink-muted">{spec.label}</p>
-                        <p className="text-sm font-bold text-ink-foreground mt-0.5">{spec.value}</p>
-                      </div>
-                    </StaggeredItem>
-                  ))}
-                </StaggeredGrid>
-
-                {/* Quick Action row */}
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <a
-                    href="tel:0752228593"
-                    className="btn-gold min-h-[44px] px-8 text-sm font-bold text-ink inline-flex items-center gap-2"
+            {/* Compact spec grid */}
+            <AnimatedSection delay={0.08} className="order-3 min-w-0 lg:col-start-2 lg:row-start-2">
+              <StaggeredGrid className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {carData.specs.map((spec, index) => (
+                  <StaggeredItem
+                    key={index}
+                    className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-3.5"
                   >
-                    Sună la 0752 228 593
-                  </a>
-                  {hasVideo && (
-                    <div className="lg:hidden w-full">
-                      <Button asChild variant="outline" className="btn-outline-light w-full min-h-[44px] px-8 gap-2" size="lg">
-                        <a href={videoUrl} target="_blank" rel="noopener noreferrer">
-                          <Video className="h-5 w-5 text-gold" />
-                          Vezi Video
-                        </a>
-                      </Button>
+                    <div className="flex items-center gap-2 text-ink-muted">
+                      <spec.icon className="h-4 w-4 shrink-0 text-gold" />
+                      <p className="text-[10px] font-semibold uppercase leading-tight tracking-[0.1em]">{spec.label}</p>
                     </div>
-                  )}
-                </div>
-              </div>
+                    <p className="mt-2 text-sm font-bold text-ink-foreground">{spec.value}</p>
+                  </StaggeredItem>
+                ))}
+              </StaggeredGrid>
+
             </AnimatedSection>
           </div>
         </Container>
       </section>
 
-      {/* --- PART 2: INLINE ENQUIRY FORM & "IN-DEPTH" SECTION (Deep Black Background with Isolated White Description Card) --- */}
-      <section
-        id="detalii-si-descriere"
-        className="w-full bg-[#08090B] text-ink-foreground py-12 lg:py-16 border-t border-white/[0.08]"
-        style={{ backgroundColor: '#08090B' }}
-      >
+      {/* IN-DEPTH — entire lower canvas is warm light */}
+      <section id="detalii-si-descriere" className="bg-background py-12 text-foreground lg:py-16">
         <Container>
-          <div className="max-w-5xl mx-auto space-y-8">
-
-            {/* Description - Isolated White Card on Deep Black Background */}
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:gap-10">
+            {/* Description */}
             {car.description && car.description.trim().length > 0 && (
-              <div
-                className="rounded-xl border border-neutral-200 bg-white text-neutral-900 shadow-2xl p-6 sm:p-8 lg:p-10"
-                style={{ backgroundColor: '#FFFFFF', color: '#111827' }}
-              >
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-1.5 h-6 bg-gold rounded-full flex-shrink-0" />
-                  <h2
-                    className="text-xl sm:text-2xl font-extrabold text-neutral-900 tracking-tight"
-                    style={{ color: '#111827' }}
-                  >
+              <AnimatedSection className="min-w-0">
+                <div className="rounded-2xl border border-[#E4E1D8] bg-white p-6 shadow-[0_1px_2px_rgba(16,18,21,0.04)] sm:p-8 lg:p-10">
+                  <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-foreground sm:text-[1.7rem]">
                     Descriere Detaliată
                   </h2>
-                </div>
-                <p
-                  className="text-neutral-800 leading-relaxed whitespace-pre-wrap text-sm sm:text-base font-normal"
-                  style={{ color: '#1F2937' }}
-                >
-                  {car.description}
-                </p>
-              </div>
-            )}
-
-            {/* Inline Enquiry Form */}
-            <AnimatedSection>
-              <div
-                className="rounded-xl border border-white/[0.08] bg-[#16181C] shadow-card p-6 sm:p-8 text-white"
-                style={{ backgroundColor: '#16181C' }}
-              >
-                <div className="mb-6">
-                  <p className="eyebrow text-gold mb-2">Contact direct</p>
-                  <h2 className="text-2xl font-extrabold text-white">
-                    Ești interesat de această mașină?
-                  </h2>
-                  <p className="text-sm text-steel mt-1">
-                    Lasă-ne datele tale și te contactăm în cel mai scurt timp.
+                  <div className="mt-4 h-px w-12 bg-gold/60" />
+                  <p className="mt-5 max-w-full whitespace-pre-wrap break-words text-sm font-normal leading-[1.8] text-muted-foreground [overflow-wrap:anywhere] sm:text-[15px]">
+                    {car.description}
                   </p>
                 </div>
+              </AnimatedSection>
+            )}
 
-                <form onSubmit={handleEnquirySubmit} className="space-y-4">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="space-y-1.5">
-                      <Label htmlFor="enquiry-name" className="text-xs font-semibold text-white/90">Nume și Prenume *</Label>
-                      <Input
-                        id="enquiry-name"
-                        type="text"
-                        placeholder="Numele tău"
-                        value={enquiryName}
-                        onChange={(e) => setEnquiryName(e.target.value)}
-                        className="min-h-[44px] text-sm bg-[#08090B] border-white/10 text-white placeholder:text-white/40 focus-visible:ring-gold"
-                        required
-                      />
-                    </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="enquiry-phone" className="text-xs font-semibold text-white/90">Telefon *</Label>
-                      <Input
-                        id="enquiry-phone"
-                        type="tel"
-                        placeholder="+40 722 123 456"
-                        value={enquiryPhone}
-                        onChange={(e) => setEnquiryPhone(e.target.value)}
-                        className="min-h-[44px] text-sm bg-[#08090B] border-white/10 text-white placeholder:text-white/40 focus-visible:ring-gold"
-                        required
-                      />
-                    </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="enquiry-email" className="text-xs font-semibold text-white/90">Email *</Label>
-                      <Input
-                        id="enquiry-email"
-                        type="email"
-                        placeholder="adresa@email.ro"
-                        value={enquiryEmail}
-                        onChange={(e) => setEnquiryEmail(e.target.value)}
-                        className="min-h-[44px] text-sm bg-[#08090B] border-white/10 text-white placeholder:text-white/40 focus-visible:ring-gold"
-                        required
-                      />
-                    </div>
+            {/* Inline enquiry form */}
+            <AnimatedSection delay={0.06} className="min-w-0">
+              <div
+                id="formular"
+                className="scroll-mt-24 rounded-2xl border border-[#E4E1D8] bg-white p-5 shadow-[0_1px_2px_rgba(16,18,21,0.04)] sm:p-6 lg:sticky lg:top-24"
+              >
+                <h2 className="text-xl font-extrabold tracking-[-0.02em] text-foreground">
+                  Ești interesat de această mașină?
+                </h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                  Lasă-ne datele tale și te contactăm în cel mai scurt timp.
+                </p>
+
+                <form onSubmit={handleEnquirySubmit} className="mt-5 space-y-4">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="enquiry-name" className="text-xs font-semibold text-foreground">Nume și Prenume *</Label>
+                    <Input
+                      id="enquiry-name"
+                      type="text"
+                      placeholder="Numele tău"
+                      value={enquiryName}
+                      onChange={(e) => setEnquiryName(e.target.value)}
+                      className="min-h-[44px] border-[#DFDDD6] bg-white text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold"
+                      required
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="enquiry-phone" className="text-xs font-semibold text-foreground">Telefon *</Label>
+                    <Input
+                      id="enquiry-phone"
+                      type="tel"
+                      placeholder="+40 722 123 456"
+                      value={enquiryPhone}
+                      onChange={(e) => setEnquiryPhone(e.target.value)}
+                      className="min-h-[44px] border-[#DFDDD6] bg-white text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold"
+                      required
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="enquiry-email" className="text-xs font-semibold text-foreground">Email *</Label>
+                    <Input
+                      id="enquiry-email"
+                      type="email"
+                      placeholder="adresa@email.ro"
+                      value={enquiryEmail}
+                      onChange={(e) => setEnquiryEmail(e.target.value)}
+                      className="min-h-[44px] border-[#DFDDD6] bg-white text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold"
+                      required
+                    />
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="enquiry-message" className="text-xs font-semibold text-white/90">Mesaj</Label>
+                    <Label htmlFor="enquiry-message" className="text-xs font-semibold text-foreground">Mesaj</Label>
                     <Textarea
                       id="enquiry-message"
                       value={enquiryMessage}
                       onChange={(e) => setEnquiryMessage(e.target.value)}
-                      className="min-h-[90px] text-sm bg-[#08090B] border-white/10 text-white placeholder:text-white/40 focus-visible:ring-gold"
+                      className="min-h-[96px] border-[#DFDDD6] bg-white text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold"
                     />
                   </div>
 
-                  <div className="flex items-start space-x-3 pt-2">
+                  <div className="flex items-start space-x-3 pt-1">
                     <Checkbox
                       id="enquiry-gdpr"
                       checked={enquiryGdpr}
                       onCheckedChange={(checked) => setEnquiryGdpr(checked as boolean)}
-                      className="data-[state=checked]:bg-gold data-[state=checked]:text-ink mt-0.5 border-white/30"
+                      className="mt-0.5 border-[#CFCBC0] data-[state=checked]:bg-gold data-[state=checked]:text-ink"
                     />
-                    <Label htmlFor="enquiry-gdpr" className="text-xs font-normal text-steel leading-snug">
+                    <Label htmlFor="enquiry-gdpr" className="text-xs font-normal leading-snug text-muted-foreground">
                       Am citit și sunt de acord cu{" "}
                       <a
                         href="/politica-confidentialitate"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="underline text-gold hover:text-gold-soft font-semibold"
+                        className="font-semibold text-gold-contrast underline hover:text-foreground"
                       >
                         Politica de Confidențialitate
                       </a>{" "}
@@ -555,7 +539,7 @@ const CarDetails = () => {
                   <button
                     type="submit"
                     disabled={!enquiryGdpr || isSubmittingEnquiry}
-                    className="btn-gold w-full sm:w-auto min-h-[44px] px-8 text-sm font-bold text-ink inline-flex items-center justify-center gap-2 mt-2"
+                    className="btn-gold mt-1 inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-6 text-sm font-bold text-ink"
                   >
                     <Send className="w-4 h-4" />
                     {isSubmittingEnquiry ? "Se trimite..." : "Trimite solicitarea"}

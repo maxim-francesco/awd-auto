@@ -7,7 +7,7 @@ const FloatingWhatsAppButton = () => {
   return (
     <a
       href={whatsappUrl}
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 bg-[#25D366] hover:bg-[#20ba59] text-white rounded-full p-3 sm:p-4 shadow-xl transition-transform duration-200 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2"
+      className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-4 z-40 rounded-full bg-[#25D366] p-3 text-white shadow-xl transition-transform duration-200 hover:scale-105 hover:bg-[#20ba59] active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2 sm:right-6 sm:p-4 lg:bottom-6 lg:right-6"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactează-ne pe WhatsApp"

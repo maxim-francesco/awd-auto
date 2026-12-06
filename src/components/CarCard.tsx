@@ -38,172 +38,133 @@ const CarCard = ({ listing, tone = 'light' }: CarCardProps) => {
     ? listing.images[0].url
     : PLACEHOLDER_IMAGE;
 
-  const priceVal = listing.price ? `€${listing.price.toLocaleString()}` : "La cerere";
+  const priceVal = `€${(listing.price || 0).toLocaleString()}`;
 
   return (
     <div className={cn(
-      "group relative flex flex-col h-full overflow-hidden rounded-xl transition-all duration-300",
-      // Surface styling: light canvas vs dark section
+      "group relative flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-300",
       isDarkTone
-        ? "bg-[#16181C] border border-white/[0.08] shadow-md shadow-black/50 text-white"
-        : "bg-card border border-border shadow-card",
-      !isSold && !isDarkTone && "hover:-translate-y-1 hover:border-gold/40 hover:shadow-lg",
-      !isSold && isDarkTone && "hover:-translate-y-1 hover:border-gold/40 hover:shadow-black/70",
-      isSold && isDarkTone && "hover:border-white/15"
+        ? "border-white/[0.09] bg-[#141619] text-white shadow-[0_20px_50px_-32px_rgba(0,0,0,0.9)]"
+        : "border-[#E4E1D8] bg-white shadow-[0_1px_2px_rgba(16,18,21,0.04),0_18px_40px_-30px_rgba(16,18,21,0.32)]",
+      !isSold && !isDarkTone && "hover:-translate-y-1 hover:border-gold/45 hover:shadow-[0_22px_48px_-26px_rgba(16,18,21,0.32)]",
+      !isSold && isDarkTone && "hover:-translate-y-1 hover:border-gold/40",
+      isSold && "hover:border-gold/25"
     )}>
-      {/* Photo Container with 16:10 / 3:2 Ratio */}
+      {/* Photo */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink-raised">
         <img
           src={mainPhoto}
           alt={listing.title + ' de vânzare la AWD Auto'}
           className={cn(
-            "h-full w-full object-cover transition-transform duration-500",
-            !isSold && "group-hover:scale-[1.04]",
-            isSold && "grayscale contrast-90"
+            "h-full w-full object-cover transition-transform duration-700",
+            !isSold && "group-hover:scale-[1.035]",
+            isSold && "grayscale"
           )}
           loading="lazy"
         />
 
-        {/* Badges Overlay */}
-        <div className="absolute inset-0 p-3 flex flex-col justify-between pointer-events-none">
-          <div className="flex items-center justify-between gap-2">
-            {isVatDeductible && !isSold ? (
-              <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-semibold bg-ink-deep/90 text-gold-soft border border-gold/30 backdrop-blur-md shadow-sm">
-                TVA Deductibil
-              </span>
-            ) : <span />}
+        {isVatDeductible && !isSold && (
+          <span className="absolute right-3 top-3 z-10 rounded-md bg-gold px-2 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-ink shadow-sm">
+            TVA Deductibil
+          </span>
+        )}
 
-            {!isSold && (
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 backdrop-blur-md">
-                Disponibil
-              </span>
-            )}
-          </div>
-        </div>
-
-        {/* Sold Overlay matching baseline */}
         {isSold && (
-          <div className="absolute inset-0 bg-ink-deep/60 flex items-center justify-center backdrop-blur-[2px] pointer-events-none">
-            <div className="border-2 border-white/90 bg-ink-deep/90 text-white text-lg font-black px-6 py-2 -rotate-12 uppercase tracking-widest shadow-xl">
-              VÂNDUT
-            </div>
-          </div>
+          <span className="absolute bottom-3 left-3 inline-flex items-center rounded-md border border-black/5 bg-[#F5F4F0]/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-ink-deep shadow-sm">
+            Vândut
+          </span>
         )}
       </div>
 
       {/* Content */}
-      <div className="p-5 flex flex-col flex-1 justify-between">
+      <div className="flex flex-1 flex-col p-5">
         <div>
-          {/* Subtitle / Meta (only for available cars with valid specs) */}
-          {!isSold && (year || fuelType || transmission) && (
-            <div className={cn(
-              "text-[11px] font-semibold uppercase tracking-wider mb-1.5",
-              isDarkTone ? "text-steel" : "text-muted-foreground"
-            )}>
-              {[year, fuelType, transmission].filter(Boolean).join(" · ")}
-            </div>
-          )}
-
-          {/* Title - Allows 2 lines without truncating words */}
           {!isSold ? (
             <Link to={`/masini-disponibile/${listing.id}`} state={{ listing }} className="block">
               <h3 className={cn(
-                "font-bold text-lg leading-snug line-clamp-2 min-h-[3.25rem] transition-colors",
-                isDarkTone ? "text-white/90 group-hover:text-gold" : "text-foreground group-hover:text-gold"
+                "line-clamp-2 text-[1.05rem] font-bold leading-snug transition-colors",
+                isDarkTone ? "text-white/90 group-hover:text-gold" : "text-foreground group-hover:text-gold-contrast"
               )}>
                 {listing.title}
               </h3>
             </Link>
           ) : (
             <h3 className={cn(
-              "font-bold text-lg leading-snug line-clamp-2 min-h-[3.25rem]",
+              "line-clamp-2 text-[1.05rem] font-bold leading-snug",
               isDarkTone ? "text-white/80" : "text-muted-foreground"
             )}>
               {listing.title}
             </h3>
           )}
 
-          {/* Specs Grid - Rendered exclusively for available vehicles, matching baseline */}
           {!isSold && (
             <div className={cn(
-              "grid grid-cols-2 gap-y-2.5 gap-x-3 mt-4 pt-3.5 border-t text-xs",
-              isDarkTone ? "border-white/[0.08] text-steel" : "border-border text-muted-foreground"
+              "mt-4 grid grid-cols-2 gap-x-3 gap-y-2.5 border-t pt-4 text-[12px]",
+              isDarkTone ? "border-white/[0.08] text-steel" : "border-[#ECEAE3] text-muted-foreground"
             )}>
-              <div className="flex items-center gap-2">
-                <Gauge className="w-3.5 h-3.5 text-steel flex-shrink-0" />
+              <div className="flex min-w-0 items-center gap-2">
+                <Gauge className={cn("h-3.5 w-3.5 shrink-0", isDarkTone ? "text-gold/75" : "text-gold-contrast/70")} />
                 <span className="truncate">{mileage ? `${mileage} km` : "N/A"}</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Calendar className="w-3.5 h-3.5 text-steel flex-shrink-0" />
-                <span className="truncate">{year ? `An ${year}` : "N/A"}</span>
+              <div className="flex min-w-0 items-center gap-2">
+                <Calendar className={cn("h-3.5 w-3.5 shrink-0", isDarkTone ? "text-gold/75" : "text-gold-contrast/70")} />
+                <span className="truncate">{year || "N/A"}</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Fuel className="w-3.5 h-3.5 text-steel flex-shrink-0" />
+              <div className="flex min-w-0 items-center gap-2">
+                <Fuel className={cn("h-3.5 w-3.5 shrink-0", isDarkTone ? "text-gold/75" : "text-gold-contrast/70")} />
                 <span className="truncate">{fuelType || "N/A"}</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Settings className="w-3.5 h-3.5 text-steel flex-shrink-0" />
+              <div className="flex min-w-0 items-center gap-2">
+                <Settings className={cn("h-3.5 w-3.5 shrink-0", isDarkTone ? "text-gold/75" : "text-gold-contrast/70")} />
                 <span className="truncate">{transmission || "N/A"}</span>
               </div>
             </div>
           )}
         </div>
 
-        {/* Price & CTA Section */}
-        <div className={cn(
-          "mt-5 pt-3.5 border-t",
-          isDarkTone ? "border-white/[0.08]" : "border-border"
-        )}>
-          <div className="flex items-baseline justify-between mb-3">
+        {/* Price & CTA */}
+        <div className="mt-auto pt-5">
+          <div className={cn(
+            "flex items-baseline justify-between gap-3 border-t pt-4",
+            isDarkTone ? "border-white/[0.08]" : "border-[#ECEAE3]"
+          )}>
             <div>
               <span className={cn(
-                "text-2xl font-black tracking-tight",
-                isSold && isDarkTone && "text-white/60",
-                isSold && !isDarkTone && "text-muted-foreground",
+                "block text-[1.65rem] font-extrabold leading-none tracking-[-0.04em]",
+                isSold && isDarkTone && "text-white/75",
+                isSold && !isDarkTone && "text-foreground/65",
                 !isSold && isDarkTone && "text-white",
                 !isSold && !isDarkTone && "text-foreground"
               )}>
                 {priceVal}
               </span>
-              {!isSold && listing.price ? (
-                <span className={cn(
-                  "block text-[11px]",
-                  isDarkTone ? "text-steel" : "text-muted-foreground"
-                )}>
-                  {isVatDeductible ? "TVA inclus și deductibil" : "TVA inclus"}
-                </span>
-              ) : isSold ? (
-                <span className={cn(
-                  "block text-[11px]",
-                  isDarkTone ? "text-steel" : "text-muted-foreground"
-                )}>
-                  Vehicul tranzacționat
-                </span>
-              ) : null}
             </div>
           </div>
 
-          {/* CTA matching baseline behavior: clickable for available, disabled for sold */}
           {!isSold ? (
             <Link
               to={`/masini-disponibile/${listing.id}`}
               state={{ listing }}
-              className="btn-gold w-full flex items-center justify-center gap-2 text-ink-deep font-bold py-2.5 px-4 rounded-lg text-xs uppercase tracking-wider transition-all"
+              className={cn(
+                "mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-4 text-[13px] font-semibold transition-colors",
+                isDarkTone
+                  ? "bg-gold text-ink hover:brightness-105"
+                  : "bg-ink text-white hover:bg-ink-deep"
+              )}
             >
               <span>Vezi Detalii</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className={cn("h-4 w-4", isDarkTone ? "text-ink/70" : "text-gold")} />
             </Link>
           ) : (
             <button
+              type="button"
               disabled
               className={cn(
-                "w-full flex items-center justify-center gap-2 font-bold py-2.5 px-4 rounded-lg text-xs uppercase tracking-wider cursor-not-allowed border",
-                isDarkTone
-                  ? "bg-white/[0.06] text-white/50 border-white/[0.08]"
-                  : "bg-muted/80 text-muted-foreground border-border/60"
+                "mt-4 flex min-h-11 w-full cursor-not-allowed items-center justify-center rounded-lg px-4 text-[13px] font-semibold opacity-50",
+                isDarkTone ? "bg-gold text-ink" : "bg-ink text-white"
               )}
             >
-              <span>Vândut</span>
+              Vândut
             </button>
           )}
         </div>
