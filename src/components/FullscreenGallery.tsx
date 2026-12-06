@@ -1,4 +1,5 @@
 import React, { useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'; // Assuming you have lucide-react or similar icons
 
 interface FullscreenGalleryProps {
@@ -59,12 +60,12 @@ const FullscreenGallery: React.FC<FullscreenGalleryProps> = ({
 
   const currentImage = images[currentIndex];
 
-  return (
-    <div className="fixed inset-0 z-50 bg-black bg-opacity-80 flex items-center justify-center p-4">
+  return createPortal(
+    <div className="fixed inset-0 z-[900] flex items-center justify-center bg-black/90 p-4">
       {/* Close Button */}
       <button
         onClick={onClose}
-        className="absolute top-4 right-4 text-white text-3xl z-50 p-2 rounded-full hover:bg-gray-700 transition-colors"
+        className="absolute right-4 top-4 z-10 rounded-full border border-white/15 bg-black/60 p-2 text-white backdrop-blur-sm transition-colors hover:bg-black/80"
         aria-label="Close gallery"
       >
         <X size={32} />
@@ -73,30 +74,31 @@ const FullscreenGallery: React.FC<FullscreenGalleryProps> = ({
       {/* Previous Button */}
       <button
         onClick={goToPrevious}
-        className="absolute left-4 top-1/2 -translate-y-1/2 text-white text-4xl z-50 p-2 rounded-full hover:bg-gray-700 transition-colors"
+        className="absolute left-4 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/15 bg-black/60 p-2 text-white backdrop-blur-sm transition-colors hover:bg-black/80"
         aria-label="Previous image"
       >
-        <ChevronLeft size={48} />
+        <ChevronLeft size={40} />
       </button>
 
       {/* Image Display */}
-      <div className="relative flex items-center justify-center h-full w-full max-w-screen-xl max-h-full">
+      <div className="relative flex h-full w-full max-w-screen-xl items-center justify-center">
         <img
           src={currentImage.url}
           alt={`Car image ${currentIndex + 1}`}
-          className="max-w-full max-h-full object-contain"
+          className="max-h-full max-w-full object-contain"
         />
       </div>
 
       {/* Next Button */}
       <button
         onClick={goToNext}
-        className="absolute right-4 top-1/2 -translate-y-1/2 text-white text-4xl z-50 p-2 rounded-full hover:bg-gray-700 transition-colors"
+        className="absolute right-4 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/15 bg-black/60 p-2 text-white backdrop-blur-sm transition-colors hover:bg-black/80"
         aria-label="Next image"
       >
-        <ChevronRight size={48} />
+        <ChevronRight size={40} />
       </button>
-    </div>
+    </div>,
+    document.body
   );
 };
 

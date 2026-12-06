@@ -1,7 +1,6 @@
-﻿import Layout from "@/components/layout/Layout"
-import { Card, CardContent } from "@/components/ui/card"
+import Layout from "@/components/layout/Layout"
 import { Shield, Search, Handshake, CheckCircle, Star } from "lucide-react"
-import { AnimatedSection, StaggeredGrid, StaggeredItem } from "@/components/ui/animated-section"
+import { AnimatedSection } from "@/components/ui/animated-section"
 import Container from "@/components/ui/Container"
 
 const DespreNoi = () => {
@@ -15,7 +14,7 @@ const DespreNoi = () => {
     "Suport post-vânzare dedicat"
   ]
 
-    const testimonials = [
+  const testimonials = [
     {
       name: "Petru Minu",
       review: "Profesionalism, seriozitate și promptitudine. Am achiziționat de curând un autoturism de la ei și sunt extrem de mulțumit. Mașina este impecabilă, exact ca în descriere. Recomand cu încredere!",
@@ -33,171 +32,227 @@ const DespreNoi = () => {
     },
   ];
 
+  const values = [
+    {
+      icon: Search,
+      title: "Transparență",
+      description:
+        "Oferim istoric verificat și informații complete pentru fiecare mașină. Credem că un client informat este un client mulțumit.",
+    },
+    {
+      icon: Shield,
+      title: "Calitate Garantată",
+      description:
+        "Fiecare vehicul este supus unei inspecții riguroase înainte de a fi listat. Standardele noastre sunt ridicate pentru că respectăm investiția dumneavoastră.",
+    },
+    {
+      icon: Handshake,
+      title: "Respect pentru Client",
+      description:
+        "Construim relații pe termen lung bazate pe încredere și consultanță onestă. Succesul nostru se măsoară prin satisfacția clienților noștri.",
+    },
+  ];
+
+  const [featuredTestimonial, ...supportingTestimonials] = testimonials
+
   return (
     <Layout>
-      {/* Hero Section */}
-      <section className="relative min-h-[50vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-luxury-darker via-luxury-dark to-luxury-darker">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(212,176,88,0.15),transparent_50%)]" />
-        </div>
-        
-        <Container className="relative z-10">
-          <AnimatedSection className="max-w-4xl mx-auto text-center">
-            <h1 className="font-luxury text-4xl md:text-6xl font-bold bg-gradient-to-r from-luxury-gold via-white to-luxury-gold bg-clip-text text-transparent mb-6">
-              Pasiune pentru Mașini de Calitate, Respect pentru Clienți
+      {/* 01 — Dark editorial hero */}
+      <section
+        aria-labelledby="about-hero-title"
+        className="relative overflow-hidden border-b border-white/[0.08] bg-ink-deep text-ink-foreground"
+      >
+        <Container>
+          <AnimatedSection className="grid gap-6 py-10 sm:py-12 lg:grid-cols-12 lg:items-end lg:gap-8 lg:py-16">
+            <h1
+              id="about-hero-title"
+              className="text-balance text-[1.9rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-ink-foreground sm:text-[2.6rem] lg:col-span-8 lg:text-[2.45rem] xl:text-[3.15rem]"
+            >
+              Pasiune pentru Mașini de Calitate,{" "}
+              <span className="block text-gold-soft">Respect pentru Clienți</span>
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              La AWD Auto, nu vindem doar mașini, ci construim relații bazate pe încredere și transparență. Descoperă povestea noastră și valorile care ne ghidează în fiecare zi.
-            </p>
+
+            <div className="lg:col-span-4 lg:col-start-9 lg:border-l lg:border-white/10 lg:pl-6 xl:pl-7">
+              <p className="text-[15px] leading-[1.75] text-ink-muted sm:text-base">
+                La AWD Auto, nu vindem doar mașini, ci construim relații bazate pe încredere și transparență. Descoperă povestea noastră și valorile care ne ghidează în fiecare zi.
+              </p>
+            </div>
           </AnimatedSection>
         </Container>
       </section>
 
-      {/* Founder's Story Section */}
-      <section className="py-20 bg-background">
+      {/* 02 — Founder story and quote */}
+      <section
+        aria-labelledby="about-story-title"
+        className="bg-background py-12 text-foreground sm:py-14 lg:py-20"
+      >
         <Container>
-            <AnimatedSection>
-                <div className="max-w-3xl mx-auto text-center space-y-6">
-                    <h2 className="font-luxury text-3xl md:text-4xl font-bold text-luxury-gold">Povestea Noastră</h2>
-                    <p className="text-muted-foreground leading-relaxed">Motorul și sufletul acestei afaceri de familie este Laurentiu Csibi, omul care demonstrează că pasiunea, onestitatea și responsabilitatea față de clienți sunt valorile care ne propulsează către succes.</p>
-                     <blockquote className="border-l-4 border-luxury-gold pl-6 py-2 italic text-foreground/80 text-left md:text-center">
-                        "Fiecare mașină are o poveste și fiecare client are un vis. Misiunea mea este să le aduc împreună. La AWD Auto, nu facem compromisuri când vine vorba de calitate și corectitudine. O mașină excelentă și un client fericit sunt cea mai mare satisfacție a mea."
-                    </blockquote>
-                    <p className="font-semibold text-foreground">- Laurentiu Csibi, Fondator AWD Auto</p>
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <AnimatedSection className="lg:col-span-5">
+              <h2
+                id="about-story-title"
+                className="text-[1.9rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-[2.35rem] lg:text-[2.5rem]"
+              >
+                Povestea Noastră
+              </h2>
+              <p className="mt-5 max-w-md text-[15px] leading-[1.75] text-muted-foreground sm:text-base">
+                Motorul și sufletul acestei afaceri de familie este Laurentiu Csibi, omul care demonstrează că pasiunea, onestitatea și responsabilitatea față de clienți sunt valorile care ne propulsează către succes.
+              </p>
+            </AnimatedSection>
+
+            <AnimatedSection delay={0.08} className="lg:col-span-6 lg:col-start-7">
+              <figure className="border-l border-gold/70 pl-5 sm:pl-7 lg:pl-8">
+                <blockquote>
+                  <p className="text-[1.125rem] italic leading-[1.65] tracking-[-0.01em] text-foreground/85 sm:text-[1.25rem] lg:text-[1.35rem]">
+                    "Fiecare mașină are o poveste și fiecare client are un vis. Misiunea mea este să le aduc împreună. La AWD Auto, nu facem compromisuri când vine vorba de calitate și corectitudine. O mașină excelentă și un client fericit sunt cea mai mare satisfacție a mea."
+                  </p>
+                </blockquote>
+                <figcaption className="mt-5 text-sm font-semibold text-foreground sm:text-[15px]">
+                  - Laurentiu Csibi, Fondator AWD Auto
+                </figcaption>
+              </figure>
+            </AnimatedSection>
+          </div>
+        </Container>
+      </section>
+
+      {/* 03 — Featured testimonial and supporting reviews */}
+      <section
+        aria-labelledby="about-testimonials-title"
+        className="bg-ink-deep py-12 text-ink-foreground sm:py-14 lg:py-20"
+      >
+        <Container>
+          <AnimatedSection className="mb-9 max-w-2xl lg:mb-12">
+            <h2
+              id="about-testimonials-title"
+              className="text-[1.9rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-ink-foreground sm:text-[2.35rem] lg:text-[2.5rem]"
+            >
+              Ce Spun Clienții Noștri
+            </h2>
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-muted sm:text-base">
+              Încrederea și satisfacția clienților sunt cartea noastră de vizită.
+            </p>
+          </AnimatedSection>
+
+          <div className="grid gap-6 lg:grid-cols-12 lg:gap-0">
+            <AnimatedSection className="lg:col-span-7 lg:pr-10">
+              <article className="border-l border-gold/70 pl-5 sm:pl-7 lg:pl-8">
+                <div className="flex gap-1.5">
+                  {[...Array(featuredTestimonial.stars)].map((_, i) => (
+                    <Star key={i} className="h-[17px] w-[17px] fill-gold text-gold" />
+                  ))}
                 </div>
-            </AnimatedSection>
-        </Container>
-      </section>
-
-      {/* Testimonials Section */}
-      <section className="py-20 bg-luxury-darker">
-        <Container>
-            <AnimatedSection className="text-center mb-16">
-                 <h2 className="font-luxury text-3xl md:text-4xl font-bold text-luxury-gold mb-4">
-                    Ce Spun Clienții Noștri
-                </h2>
-                <p className="text-muted-foreground max-w-2xl mx-auto">
-                    Încrederea și satisfacția clienților sunt cartea noastră de vizită.
+                <p className="mt-6 text-[1.2rem] italic leading-[1.55] text-ink-foreground/90 sm:text-[1.3rem] lg:text-[1.5rem]">
+                  "{featuredTestimonial.review}"
                 </p>
+                <footer className="mt-6 text-sm font-bold tracking-[-0.01em] text-ink-foreground/80">
+                  — {featuredTestimonial.name}
+                </footer>
+              </article>
             </AnimatedSection>
 
-            <StaggeredGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                 {testimonials.map((testimonial, index) => (
-                <StaggeredItem key={index}>
-                    <Card className="luxury-card h-full flex flex-col">
-                        <CardContent className="p-8 flex-grow flex flex-col">
-                            <div className="flex mb-4">
-                                {[...Array(testimonial.stars)].map((_, i) => (
-                                    <Star key={i} className="h-5 w-5 text-luxury-gold fill-luxury-gold" />
-                                ))}
-                            </div>
-                            <p className="text-muted-foreground italic flex-grow">"{testimonial.review}"</p>
-                            <footer className="mt-6 font-bold text-foreground text-right">
-                                — {testimonial.name}
-                            </footer>
-                        </CardContent>
-                    </Card>
-                </StaggeredItem>
+            <div className="border-t border-white/10 pt-6 lg:col-span-4 lg:col-start-9 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+              <div className="space-y-6 lg:space-y-0 lg:divide-y lg:divide-white/10">
+                {supportingTestimonials.map((testimonial, index) => (
+                  <AnimatedSection
+                    key={testimonial.name}
+                    delay={0.08 + index * 0.06}
+                    className={index === 0 ? "lg:pb-7" : "lg:py-7"}
+                  >
+                    <article>
+                      <div className="flex gap-1">
+                        {[...Array(testimonial.stars)].map((_, i) => (
+                          <Star key={i} className="h-4 w-4 fill-gold text-gold" />
+                        ))}
+                      </div>
+                      <p className="mt-3 text-[15px] leading-[1.7] text-ink-muted sm:text-base">
+                        "{testimonial.review}"
+                      </p>
+                      <footer className="mt-3 text-[13px] font-bold text-ink-foreground/75">
+                        — {testimonial.name}
+                      </footer>
+                    </article>
+                  </AnimatedSection>
                 ))}
-            </StaggeredGrid>
+              </div>
+            </div>
+          </div>
         </Container>
       </section>
 
-      {/* Mission & Values Section */}
-      <section className="py-20 bg-background">
+      {/* 04 — Values in one refined surface */}
+      <section
+        aria-labelledby="about-values-title"
+        className="bg-background py-12 text-foreground sm:py-14 lg:py-20"
+      >
         <Container>
-          <AnimatedSection className="text-center mb-16">
-            <h2 className="font-luxury text-3xl md:text-4xl font-bold text-luxury-gold mb-4">
+          <AnimatedSection className="mb-8 max-w-2xl lg:mb-10">
+            <h2
+              id="about-values-title"
+              className="text-[1.9rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-[2.35rem] lg:text-[2.5rem]"
+            >
               Valorile care Ne Ghidează
             </h2>
           </AnimatedSection>
 
-          <StaggeredGrid className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <StaggeredItem>
-              <Card className="luxury-card h-full">
-                <CardContent className="p-8 text-center">
-                  <div className="bg-luxury-gold/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <Search className="h-10 w-10 text-luxury-gold" />
-                  </div>
-                  <h3 className="font-luxury text-xl font-bold text-luxury-gold mb-4">
-                    Transparență
+          <AnimatedSection delay={0.06}>
+            <div className="grid divide-y divide-[#E9E5DB] overflow-hidden rounded-[1.25rem] border border-[#E4E1D8] bg-white shadow-[0_30px_80px_-60px_rgba(16,18,21,0.45)] md:grid-cols-3 md:divide-x md:divide-y-0">
+              {values.map(({ icon: Icon, title, description }) => (
+                <article key={title} className="p-6 sm:p-7 lg:p-10">
+                  <Icon className="h-6 w-6 text-gold-contrast" strokeWidth={1.6} aria-hidden="true" />
+                  <h3 className="mt-5 text-[1.05rem] font-bold leading-snug tracking-[-0.015em] text-foreground">
+                    {title}
                   </h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Oferim istoric verificat și informații complete pentru fiecare mașină. 
-                    Credem că un client informat este un client mulțumit.
+                  <p className="mt-3 text-[15px] leading-[1.7] text-muted-foreground">
+                    {description}
                   </p>
-                </CardContent>
-              </Card>
-            </StaggeredItem>
-
-            <StaggeredItem>
-              <Card className="luxury-card h-full">
-                <CardContent className="p-8 text-center">
-                  <div className="bg-luxury-gold/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <Shield className="h-10 w-10 text-luxury-gold" />
-                  </div>
-                  <h3 className="font-luxury text-xl font-bold text-luxury-gold mb-4">
-                    Calitate Garantată
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Fiecare vehicul este supus unei inspecții riguroase înainte de a fi listat. 
-                    Standardele noastre sunt ridicate pentru că respectăm investiția dumneavoastră.
-                  </p>
-                </CardContent>
-              </Card>
-            </StaggeredItem>
-
-            <StaggeredItem>
-              <Card className="luxury-card h-full">
-                <CardContent className="p-8 text-center">
-                  <div className="bg-luxury-gold/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <Handshake className="h-10 w-10 text-luxury-gold" />
-                  </div>
-                  <h3 className="font-luxury text-xl font-bold text-luxury-gold mb-4">
-                    Respect pentru Client
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Construim relații pe termen lung bazate pe încredere și consultanță onestă. 
-                    Succesul nostru se măsoară prin satisfacția clienților noștri.
-                  </p>
-                </CardContent>
-              </Card>
-            </StaggeredItem>
-          </StaggeredGrid>
+                </article>
+              ))}
+            </div>
+          </AnimatedSection>
         </Container>
       </section>
 
-      {/* Why Choose Us Section */}
-      <AnimatedSection className="py-20 bg-luxury-darker">
+      {/* 05 — Light benefits list into the dark footer */}
+      <section
+        aria-labelledby="about-benefits-title"
+        className="border-t border-[#DCD8CC] bg-secondary py-12 text-foreground sm:py-14 lg:py-20"
+      >
         <Container>
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="font-luxury text-3xl md:text-4xl font-bold text-luxury-gold mb-4">
-                Beneficiile AWD Auto
-              </h2>
-            </div>
+          <AnimatedSection className="mb-8 max-w-2xl lg:mb-10">
+            <h2
+              id="about-benefits-title"
+              className="text-[1.9rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-[2.35rem] lg:text-[2.5rem]"
+            >
+              Beneficiile AWD Auto
+            </h2>
+          </AnimatedSection>
 
-            <Card className="luxury-card">
-              <CardContent className="p-8 md:p-12">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {benefits.map((benefit, index) => (
-                    <div key={index} className="flex items-start space-x-4">
-                      <div className="flex-shrink-0 mt-1">
-                        <div className="bg-luxury-gold/10 w-8 h-8 rounded-full flex items-center justify-center">
-                          <CheckCircle className="h-5 w-5 text-luxury-gold" />
-                        </div>
-                      </div>
-                      <p className="text-muted-foreground leading-relaxed">
-                        {benefit}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+          <AnimatedSection delay={0.06}>
+            <ul className="grid md:grid-cols-2 md:gap-x-12">
+              {benefits.map((benefit, index) => (
+                <li
+                  key={benefit}
+                  className={[
+                    "flex items-start gap-3 border-b border-[#D5D1C4] py-4 md:py-5",
+                    index === 4 || index === 5 ? "md:border-b-0" : "",
+                    index === 6 ? "border-b-0 md:col-span-2 md:border-t md:border-b-0" : "",
+                  ].filter(Boolean).join(" ")}
+                >
+                  <CheckCircle
+                    className="mt-0.5 h-[18px] w-[18px] shrink-0 text-gold-contrast"
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                  <span className="text-[15px] leading-[1.65] text-foreground/80 sm:text-base">
+                    {benefit}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </AnimatedSection>
         </Container>
-      </AnimatedSection>
+      </section>
     </Layout>
   )
 }
