@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { useLocation } from "react-router-dom"
 import Header from "./Header"
 import Footer from "./Footer"
+import MobileBottomNav from "./MobileBottomNav"
 import FloatingWhatsAppButton from "../ui/FloatingWhatsAppButton"
 
 
@@ -30,6 +31,7 @@ const Layout = ({ children }: LayoutProps) => {
         </motion.main>
       </AnimatePresence>
       <Footer />
+      <MobileBottomNav />
        <FloatingWhatsAppButton />
     </div>
   )

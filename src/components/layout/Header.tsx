@@ -1,23 +1,16 @@
 "use client"
 
-import { motion, useScroll, useMotionValueEvent } from "framer-motion"
-import { useState } from "react"
-import { Button } from "@/components/ui/luxury-button"
+import { useEffect, useState } from "react"
 import { Link, useLocation } from "react-router-dom"
 import awdLogo from "@/assets/awd_final.png"
 import { Menu, X, Phone } from "lucide-react"
 
 const Header = () => {
-  const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const { scrollY } = useScroll()
   const location = useLocation()
-  
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setIsScrolled(latest > 50)
-  })
-  
-  const isActive = (path: string) => location.pathname === path
+
+  const isActive = (path: string) =>
+    path === "/" ? location.pathname === "/" : location.pathname === path || location.pathname.startsWith(`${path}/`)
 
   const navigation = [
     { name: "Acasă", href: "/" },
@@ -29,115 +22,133 @@ const Header = () => {
     { name: "Contact", href: "/contact" },
   ]
 
+  useEffect(() => {
+    setIsMobileMenuOpen(false)
+  }, [location.pathname])
+
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("awd:mobile-menu", { detail: { open: isMobileMenuOpen } }))
+  }, [isMobileMenuOpen])
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMobileMenuOpen(false)
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown)
+    return () => document.removeEventListener("keydown", handleKeyDown)
+  }, [isMobileMenuOpen])
+
   return (
-    <motion.header 
-      className={`sticky top-0 z-50 w-full border-b border-border/40 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-luxury-darker/80 backdrop-blur-xl shadow-lg' 
-          : 'bg-luxury-darker/95 backdrop-blur-md'
-      }`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.3 }}
-    >
-      <div className="container mx-auto flex h-24 items-center justify-between max-w-screen-2xl px-4 sm:px-6 lg:px-8">
-        {/* Logo */}
-        <motion.div whileHover={{ scale: 1.05 }} transition={{ duration: 0.2 }}>
-          <Link to="/" className="flex items-center space-x-2">
-            <img 
-              src={awdLogo} 
-              alt="AWD Auto" 
-              className="h-16 lg:h-20 w-auto object-contain"
+    <header className="sticky top-0 z-50 w-full border-b border-white/[0.08] bg-[#08090B]/95 shadow-[0_8px_30px_-24px_rgba(0,0,0,0.9)] backdrop-blur-md supports-[backdrop-filter]:bg-[#08090B]/85">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between gap-3 lg:h-[72px]">
+          {/* Logo */}
+          <Link
+            to="/"
+            className="flex shrink-0 items-center rounded-md group"
+            aria-label="AWD Auto, pagina principală"
+          >
+            <img
+              src={awdLogo}
+              alt="AWD Auto"
+              className="h-10 w-auto transition-transform duration-300 group-hover:scale-[1.03] sm:h-11 lg:h-12"
             />
           </Link>
-        </motion.div>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center space-x-8 lg:space-x-10">
-          {navigation.map((item) => (
-            <motion.div
-              key={item.name}
-              className="relative"
-              whileHover="hover"
-              initial="initial"
-            >
+          {/* Desktop Navigation */}
+          <nav
+            className="hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-5 2xl:gap-6"
+            aria-label="Navigare principală"
+          >
+            {navigation.map((item) => (
               <Link
+                key={item.name}
                 to={item.href}
-                className={`text-sm lg:text-base font-medium transition-colors relative ${
+                className={`relative py-2.5 text-[12px] font-medium tracking-[0.01em] transition-colors duration-200 whitespace-nowrap xl:text-[13px] ${
                   isActive(item.href)
-                    ? "text-luxury-gold font-semibold"
-                    : "text-foreground hover:text-luxury-gold"
+                    ? "text-gold-soft"
+                    : "text-white/70 hover:text-white"
+                }`}
+              >
+                {item.name}
+                {isActive(item.href) && (
+                  <span className="absolute inset-x-0 bottom-0.5 h-[2px] rounded-full bg-gold" />
+                )}
+              </Link>
+            ))}
+          </nav>
+
+          {/* Contact / CTA */}
+          <div className="hidden shrink-0 items-center sm:flex">
+            <a
+              href="tel:0752228593"
+              className="btn-gold inline-flex min-h-10 items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold text-ink shadow-sm"
+            >
+              <Phone className="h-4 w-4" />
+              <span>Sună-ne</span>
+            </a>
+          </div>
+
+          {/* Mobile menu button */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="grid h-11 w-11 place-items-center rounded-lg text-white/80 transition-colors hover:bg-ink-raised hover:text-white focus:outline-none"
+              aria-label={isMobileMenuOpen ? "Închide meniul" : "Deschide meniul"}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-navigation"
+            >
+              {isMobileMenuOpen ? (
+                <X className="h-6 w-6 text-gold" />
+              ) : (
+                <Menu className="h-6 w-6" />
+              )}
+              <span className="sr-only">Meniu</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Navigation Drawer */}
+      {isMobileMenuOpen && (
+        <div
+          id="mobile-navigation"
+          className="animate-in slide-in-from-top-2 border-b border-white/[0.08] bg-[#08090B] px-4 pb-5 pt-1 duration-200 lg:hidden"
+        >
+          <nav className="space-y-1" aria-label="Navigare mobilă completă">
+            {navigation.map((item) => (
+              <Link
+                key={item.name}
+                to={item.href}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`flex min-h-11 items-center rounded-lg px-3 py-3 text-[15px] font-semibold transition-colors ${
+                  isActive(item.href)
+                    ? "border-l-2 border-gold bg-gold/[0.08] pl-2.5 text-gold-soft"
+                    : "text-white/75 hover:bg-ink-raised hover:text-white"
                 }`}
               >
                 {item.name}
               </Link>
-              <motion.div
-                className="absolute -bottom-1 left-1/2 h-0.5 bg-luxury-gold"
-                variants={{
-                  initial: { width: isActive(item.href) ? "100%" : 0, x: "-50%" },
-                  hover: { width: "100%", x: "-50%" }
-                }}
-                transition={{ duration: 0.3, ease: "easeInOut" }}
-              />
-            </motion.div>
-          ))}
-        </nav>
+            ))}
+          </nav>
 
-        {/* Desktop CTA Button */}
-        <motion.div
-          className="hidden md:block"
-          whileHover={{ y: -2 }}
-          whileTap={{ scale: 0.95 }}
-          transition={{ duration: 0.2 }}
-        >
-          <Button size="sm" className="lg:text-base lg:px-6 lg:py-3" asChild>
-            <a href="tel:0752228593">
-              <Phone className="h-4 w-4 mr-2"/>
-              Sună-ne
-            </a>
-          </Button>
-        </motion.div>
-
-        {/* Mobile Menu Button */}
-        <div className="md:hidden">
-          <Button 
-            variant="ghost" 
-            size="icon"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="focus:outline-none focus:ring-0"
-          >
-            {isMobileMenuOpen ? <X className="h-6 w-6 text-foreground hover:text-foreground" /> : <Menu className="h-6 w-6 text-foreground hover:text-foreground" />}
-            <span className="sr-only">Deschide meniul</span>
-          </Button>
-        </div>
-      </div>
-      
-      {/* Mobile Menu Panel */}
-      <div className={`absolute top-full left-0 w-full bg-luxury-darker z-40 border-t border-border transition-all duration-300 ease-in-out md:hidden ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
-        <nav className="flex flex-col space-y-4 p-6">
-          {navigation.map((item) => (
-            <Link
-              key={item.name}
-              to={item.href}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className={`text-lg font-medium transition-colors ${
-                isActive(item.href)
-                  ? "text-luxury-gold"
-                  : "text-foreground hover:text-luxury-gold"
-              }`}
+          <div className="mt-4 border-t border-white/[0.08] pt-4">
+            <a
+              href="tel:0752228593"
+              className="btn-gold flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold text-ink"
             >
-              {item.name}
-            </Link>
-          ))}
-          <Button className="mt-4" asChild>
-            <a href="tel:0752228593">
-              <Phone className="h-4 w-4 mr-2"/>
-              Sună-ne
+              <Phone className="h-4 w-4" />
+              <span>Sună-ne</span>
             </a>
-          </Button>
-        </nav>
-      </div>
-    </motion.header>
+          </div>
+        </div>
+      )}
+    </header>
   )
 }
 

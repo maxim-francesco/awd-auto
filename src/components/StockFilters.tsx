@@ -344,7 +344,7 @@ function FacetOptionList({
             placeholder="Caută..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="h-8 pl-8 pr-3 text-xs bg-muted/50 border-none focus-visible:ring-1"
+            className="h-9 pl-8 pr-3 text-xs bg-white border-[#DFDDD6] focus-visible:ring-1"
           />
         </div>
       )}
@@ -358,19 +358,19 @@ function FacetOptionList({
             <div
               key={opt.display}
               onClick={() => onToggle(opt.display)}
-              className="flex items-center justify-between py-1.5 px-2 rounded-lg hover:bg-muted/40 cursor-pointer min-h-[44px] select-none transition-colors"
+              className="flex items-center justify-between py-1.5 px-2 rounded-lg hover:bg-[#F5F4F0] cursor-pointer min-h-[44px] select-none transition-colors"
             >
               <div className="flex items-center gap-2.5 min-w-0 flex-1">
                 <Checkbox
                   checked={isChecked}
                   onCheckedChange={() => onToggle(opt.display)}
-                  className="data-[state=checked]:bg-luxury-gold data-[state=checked]:text-black"
+                  className="data-[state=checked]:bg-gold data-[state=checked]:text-ink border-[#CFCBC0]"
                 />
                 <span className="text-sm font-normal text-foreground truncate">
                   {opt.display}
                 </span>
               </div>
-              <span className="text-xs text-muted-foreground tabular-nums ml-2 shrink-0">
+              <span className="ml-2 shrink-0 rounded-full bg-[#F5F4F0] px-2 py-0.5 text-[10px] font-semibold tabular-nums text-muted-foreground">
                 {opt.count}
               </span>
             </div>
@@ -382,7 +382,7 @@ function FacetOptionList({
         <button
           type="button"
           onClick={() => setExpanded(!expanded)}
-          className="text-xs font-medium text-muted-foreground hover:text-foreground flex items-center gap-1 pt-1 min-h-[36px]"
+          className="text-xs font-semibold text-gold-contrast hover:text-foreground flex items-center gap-1 pt-1 min-h-[36px]"
         >
           {expanded ? (
             <>
@@ -468,7 +468,7 @@ function FacetsAccordionContent({
       {/* Marca Facet */}
       {facets.marcaOptions.length > 0 && (
         <AccordionItem value="marca" className="border-border/60">
-          <AccordionTrigger className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground py-3 hover:no-underline">
+          <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
             <span className="flex items-center gap-2">
               Marcă
               {filters.marca.length > 0 && (
@@ -491,7 +491,7 @@ function FacetsAccordionContent({
       {/* Model Facet (DEPENDENT) */}
       {facets.modelOptions.length > 0 && (
         <AccordionItem value="model" className="border-border/60">
-          <AccordionTrigger className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground py-3 hover:no-underline">
+          <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
             <span className="flex items-center gap-2">
               Model
               {filters.model.length > 0 && (
@@ -514,7 +514,7 @@ function FacetsAccordionContent({
       {/* Combustibil Facet */}
       {facets.fuelOptions.length > 0 && (
         <AccordionItem value="combustibil" className="border-border/60">
-          <AccordionTrigger className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground py-3 hover:no-underline">
+          <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
             <span className="flex items-center gap-2">
               Combustibil
               {filters.combustibil.length > 0 && (
@@ -537,7 +537,7 @@ function FacetsAccordionContent({
       {/* Cutie de viteze Facet */}
       {facets.gearboxOptions.length > 0 && (
         <AccordionItem value="cutie" className="border-border/60">
-          <AccordionTrigger className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground py-3 hover:no-underline">
+          <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
             <span className="flex items-center gap-2">
               Cutie de viteze
               {filters.cutie.length > 0 && (
@@ -560,7 +560,7 @@ function FacetsAccordionContent({
       {/* Caroserie Facet */}
       {facets.bodyOptions.length > 0 && (
         <AccordionItem value="caroserie" className="border-border/60">
-          <AccordionTrigger className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground py-3 hover:no-underline">
+          <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
             <span className="flex items-center gap-2">
               Caroserie
               {filters.caroserie.length > 0 && (
@@ -583,7 +583,7 @@ function FacetsAccordionContent({
       {/* TVA Facet */}
       {facets.tvaOptions.length > 0 && (
         <AccordionItem value="tva" className="border-border/60">
-          <AccordionTrigger className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground py-3 hover:no-underline">
+          <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
             <span className="flex items-center gap-2">
               TVA
               {filters.tva.length > 0 && (
@@ -605,7 +605,7 @@ function FacetsAccordionContent({
 
       {/* Preț Range */}
       <AccordionItem value="pret" className="border-border/60">
-        <AccordionTrigger className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground py-3 hover:no-underline">
+        <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
           <span className="flex items-center gap-2">
             Preț (€)
             {(filters.pret_min || filters.pret_max) && (
@@ -622,7 +622,7 @@ function FacetsAccordionContent({
                 placeholder={facets.priceBounds ? `${facets.priceBounds.min} €` : "Min €"}
                 value={filters.pret_min}
                 onChange={(e) => onFilterChange({ ...filters, pret_min: e.target.value })}
-                className="h-10 text-xs bg-muted/40 border-border min-h-[44px]"
+                className="h-10 text-xs bg-white border-[#DFDDD6] min-h-[44px]"
               />
             </div>
             <div>
@@ -632,7 +632,7 @@ function FacetsAccordionContent({
                 placeholder={facets.priceBounds ? `${facets.priceBounds.max} €` : "Max €"}
                 value={filters.pret_max}
                 onChange={(e) => onFilterChange({ ...filters, pret_max: e.target.value })}
-                className="h-10 text-xs bg-muted/40 border-border min-h-[44px]"
+                className="h-10 text-xs bg-white border-[#DFDDD6] min-h-[44px]"
               />
             </div>
           </div>
@@ -641,7 +641,7 @@ function FacetsAccordionContent({
 
       {/* An Range */}
       <AccordionItem value="an" className="border-border/60">
-        <AccordionTrigger className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground py-3 hover:no-underline">
+        <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
           <span className="flex items-center gap-2">
             An Fabricație
             {(filters.an_min || filters.an_max) && (
@@ -658,7 +658,7 @@ function FacetsAccordionContent({
                 placeholder={facets.yearBounds ? `${facets.yearBounds.min}` : "Min"}
                 value={filters.an_min}
                 onChange={(e) => onFilterChange({ ...filters, an_min: e.target.value })}
-                className="h-10 text-xs bg-muted/40 border-border min-h-[44px]"
+                className="h-10 text-xs bg-white border-[#DFDDD6] min-h-[44px]"
               />
             </div>
             <div>
@@ -668,7 +668,7 @@ function FacetsAccordionContent({
                 placeholder={facets.yearBounds ? `${facets.yearBounds.max}` : "Max"}
                 value={filters.an_max}
                 onChange={(e) => onFilterChange({ ...filters, an_max: e.target.value })}
-                className="h-10 text-xs bg-muted/40 border-border min-h-[44px]"
+                className="h-10 text-xs bg-white border-[#DFDDD6] min-h-[44px]"
               />
             </div>
           </div>
@@ -677,7 +677,7 @@ function FacetsAccordionContent({
 
       {/* Kilometraj Range */}
       <AccordionItem value="km" className="border-border/60">
-        <AccordionTrigger className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground py-3 hover:no-underline">
+        <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
           <span className="flex items-center gap-2">
             Kilometraj (km)
             {(filters.km_min || filters.km_max) && (
@@ -694,7 +694,7 @@ function FacetsAccordionContent({
                 placeholder={facets.kmBounds ? `${facets.kmBounds.min.toLocaleString()} km` : "Min km"}
                 value={filters.km_min}
                 onChange={(e) => onFilterChange({ ...filters, km_min: e.target.value })}
-                className="h-10 text-xs bg-muted/40 border-border min-h-[44px]"
+                className="h-10 text-xs bg-white border-[#DFDDD6] min-h-[44px]"
               />
             </div>
             <div>
@@ -704,7 +704,7 @@ function FacetsAccordionContent({
                 placeholder={facets.kmBounds ? `${facets.kmBounds.max.toLocaleString()} km` : "Max km"}
                 value={filters.km_max}
                 onChange={(e) => onFilterChange({ ...filters, km_max: e.target.value })}
-                className="h-10 text-xs bg-muted/40 border-border min-h-[44px]"
+                className="h-10 text-xs bg-white border-[#DFDDD6] min-h-[44px]"
               />
             </div>
           </div>
@@ -777,7 +777,7 @@ export function StockFilters({
   return (
     <div>
       {/* Search Input & Mobile Trigger */}
-      <div className="flex gap-3 mb-4">
+      <div className="mb-4 flex flex-col gap-2.5 sm:flex-row">
         <div className="relative flex-1">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -785,7 +785,7 @@ export function StockFilters({
             placeholder="Caută după titlu, marcă sau model..."
             value={filters.q}
             onChange={(e) => onFilterChange({ ...filters, q: e.target.value })}
-            className="pl-10 min-h-[44px] bg-muted/40 border-border text-sm"
+            className="pl-10 min-h-[48px] rounded-xl bg-white border-[#DFDDD6] text-sm shadow-[0_1px_2px_rgba(16,18,21,0.03)]"
           />
         </div>
 
@@ -793,22 +793,22 @@ export function StockFilters({
         <div className="lg:hidden">
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="outline" className="min-h-[44px] px-4 gap-2 border-border">
+              <Button variant="outline" className="min-h-[44px] w-full justify-center gap-2 rounded-xl border-[#DFDDD6] bg-white px-4 sm:w-auto">
                 <SlidersHorizontal className="w-4 h-4" />
                 <span>Filtre</span>
                 {activeCount > 0 && (
-                  <Badge variant="secondary" className="px-1.5 py-0.5 text-xs font-semibold">
+                  <Badge variant="secondary" className="bg-gold/15 px-1.5 py-0.5 text-[11px] font-bold text-gold-contrast">
                     {activeCount}
                   </Badge>
                 )}
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-full sm:max-w-md flex flex-col p-0 bg-background">
-              <SheetHeader className="p-4 border-b border-border text-left">
-                <SheetTitle className="text-base font-semibold">Filtre Stoc</SheetTitle>
+              <SheetHeader className="border-b border-border px-5 py-4 text-left">
+                <SheetTitle className="text-base font-bold">Filtre Stoc</SheetTitle>
               </SheetHeader>
 
-              <div className="flex-1 overflow-y-auto p-4 space-y-4">
+              <div className="flex-1 overflow-y-auto p-5 space-y-4">
                 <FacetsAccordionContent
                   facets={facets}
                   filters={filters}
@@ -841,7 +841,7 @@ export function StockFilters({
           {filters.marca.map((m) => (
             <span
               key={`marca-${m}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/80 border border-border text-foreground text-xs shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/[0.08] border border-gold/25 text-gold-contrast text-xs shrink-0"
             >
               Marcă: {m}
               <button
@@ -852,7 +852,7 @@ export function StockFilters({
                     marca: filters.marca.filter((item) => item !== m),
                   })
                 }
-                className="hover:text-primary min-w-[20px] min-h-[20px] flex items-center justify-center"
+                className="hover:text-foreground min-w-[20px] min-h-[20px] flex items-center justify-center"
                 aria-label={`Șterge marca ${m}`}
               >
                 <X className="w-3 h-3" />
@@ -863,7 +863,7 @@ export function StockFilters({
           {filters.model.map((m) => (
             <span
               key={`model-${m}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/80 border border-border text-foreground text-xs shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/[0.08] border border-gold/25 text-gold-contrast text-xs shrink-0"
             >
               Model: {m}
               <button
@@ -874,7 +874,7 @@ export function StockFilters({
                     model: filters.model.filter((item) => item !== m),
                   })
                 }
-                className="hover:text-primary min-w-[20px] min-h-[20px] flex items-center justify-center"
+                className="hover:text-foreground min-w-[20px] min-h-[20px] flex items-center justify-center"
                 aria-label={`Șterge modelul ${m}`}
               >
                 <X className="w-3 h-3" />
@@ -885,7 +885,7 @@ export function StockFilters({
           {filters.combustibil.map((c) => (
             <span
               key={`combustibil-${c}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/80 border border-border text-foreground text-xs shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/[0.08] border border-gold/25 text-gold-contrast text-xs shrink-0"
             >
               Combustibil: {c}
               <button
@@ -896,7 +896,7 @@ export function StockFilters({
                     combustibil: filters.combustibil.filter((item) => item !== c),
                   })
                 }
-                className="hover:text-primary min-w-[20px] min-h-[20px] flex items-center justify-center"
+                className="hover:text-foreground min-w-[20px] min-h-[20px] flex items-center justify-center"
                 aria-label={`Șterge combustibil ${c}`}
               >
                 <X className="w-3 h-3" />
@@ -907,7 +907,7 @@ export function StockFilters({
           {filters.cutie.map((g) => (
             <span
               key={`cutie-${g}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/80 border border-border text-foreground text-xs shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/[0.08] border border-gold/25 text-gold-contrast text-xs shrink-0"
             >
               Cutie: {g}
               <button
@@ -918,7 +918,7 @@ export function StockFilters({
                     cutie: filters.cutie.filter((item) => item !== g),
                   })
                 }
-                className="hover:text-primary min-w-[20px] min-h-[20px] flex items-center justify-center"
+                className="hover:text-foreground min-w-[20px] min-h-[20px] flex items-center justify-center"
                 aria-label={`Șterge cutie de viteze ${g}`}
               >
                 <X className="w-3 h-3" />
@@ -929,7 +929,7 @@ export function StockFilters({
           {filters.caroserie.map((b) => (
             <span
               key={`caroserie-${b}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/80 border border-border text-foreground text-xs shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/[0.08] border border-gold/25 text-gold-contrast text-xs shrink-0"
             >
               Caroserie: {b}
               <button
@@ -940,7 +940,7 @@ export function StockFilters({
                     caroserie: filters.caroserie.filter((item) => item !== b),
                   })
                 }
-                className="hover:text-primary min-w-[20px] min-h-[20px] flex items-center justify-center"
+                className="hover:text-foreground min-w-[20px] min-h-[20px] flex items-center justify-center"
                 aria-label={`Șterge caroserie ${b}`}
               >
                 <X className="w-3 h-3" />
@@ -951,7 +951,7 @@ export function StockFilters({
           {filters.tva.map((t) => (
             <span
               key={`tva-${t}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/80 border border-border text-foreground text-xs shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/[0.08] border border-gold/25 text-gold-contrast text-xs shrink-0"
             >
               TVA: {t}
               <button
@@ -962,7 +962,7 @@ export function StockFilters({
                     tva: filters.tva.filter((item) => item !== t),
                   })
                 }
-                className="hover:text-primary min-w-[20px] min-h-[20px] flex items-center justify-center"
+                className="hover:text-foreground min-w-[20px] min-h-[20px] flex items-center justify-center"
                 aria-label={`Șterge TVA ${t}`}
               >
                 <X className="w-3 h-3" />
@@ -971,12 +971,12 @@ export function StockFilters({
           ))}
 
           {(filters.an_min || filters.an_max) && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/80 border border-border text-foreground text-xs shrink-0">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/[0.08] border border-gold/25 text-gold-contrast text-xs shrink-0">
               An: {filters.an_min || "Min"} - {filters.an_max || "Max"}
               <button
                 type="button"
                 onClick={() => onFilterChange({ ...filters, an_min: "", an_max: "" })}
-                className="hover:text-primary min-w-[20px] min-h-[20px] flex items-center justify-center"
+                className="hover:text-foreground min-w-[20px] min-h-[20px] flex items-center justify-center"
                 aria-label="Șterge filtru an"
               >
                 <X className="w-3 h-3" />
@@ -985,12 +985,12 @@ export function StockFilters({
           )}
 
           {(filters.pret_min || filters.pret_max) && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/80 border border-border text-foreground text-xs shrink-0">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/[0.08] border border-gold/25 text-gold-contrast text-xs shrink-0">
               Preț: {filters.pret_min ? `${filters.pret_min} €` : "Min"} - {filters.pret_max ? `${filters.pret_max} €` : "Max"}
               <button
                 type="button"
                 onClick={() => onFilterChange({ ...filters, pret_min: "", pret_max: "" })}
-                className="hover:text-primary min-w-[20px] min-h-[20px] flex items-center justify-center"
+                className="hover:text-foreground min-w-[20px] min-h-[20px] flex items-center justify-center"
                 aria-label="Șterge filtru preț"
               >
                 <X className="w-3 h-3" />
@@ -999,12 +999,12 @@ export function StockFilters({
           )}
 
           {(filters.km_min || filters.km_max) && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/80 border border-border text-foreground text-xs shrink-0">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/[0.08] border border-gold/25 text-gold-contrast text-xs shrink-0">
               KM: {filters.km_min || "Min"} - {filters.km_max || "Max"}
               <button
                 type="button"
                 onClick={() => onFilterChange({ ...filters, km_min: "", km_max: "" })}
-                className="hover:text-primary min-w-[20px] min-h-[20px] flex items-center justify-center"
+                className="hover:text-foreground min-w-[20px] min-h-[20px] flex items-center justify-center"
                 aria-label="Șterge filtru kilometraj"
               >
                 <X className="w-3 h-3" />
@@ -1013,12 +1013,12 @@ export function StockFilters({
           )}
 
           {filters.q.trim() && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/80 border border-border text-foreground text-xs shrink-0">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/[0.08] border border-gold/25 text-gold-contrast text-xs shrink-0">
               Căutare: "{filters.q}"
               <button
                 type="button"
                 onClick={() => onFilterChange({ ...filters, q: "" })}
-                className="hover:text-primary min-w-[20px] min-h-[20px] flex items-center justify-center"
+                className="hover:text-foreground min-w-[20px] min-h-[20px] flex items-center justify-center"
                 aria-label="Șterge căutare text"
               >
                 <X className="w-3 h-3" />
@@ -1029,7 +1029,7 @@ export function StockFilters({
           <button
             type="button"
             onClick={clearAllFilters}
-            className="text-xs font-semibold text-luxury-gold hover:underline px-2 py-1 min-h-[44px] flex items-center shrink-0"
+            className="text-xs font-semibold text-gold-contrast hover:underline px-2 py-1 min-h-[44px] flex items-center shrink-0"
           >
             Șterge tot
           </button>
@@ -1081,14 +1081,14 @@ export function DesktopFilterSidebar({
 
   return (
     <aside className="hidden lg:block lg:col-span-1">
-      <div className="luxury-card p-6 sticky top-24">
-        <div className="flex items-center justify-between mb-4 pb-3 border-b border-border/60">
-          <h2 className="font-luxury text-xl font-bold text-luxury-gold">Filtre Stoc</h2>
+      <div className="sticky top-24 rounded-2xl border border-[#E4E1D8] bg-white p-5 shadow-[0_1px_2px_rgba(16,18,21,0.04),0_18px_40px_-30px_rgba(16,18,21,0.25)]">
+        <div className="mb-3 flex items-center justify-between border-b border-[#ECEAE3] pb-3">
+          <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">Filtre Stoc</h2>
           {hasActiveFilters && (
             <button
               type="button"
               onClick={clearAllFilters}
-              className="text-xs text-muted-foreground hover:text-luxury-gold min-h-[36px] flex items-center"
+              className="flex min-h-[36px] items-center text-xs font-semibold text-gold-contrast transition-colors hover:text-foreground"
             >
               Șterge tot
             </button>
