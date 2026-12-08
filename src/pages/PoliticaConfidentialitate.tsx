@@ -19,7 +19,7 @@ const PoliticaConfidentialitate = () => {
             <h1 className="text-[2rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-ink-foreground sm:text-4xl lg:text-[2.65rem]">
               Politică de Confidențialitate
             </h1>
-            <p className="mt-3 text-sm text-ink-muted">
+            <p className="mt-3 text-[15px] text-ink-muted">
               Ultima actualizare: {currentDate}
             </p>
           </div>
@@ -31,7 +31,7 @@ const PoliticaConfidentialitate = () => {
         <Container className="max-w-4xl">
           <AnimatedSection>
             <div className="rounded-2xl border border-[#E4E1D8] bg-white p-5 sm:p-8 md:p-10">
-              <div className="prose prose-neutral max-w-none text-[14px] leading-[1.8] text-muted-foreground prose-headings:text-foreground prose-headings:tracking-[-0.02em] prose-h2:text-xl prose-h2:font-bold prose-h2:mt-8 prose-h2:mb-3 prose-h3:text-foreground prose-strong:text-foreground prose-ul:my-3 prose-li:my-1 prose-a:font-semibold prose-a:text-gold-contrast hover:prose-a:underline">
+              <div className="prose prose-neutral max-w-none text-[15px] leading-[1.8] text-muted-foreground prose-headings:text-foreground prose-headings:tracking-[-0.02em] prose-h2:text-xl prose-h2:font-bold prose-h2:mt-8 prose-h2:mb-3 prose-h3:text-foreground prose-strong:text-foreground prose-ul:my-3 prose-li:my-1 prose-a:font-semibold prose-a:text-gold-contrast hover:prose-a:underline">
                 
                 <h2>1. Introducere și Operatorul de Date</h2>
                 <p>

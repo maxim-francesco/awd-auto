@@ -8,7 +8,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-white/[0.08] bg-ink-deep text-steel">
+    <footer className="border-t border-white/[0.08] bg-ink-deep text-ink-muted">
       <div className="mx-auto max-w-7xl px-4 pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1fr_0.8fr] lg:gap-12">
           {/* About */}
@@ -20,10 +20,10 @@ const Footer = () => {
                 className="h-12 w-auto object-contain md:h-14"
               />
             </Link>
-            <p className="max-w-xs text-[13.5px] leading-relaxed text-ink-muted">
+            <p className="max-w-xs text-[14.5px] leading-relaxed text-ink-muted">
               AWD Auto - Partenerul tău de încredere pentru achiziționarea mașinii perfecte. Calitate, transparență și servicii premium în Cluj-Napoca.
             </p>
-            <div className="space-y-1 pt-1 text-[11.5px] leading-relaxed text-steel">
+            <div className="space-y-1 pt-1 text-[12.5px] leading-relaxed text-ink-muted/90">
               <p className="font-semibold text-white">AWD Auto Trade SRL</p>
               <p>Sediul social: Cluj-Napoca, Str. Beclean Nr. 3, Ap. 1</p>
               <p>J12/306/2022</p>
@@ -33,27 +33,27 @@ const Footer = () => {
 
           {/* Quick links */}
           <div>
-            <h3 className="text-[10.5px] font-semibold uppercase tracking-[0.17em] text-gold">Link-uri Utile</h3>
+            <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.17em] text-gold">Link-uri Utile</h3>
             <nav className="mt-5 flex flex-col space-y-2.5" aria-label="Link-uri utile">
-              <Link to="/" className="text-[13.5px] text-ink-muted transition-colors hover:text-white">
+              <Link to="/" className="text-[14.5px] text-ink-muted transition-colors hover:text-white">
                 Acasă
               </Link>
-              <Link to="/masini-disponibile" className="text-[13.5px] text-ink-muted transition-colors hover:text-white">
+              <Link to="/masini-disponibile" className="text-[14.5px] text-ink-muted transition-colors hover:text-white">
                 Mașini Disponibile
               </Link>
-              <Link to="/masini-la-comanda" className="text-[13.5px] text-ink-muted transition-colors hover:text-white">
+              <Link to="/masini-la-comanda" className="text-[14.5px] text-ink-muted transition-colors hover:text-white">
                 Mașini la Comandă
               </Link>
-              <Link to="/finantare" className="text-[13.5px] text-ink-muted transition-colors hover:text-white">
+              <Link to="/finantare" className="text-[14.5px] text-ink-muted transition-colors hover:text-white">
                 Finanțare
               </Link>
-              <Link to="/beneficii-si-garantie" className="text-[13.5px] text-ink-muted transition-colors hover:text-white">
+              <Link to="/beneficii-si-garantie" className="text-[14.5px] text-ink-muted transition-colors hover:text-white">
                 Beneficii & Garanție
               </Link>
-              <Link to="/despre-noi" className="text-[13.5px] text-ink-muted transition-colors hover:text-white">
+              <Link to="/despre-noi" className="text-[14.5px] text-ink-muted transition-colors hover:text-white">
                 Despre Noi
               </Link>
-              <Link to="/contact" className="text-[13.5px] text-ink-muted transition-colors hover:text-white">
+              <Link to="/contact" className="text-[14.5px] text-ink-muted transition-colors hover:text-white">
                 Contact
               </Link>
             </nav>
@@ -61,33 +61,33 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h3 className="text-[10.5px] font-semibold uppercase tracking-[0.17em] text-gold">Contact și Program</h3>
+            <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.17em] text-gold">Contact și Program</h3>
             <div className="mt-5 space-y-3.5">
               <a href="tel:0752228593" className="group flex min-h-6 items-start gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                <span className="text-[13.5px] text-ink-muted transition-colors group-hover:text-white">
+                <span className="text-[14.5px] text-ink-muted transition-colors group-hover:text-white">
                   0752 228 593
                 </span>
               </a>
               <a href="tel:0752575616" className="group flex min-h-6 items-start gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                <span className="text-[13.5px] text-ink-muted transition-colors group-hover:text-white">
+                <span className="text-[14.5px] text-ink-muted transition-colors group-hover:text-white">
                   0752 575 616
                 </span>
               </a>
               <div className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                <span className="text-[13.5px] leading-relaxed text-ink-muted">
+                <span className="text-[14.5px] leading-relaxed text-ink-muted">
                   Strada Plevnei 117, Cluj-Napoca, 400394
                 </span>
               </div>
               <a href="mailto:contact@awdauto.ro" className="group flex min-h-6 items-start gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                <span className="text-[13.5px] text-ink-muted transition-colors group-hover:text-white">
+                <span className="text-[14.5px] text-ink-muted transition-colors group-hover:text-white">
                   contact@awdauto.ro
                 </span>
               </a>
-              <div className="space-y-1 border-t border-white/[0.08] pt-3.5 text-[11.5px] leading-relaxed text-steel">
+              <div className="space-y-1 border-t border-white/[0.08] pt-3.5 text-[12.5px] leading-relaxed text-ink-muted/90">
                 <p>Luni - Vineri: 09:00 - 18:00</p>
                 <p>Sâmbătă: 09:00 - 14:00</p>
                 <p>Duminică: Închis</p>
@@ -97,19 +97,19 @@ const Footer = () => {
 
           {/* Legal and social */}
           <div>
-            <h3 className="text-[10.5px] font-semibold uppercase tracking-[0.17em] text-gold">Legal și Social</h3>
+            <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.17em] text-gold">Legal și Social</h3>
             <div className="mt-5 flex flex-col space-y-2.5">
-              <Link to="/termeni-conditii" className="text-[13.5px] text-ink-muted transition-colors hover:text-white">
+              <Link to="/termeni-conditii" className="text-[14.5px] text-ink-muted transition-colors hover:text-white">
                 Termeni și Condiții
               </Link>
-              <Link to="/politica-confidentialitate" className="text-[13.5px] text-ink-muted transition-colors hover:text-white">
+              <Link to="/politica-confidentialitate" className="text-[14.5px] text-ink-muted transition-colors hover:text-white">
                 Politica de Confidențialitate
               </Link>
               <a
                 href="https://anpc.ro/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[13.5px] leading-relaxed text-ink-muted transition-colors hover:text-white"
+                className="text-[14.5px] leading-relaxed text-ink-muted transition-colors hover:text-white"
               >
                 Soluționarea litigiilor (ANPC)
               </a>
@@ -136,7 +136,7 @@ const Footer = () => {
         </div>
 
         {/* Copyright */}
-        <div className="mt-12 flex flex-col gap-2 border-t border-white/[0.08] pt-7 text-[11px] text-steel sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-2 border-t border-white/[0.08] pt-7 text-[12px] text-ink-muted/80 sm:flex-row sm:items-center sm:justify-between">
           <p>© {currentYear} AWD Auto. Toate drepturile rezervate.</p>
           <p>
             Dezvoltat de{" "}

@@ -41,7 +41,7 @@ const CookieConsentModal = () => {
         <h3 id="cookie-consent-title" className="text-xl font-bold leading-snug text-ink-foreground">
           Confidențialitatea ta este importantă pentru noi
         </h3>
-        <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+        <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">
           Acest site folosește cookie-uri pentru a îmbunătăți experiența. Prin acceptarea acestora, ne permiți să îți oferim un conținut mai relevant. Poți afla mai multe în{" "}
           <Link to="/politica-confidentialitate" className="font-semibold text-gold underline underline-offset-2 hover:text-gold-soft">
             Politica noastră de Confidențialitate
@@ -50,13 +50,13 @@ const CookieConsentModal = () => {
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <button
             onClick={handleDecline}
-            className="min-h-[46px] w-full rounded-lg border border-white/15 bg-white/[0.04] px-6 text-sm font-bold text-ink-foreground transition-colors hover:border-white/25 hover:bg-white/[0.08]"
+            className="min-h-[46px] w-full rounded-lg border border-white/15 bg-white/[0.04] px-6 text-[14px] font-bold text-ink-foreground transition-colors hover:border-white/25 hover:bg-white/[0.08]"
           >
             Refuză
           </button>
           <button
             onClick={handleAccept}
-            className="btn-gold min-h-[46px] w-full rounded-lg px-6 text-sm font-bold text-ink"
+            className="btn-gold min-h-[46px] w-full rounded-lg px-6 text-[14px] font-bold text-ink"
           >
             Acceptă
           </button>

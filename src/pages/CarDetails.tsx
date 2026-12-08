@@ -281,7 +281,7 @@ const CarDetails = () => {
             transition={{ duration: 0.2 }}
           >
             <ArrowLeft className="h-5 w-5" />
-            <span className="text-sm font-semibold">Înapoi la listă</span>
+            <span className="text-[15px] font-semibold">Înapoi la listă</span>
           </motion.button>
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
@@ -295,17 +295,17 @@ const CarDetails = () => {
 
                   <div className="mt-4 flex flex-wrap gap-2">
                     {carData.year && carData.year !== 'N/A' && (
-                      <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-semibold text-ink-muted">
+                      <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[12px] font-semibold text-ink-muted">
                         {carData.year}
                       </span>
                     )}
                     {carData.variant && carData.variant !== 'N/A' && (
-                      <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-semibold text-ink-muted">
+                      <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[12px] font-semibold text-ink-muted">
                         {carData.variant}
                       </span>
                     )}
                     {getAttrVal(["attr:fuelType"], ["combustibil"]) !== 'N/A' && (
-                      <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-semibold text-ink-muted">
+                      <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[12px] font-semibold text-ink-muted">
                         {getAttrVal(["attr:fuelType"], ["combustibil"])}
                       </span>
                     )}
@@ -317,7 +317,7 @@ const CarDetails = () => {
                     <span className="text-4xl font-extrabold tracking-[-0.04em] text-gold-soft sm:text-5xl">
                       {carData.price.toLocaleString()} €
                     </span>
-                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">(TVA Inclus)</span>
+                    <span className="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-ink-muted">(TVA Inclus)</span>
                   </div>
                 </div>
 
@@ -327,7 +327,7 @@ const CarDetails = () => {
                       href={videoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-outline-light inline-flex min-h-12 items-center justify-center gap-2 px-6 text-sm font-semibold"
+                      className="btn-outline-light inline-flex min-h-12 items-center justify-center gap-2 px-6 text-[15px] font-semibold"
                     >
                       <Video className="h-4 w-4 text-gold" />
                       Vezi Video
@@ -359,11 +359,11 @@ const CarDetails = () => {
                 {carData.images && carData.images.length > 1 && (
                   <div className="space-y-2">
                     <div className="flex items-center justify-between px-1">
-                      <span className="flex items-center gap-1.5 text-xs text-ink-muted">
+                      <span className="flex items-center gap-1.5 text-[12.5px] text-ink-muted">
                         <ImageIcon className="h-3.5 w-3.5 text-gold" />
                         {selectedImage + 1} / {carData.images.length} fotografii
                       </span>
-                      <span className="hidden text-[10px] uppercase tracking-[0.12em] text-ink-muted/80 sm:inline">
+                      <span className="hidden text-[11px] uppercase tracking-[0.12em] text-ink-muted/80 sm:inline">
                         Glisează pentru mai multe
                       </span>
                     </div>
@@ -423,9 +423,9 @@ const CarDetails = () => {
                   >
                     <div className="flex items-center gap-2 text-ink-muted">
                       <spec.icon className="h-4 w-4 shrink-0 text-gold" />
-                      <p className="text-[10px] font-semibold uppercase leading-tight tracking-[0.1em]">{spec.label}</p>
+                      <p className="text-[11px] font-semibold uppercase leading-tight tracking-[0.09em]">{spec.label}</p>
                     </div>
-                    <p className="mt-2 text-sm font-bold text-ink-foreground">{spec.value}</p>
+                    <p className="mt-2 text-[15px] font-bold text-ink-foreground">{spec.value}</p>
                   </StaggeredItem>
                 ))}
               </StaggeredGrid>
@@ -439,15 +439,15 @@ const CarDetails = () => {
       <section id="detalii-si-descriere" className="bg-background py-12 text-foreground lg:py-16">
         <Container>
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:gap-10">
-            {/* Description */}
+            {/* Description — editorial, directly on the warm page surface */}
             {car.description && car.description.trim().length > 0 && (
               <AnimatedSection className="min-w-0">
-                <div className="rounded-2xl border border-[#E4E1D8] bg-white p-6 shadow-[0_1px_2px_rgba(16,18,21,0.04)] sm:p-8 lg:p-10">
+                <div className="lg:pt-1">
                   <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-foreground sm:text-[1.7rem]">
                     Descriere Detaliată
                   </h2>
                   <div className="mt-4 h-px w-12 bg-gold/60" />
-                  <p className="mt-5 max-w-full whitespace-pre-wrap break-words text-sm font-normal leading-[1.8] text-muted-foreground [overflow-wrap:anywhere] sm:text-[15px]">
+                  <p className="mt-5 max-w-[72ch] whitespace-pre-wrap break-words text-[16px] font-normal leading-[1.75] text-foreground/85 [overflow-wrap:anywhere]">
                     {car.description}
                   </p>
                 </div>
@@ -463,55 +463,55 @@ const CarDetails = () => {
                 <h2 className="text-xl font-extrabold tracking-[-0.02em] text-foreground">
                   Ești interesat de această mașină?
                 </h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">
                   Lasă-ne datele tale și te contactăm în cel mai scurt timp.
                 </p>
 
                 <form onSubmit={handleEnquirySubmit} className="mt-5 space-y-4">
                   <div className="space-y-1.5">
-                    <Label htmlFor="enquiry-name" className="text-xs font-semibold text-foreground">Nume și Prenume *</Label>
+                    <Label htmlFor="enquiry-name" className="text-[13px] font-semibold text-foreground">Nume și Prenume *</Label>
                     <Input
                       id="enquiry-name"
                       type="text"
                       placeholder="Numele tău"
                       value={enquiryName}
                       onChange={(e) => setEnquiryName(e.target.value)}
-                      className="min-h-[44px] border-[#DFDDD6] bg-white text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold"
+                      className="min-h-[46px] border-[#DFDDD6] bg-white text-[15px] text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold md:text-[15px]"
                       required
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="enquiry-phone" className="text-xs font-semibold text-foreground">Telefon *</Label>
+                    <Label htmlFor="enquiry-phone" className="text-[13px] font-semibold text-foreground">Telefon *</Label>
                     <Input
                       id="enquiry-phone"
                       type="tel"
                       placeholder="+40 722 123 456"
                       value={enquiryPhone}
                       onChange={(e) => setEnquiryPhone(e.target.value)}
-                      className="min-h-[44px] border-[#DFDDD6] bg-white text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold"
+                      className="min-h-[46px] border-[#DFDDD6] bg-white text-[15px] text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold md:text-[15px]"
                       required
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="enquiry-email" className="text-xs font-semibold text-foreground">Email *</Label>
+                    <Label htmlFor="enquiry-email" className="text-[13px] font-semibold text-foreground">Email *</Label>
                     <Input
                       id="enquiry-email"
                       type="email"
                       placeholder="adresa@email.ro"
                       value={enquiryEmail}
                       onChange={(e) => setEnquiryEmail(e.target.value)}
-                      className="min-h-[44px] border-[#DFDDD6] bg-white text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold"
+                      className="min-h-[46px] border-[#DFDDD6] bg-white text-[15px] text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold md:text-[15px]"
                       required
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="enquiry-message" className="text-xs font-semibold text-foreground">Mesaj</Label>
+                    <Label htmlFor="enquiry-message" className="text-[13px] font-semibold text-foreground">Mesaj</Label>
                     <Textarea
                       id="enquiry-message"
                       value={enquiryMessage}
                       onChange={(e) => setEnquiryMessage(e.target.value)}
-                      className="min-h-[96px] border-[#DFDDD6] bg-white text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold"
+                      className="min-h-[100px] border-[#DFDDD6] bg-white text-[15px] text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold md:text-[15px]"
                     />
                   </div>
 
@@ -522,7 +522,7 @@ const CarDetails = () => {
                       onCheckedChange={(checked) => setEnquiryGdpr(checked as boolean)}
                       className="mt-0.5 border-[#CFCBC0] data-[state=checked]:bg-gold data-[state=checked]:text-ink"
                     />
-                    <Label htmlFor="enquiry-gdpr" className="text-xs font-normal leading-snug text-muted-foreground">
+                    <Label htmlFor="enquiry-gdpr" className="text-[13px] font-normal leading-relaxed text-muted-foreground">
                       Am citit și sunt de acord cu{" "}
                       <a
                         href="/politica-confidentialitate"
@@ -539,7 +539,7 @@ const CarDetails = () => {
                   <button
                     type="submit"
                     disabled={!enquiryGdpr || isSubmittingEnquiry}
-                    className="btn-gold mt-1 inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-6 text-sm font-bold text-ink"
+                    className="btn-gold mt-1 inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-6 text-[15px] font-bold text-ink"
                   >
                     <Send className="w-4 h-4" />
                     {isSubmittingEnquiry ? "Se trimite..." : "Trimite solicitarea"}
