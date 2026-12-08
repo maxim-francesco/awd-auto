@@ -90,7 +90,7 @@ const MasiniLaComanda = () => {
               Nu găsești mașina dorită?{" "}
               <span className="block text-gold-soft">O aducem noi pentru tine!</span>
             </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-muted sm:text-base">
               Spune-ne ce cauți și echipa noastră se va ocupa de tot procesul, de la căutare și verificare, până la livrare direct la ușa ta.
             </p>
           </AnimatedSection>
@@ -104,7 +104,7 @@ const MasiniLaComanda = () => {
             <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-foreground sm:text-4xl">
               Cum Funcționează?
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
               Procesul nostru este simplu, transparent și conceput pentru a-ți oferi liniște și siguranță.
             </p>
           </AnimatedSection>
@@ -119,7 +119,7 @@ const MasiniLaComanda = () => {
                   <h3 className="mt-4 text-[15px] font-bold leading-snug text-foreground sm:text-base">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground sm:text-[13px]">
+                  <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
                     {step.description}
                   </p>
                 </div>
@@ -143,7 +143,7 @@ const MasiniLaComanda = () => {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="name" className="text-xs font-semibold text-foreground">Nume și Prenume</Label>
+                    <Label htmlFor="name" className="text-[13px] font-semibold text-foreground">Nume și Prenume</Label>
                     <Input
                       id="name"
                       placeholder="Numele tău"
@@ -154,7 +154,7 @@ const MasiniLaComanda = () => {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="phone" className="text-xs font-semibold text-foreground">Telefon</Label>
+                    <Label htmlFor="phone" className="text-[13px] font-semibold text-foreground">Telefon</Label>
                     <Input
                       id="phone"
                       type="tel"
@@ -167,7 +167,7 @@ const MasiniLaComanda = () => {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="email" className="text-xs font-semibold text-foreground">Email</Label>
+                  <Label htmlFor="email" className="text-[13px] font-semibold text-foreground">Email</Label>
                   <Input
                     id="email"
                     type="email"
@@ -180,7 +180,7 @@ const MasiniLaComanda = () => {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="message" className="text-xs font-semibold text-foreground">Descrie mașina dorită</Label>
+                  <Label htmlFor="message" className="text-[13px] font-semibold text-foreground">Descrie mașina dorită</Label>
                   <Textarea
                     id="message"
                     placeholder="Ex: Audi A6, după 2019, sub 100.000 km, buget ~25.000€, scaune încălzite, trapă..."
@@ -198,7 +198,7 @@ const MasiniLaComanda = () => {
                     onCheckedChange={(checked) => setIsGdprChecked(checked as boolean)}
                     className="mt-0.5 border-[#CFCBC0] data-[state=checked]:bg-gold data-[state=checked]:text-ink"
                   />
-                  <Label htmlFor="gdpr-comanda" className="text-sm font-normal leading-snug text-muted-foreground">
+                  <Label htmlFor="gdpr-comanda" className="text-[13px] font-normal leading-relaxed text-muted-foreground">
                     Am citit și sunt de acord cu <a href="/politica-confidentialitate" target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-contrast underline hover:text-foreground">Politica de Confidențialitate</a> a site-ului.
                   </Label>
                 </div>

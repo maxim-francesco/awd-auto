@@ -23,12 +23,12 @@ const NotFound = () => {
             <p className="mt-3 text-xl font-bold text-ink-foreground sm:text-2xl">
               Oops! Pagina nu a fost găsită
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+            <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">
               Pagina pe care o căutați nu există sau a fost mutată.
             </p>
             <Link
               to="/"
-              className="btn-gold mt-7 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg px-6 text-sm font-bold text-ink"
+              className="btn-gold mt-7 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg px-6 text-[14px] font-bold text-ink"
             >
               <ArrowLeft className="h-4 w-4" />
               Înapoi Acasă

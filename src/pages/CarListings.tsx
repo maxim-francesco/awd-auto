@@ -160,7 +160,7 @@ const CarListings = () => {
       return (
         <div className="rounded-2xl border border-dashed border-border bg-white p-8 text-center">
           <h3 className="text-lg font-bold text-foreground">Nicio mașină găsită</h3>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+          <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-muted-foreground">
             Niciun autoturism nu corespunde filtrelor selectate. Încearcă să elimini din filtre sau să cauți altceva.
           </p>
           <Button onClick={clearAllFilters} variant="outline" className="mt-5 min-h-[44px] px-6">
@@ -189,7 +189,7 @@ const CarListings = () => {
             <h1 className="text-[2rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-ink-foreground sm:text-4xl lg:text-[2.65rem]">
               Găsește Mașina Potrivită în Stocul Nostru
             </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-muted sm:text-base">
               Folosește filtrele de mai jos pentru a explora oferta noastră completă de autoturisme rulate.
             </p>
           </div>
@@ -219,7 +219,7 @@ const CarListings = () => {
             <main className="min-w-0 lg:col-span-3">
               {/* Results count and sort */}
               <AnimatedSection className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                <div className="text-sm text-muted-foreground">
+                <div className="text-[14.5px] text-muted-foreground">
                   {!loading && (
                     <span>
                       Afișare <strong className="font-bold text-foreground">{facets.filteredListings.length}</strong> din{" "}

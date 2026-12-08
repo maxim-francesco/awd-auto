@@ -468,11 +468,11 @@ function FacetsAccordionContent({
       {/* Marca Facet */}
       {facets.marcaOptions.length > 0 && (
         <AccordionItem value="marca" className="border-border/60">
-          <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
+          <AccordionTrigger className="text-[12px] font-semibold uppercase tracking-[0.11em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
             <span className="flex items-center gap-2">
               Marcă
               {filters.marca.length > 0 && (
-                <span className="text-[11px] font-normal text-muted-foreground">
+                <span className="text-[12px] font-normal text-muted-foreground">
                   ({filters.marca.length})
                 </span>
               )}
@@ -491,11 +491,11 @@ function FacetsAccordionContent({
       {/* Model Facet (DEPENDENT) */}
       {facets.modelOptions.length > 0 && (
         <AccordionItem value="model" className="border-border/60">
-          <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
+          <AccordionTrigger className="text-[12px] font-semibold uppercase tracking-[0.11em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
             <span className="flex items-center gap-2">
               Model
               {filters.model.length > 0 && (
-                <span className="text-[11px] font-normal text-muted-foreground">
+                <span className="text-[12px] font-normal text-muted-foreground">
                   ({filters.model.length})
                 </span>
               )}
@@ -514,11 +514,11 @@ function FacetsAccordionContent({
       {/* Combustibil Facet */}
       {facets.fuelOptions.length > 0 && (
         <AccordionItem value="combustibil" className="border-border/60">
-          <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
+          <AccordionTrigger className="text-[12px] font-semibold uppercase tracking-[0.11em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
             <span className="flex items-center gap-2">
               Combustibil
               {filters.combustibil.length > 0 && (
-                <span className="text-[11px] font-normal text-muted-foreground">
+                <span className="text-[12px] font-normal text-muted-foreground">
                   ({filters.combustibil.length})
                 </span>
               )}
@@ -537,11 +537,11 @@ function FacetsAccordionContent({
       {/* Cutie de viteze Facet */}
       {facets.gearboxOptions.length > 0 && (
         <AccordionItem value="cutie" className="border-border/60">
-          <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
+          <AccordionTrigger className="text-[12px] font-semibold uppercase tracking-[0.11em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
             <span className="flex items-center gap-2">
               Cutie de viteze
               {filters.cutie.length > 0 && (
-                <span className="text-[11px] font-normal text-muted-foreground">
+                <span className="text-[12px] font-normal text-muted-foreground">
                   ({filters.cutie.length})
                 </span>
               )}
@@ -560,11 +560,11 @@ function FacetsAccordionContent({
       {/* Caroserie Facet */}
       {facets.bodyOptions.length > 0 && (
         <AccordionItem value="caroserie" className="border-border/60">
-          <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
+          <AccordionTrigger className="text-[12px] font-semibold uppercase tracking-[0.11em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
             <span className="flex items-center gap-2">
               Caroserie
               {filters.caroserie.length > 0 && (
-                <span className="text-[11px] font-normal text-muted-foreground">
+                <span className="text-[12px] font-normal text-muted-foreground">
                   ({filters.caroserie.length})
                 </span>
               )}
@@ -583,11 +583,11 @@ function FacetsAccordionContent({
       {/* TVA Facet */}
       {facets.tvaOptions.length > 0 && (
         <AccordionItem value="tva" className="border-border/60">
-          <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
+          <AccordionTrigger className="text-[12px] font-semibold uppercase tracking-[0.11em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
             <span className="flex items-center gap-2">
               TVA
               {filters.tva.length > 0 && (
-                <span className="text-[11px] font-normal text-muted-foreground">
+                <span className="text-[12px] font-normal text-muted-foreground">
                   ({filters.tva.length})
                 </span>
               )}
@@ -605,11 +605,11 @@ function FacetsAccordionContent({
 
       {/* Preț Range */}
       <AccordionItem value="pret" className="border-border/60">
-        <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
+        <AccordionTrigger className="text-[12px] font-semibold uppercase tracking-[0.11em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
           <span className="flex items-center gap-2">
             Preț (€)
             {(filters.pret_min || filters.pret_max) && (
-              <span className="text-[11px] font-normal text-muted-foreground">(Activ)</span>
+              <span className="text-[12px] font-normal text-muted-foreground">(Activ)</span>
             )}
           </span>
         </AccordionTrigger>
@@ -641,11 +641,11 @@ function FacetsAccordionContent({
 
       {/* An Range */}
       <AccordionItem value="an" className="border-border/60">
-        <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
+        <AccordionTrigger className="text-[12px] font-semibold uppercase tracking-[0.11em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
           <span className="flex items-center gap-2">
             An Fabricație
             {(filters.an_min || filters.an_max) && (
-              <span className="text-[11px] font-normal text-muted-foreground">(Activ)</span>
+              <span className="text-[12px] font-normal text-muted-foreground">(Activ)</span>
             )}
           </span>
         </AccordionTrigger>
@@ -677,11 +677,11 @@ function FacetsAccordionContent({
 
       {/* Kilometraj Range */}
       <AccordionItem value="km" className="border-border/60">
-        <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
+        <AccordionTrigger className="text-[12px] font-semibold uppercase tracking-[0.11em] text-muted-foreground py-3.5 hover:text-foreground hover:no-underline">
           <span className="flex items-center gap-2">
             Kilometraj (km)
             {(filters.km_min || filters.km_max) && (
-              <span className="text-[11px] font-normal text-muted-foreground">(Activ)</span>
+              <span className="text-[12px] font-normal text-muted-foreground">(Activ)</span>
             )}
           </span>
         </AccordionTrigger>
@@ -797,7 +797,7 @@ export function StockFilters({
                 <SlidersHorizontal className="w-4 h-4" />
                 <span>Filtre</span>
                 {activeCount > 0 && (
-                  <Badge variant="secondary" className="bg-gold/15 px-1.5 py-0.5 text-[11px] font-bold text-gold-contrast">
+                  <Badge variant="secondary" className="bg-gold/15 px-1.5 py-0.5 text-[12px] font-bold text-gold-contrast">
                     {activeCount}
                   </Badge>
                 )}
@@ -1083,7 +1083,7 @@ export function DesktopFilterSidebar({
     <aside className="hidden lg:block lg:col-span-1">
       <div className="sticky top-24 rounded-2xl border border-[#E4E1D8] bg-white p-5 shadow-[0_1px_2px_rgba(16,18,21,0.04),0_18px_40px_-30px_rgba(16,18,21,0.25)]">
         <div className="mb-3 flex items-center justify-between border-b border-[#ECEAE3] pb-3">
-          <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">Filtre Stoc</h2>
+          <h2 className="text-[12px] font-bold uppercase tracking-[0.16em] text-foreground">Filtre Stoc</h2>
           {hasActiveFilters && (
             <button
               type="button"

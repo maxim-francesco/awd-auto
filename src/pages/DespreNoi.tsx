@@ -107,7 +107,7 @@ const DespreNoi = () => {
                     "Fiecare mașină are o poveste și fiecare client are un vis. Misiunea mea este să le aduc împreună. La AWD Auto, nu facem compromisuri când vine vorba de calitate și corectitudine. O mașină excelentă și un client fericit sunt cea mai mare satisfacție a mea."
                   </p>
                 </blockquote>
-                <figcaption className="mt-5 text-sm font-semibold text-foreground sm:text-[15px]">
+                <figcaption className="mt-5 text-[15px] font-semibold text-foreground">
                   - Laurentiu Csibi, Fondator AWD Auto
                 </figcaption>
               </figure>
@@ -145,7 +145,7 @@ const DespreNoi = () => {
                 <p className="mt-6 text-[1.2rem] italic leading-[1.55] text-ink-foreground/90 sm:text-[1.3rem] lg:text-[1.5rem]">
                   "{featuredTestimonial.review}"
                 </p>
-                <footer className="mt-6 text-sm font-bold tracking-[-0.01em] text-ink-foreground/80">
+                <footer className="mt-6 text-[15px] font-bold tracking-[-0.01em] text-ink-foreground/80">
                   — {featuredTestimonial.name}
                 </footer>
               </article>
@@ -168,7 +168,7 @@ const DespreNoi = () => {
                       <p className="mt-3 text-[15px] leading-[1.7] text-ink-muted sm:text-base">
                         "{testimonial.review}"
                       </p>
-                      <footer className="mt-3 text-[13px] font-bold text-ink-foreground/75">
+                      <footer className="mt-3 text-[14px] font-bold text-ink-foreground/75">
                         — {testimonial.name}
                       </footer>
                     </article>

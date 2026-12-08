@@ -34,7 +34,7 @@ const GoogleReviewsSection = () => {
               Ce spun clienții noștri
             </h2>
             {placeDetails && (
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
                 Bazat pe {placeDetails.user_ratings_total} de recenzii cu o notă medie de {placeDetails.rating} din 5.
               </p>
             )}
@@ -82,11 +82,11 @@ const GoogleReviewsSection = () => {
                           />
                           <div className="min-w-0">
                             <p className="truncate text-sm font-bold leading-snug text-foreground">{review.author_name}</p>
-                            <p className="text-[11px] text-muted-foreground">{review.relative_time_description}</p>
+                            <p className="text-[12px] text-muted-foreground">{review.relative_time_description}</p>
                           </div>
                         </div>
                         <div className="mb-3">{renderStars(review.rating)}</div>
-                        <p className="line-clamp-4 text-[13px] leading-relaxed text-foreground/80">
+                        <p className="line-clamp-4 text-[14px] leading-relaxed text-foreground/85">
                           “{review.text}”
                         </p>
                       </div>
@@ -99,7 +99,7 @@ const GoogleReviewsSection = () => {
                     href={REVIEWS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-foreground underline decoration-gold/50 underline-offset-4 transition-colors hover:text-gold-contrast"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-foreground underline decoration-gold/50 underline-offset-4 transition-colors hover:text-gold-contrast"
                   >
                     Vezi toate recenziile
                     <ExternalLink className="h-3.5 w-3.5" />

@@ -71,7 +71,7 @@ const Finantare = () => {
             <h1 className="text-[2rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-ink-foreground sm:text-4xl lg:text-[2.65rem]">
               Finanțare
             </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-muted sm:text-base">
               Colaborăm cu parteneri financiari de renume pentru a oferi soluții de leasing și credit auto personalizate, adaptate nevoilor dumneavoastră.
             </p>
           </AnimatedSection>
@@ -97,37 +97,37 @@ const Finantare = () => {
               <div className="rounded-2xl border border-[#E4E1D8] bg-white p-5 shadow-[0_1px_2px_rgba(16,18,21,0.04),0_18px_40px_-30px_rgba(16,18,21,0.2)] sm:p-7">
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="name-contact" className="text-xs font-semibold text-foreground">Nume*</Label>
+                    <Label htmlFor="name-contact" className="text-[13px] font-semibold text-foreground">Nume*</Label>
                     <Input
                       id="name-contact"
                       placeholder="Numele tău"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="min-h-[44px] bg-white border-[#DFDDD6] text-foreground focus-visible:ring-gold"
+                      className="min-h-[46px] bg-white border-[#DFDDD6] text-[15px] text-foreground focus-visible:ring-gold md:text-[15px]"
                       required
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="email-contact" className="text-xs font-semibold text-foreground">Email*</Label>
+                    <Label htmlFor="email-contact" className="text-[13px] font-semibold text-foreground">Email*</Label>
                     <Input
                       id="email-contact"
                       type="email"
                       placeholder="adresa@email.ro"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="min-h-[44px] bg-white border-[#DFDDD6] text-foreground focus-visible:ring-gold"
+                      className="min-h-[46px] bg-white border-[#DFDDD6] text-[15px] text-foreground focus-visible:ring-gold md:text-[15px]"
                       required
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="phone-contact" className="text-xs font-semibold text-foreground">Număr de telefon*</Label>
+                    <Label htmlFor="phone-contact" className="text-[13px] font-semibold text-foreground">Număr de telefon*</Label>
                     <Input
                       id="phone-contact"
                       type="tel"
                       placeholder="+40 722 123 456"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="min-h-[44px] bg-white border-[#DFDDD6] text-foreground focus-visible:ring-gold"
+                      className="min-h-[46px] bg-white border-[#DFDDD6] text-[15px] text-foreground focus-visible:ring-gold md:text-[15px]"
                       required
                     />
                   </div>
@@ -138,7 +138,7 @@ const Finantare = () => {
                       onCheckedChange={(checked) => setIsGdprChecked(checked as boolean)}
                       className="mt-0.5 border-[#CFCBC0] data-[state=checked]:bg-gold data-[state=checked]:text-ink"
                     />
-                    <Label htmlFor="gdpr-finantare" className="text-xs font-normal text-muted-foreground leading-snug">
+                    <Label htmlFor="gdpr-finantare" className="text-[13px] font-normal leading-relaxed text-muted-foreground">
                       Sunt de acord ca datele mele să fie procesate în vederea realizării ofertei solicitate.
                     </Label>
                   </div>
@@ -169,13 +169,13 @@ const Finantare = () => {
             <TabsList className="grid w-full grid-cols-2 h-auto rounded-xl border border-[#E4E1D8] bg-white p-1.5">
               <TabsTrigger
                 value="tbi"
-                className="min-w-0 whitespace-normal rounded-lg px-2 py-3 text-center text-[13px] font-semibold leading-tight text-muted-foreground data-[state=active]:bg-gold data-[state=active]:text-ink data-[state=active]:font-bold transition-all sm:text-sm"
+                className="min-w-0 whitespace-normal rounded-lg px-2 py-3 text-center text-[14px] font-semibold leading-tight text-muted-foreground data-[state=active]:bg-gold data-[state=active]:text-ink data-[state=active]:font-bold transition-all sm:text-[14.5px]"
               >
                 Detalii TBI Bank
               </TabsTrigger>
               <TabsTrigger
                 value="unicredit"
-                className="min-w-0 whitespace-normal rounded-lg px-2 py-3 text-center text-[13px] font-semibold leading-tight text-muted-foreground data-[state=active]:bg-gold data-[state=active]:text-ink data-[state=active]:font-bold transition-all sm:text-sm"
+                className="min-w-0 whitespace-normal rounded-lg px-2 py-3 text-center text-[14px] font-semibold leading-tight text-muted-foreground data-[state=active]:bg-gold data-[state=active]:text-ink data-[state=active]:font-bold transition-all sm:text-[14.5px]"
               >
                 Detalii UniCredit Consumer Financing
               </TabsTrigger>
@@ -192,7 +192,7 @@ const Finantare = () => {
                   
                   <div className="space-y-4">
                     <h4 className="font-semibold text-gold-contrast">Criterii de eligibilitate:</h4>
-                    <ul className="list-none space-y-2.5 text-sm text-muted-foreground">
+                    <ul className="list-none space-y-2.5 text-[15px] leading-relaxed text-muted-foreground">
                       <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-gold-contrast mt-0.5 flex-shrink-0" /><span>Vârsta: 18-75 ani (la terminarea creditului)</span></li>
                       <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-gold-contrast mt-0.5 flex-shrink-0" /><span>Minim 3 luni la actualul angajator (3 salarii încasate și declarate la ANAF)</span></li>
                       <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-gold-contrast mt-0.5 flex-shrink-0" /><span>Salariu minim: 2000 lei</span></li>
@@ -204,7 +204,7 @@ const Finantare = () => {
 
                   <div className="space-y-2">
                     <h4 className="font-semibold text-gold-contrast">Detalii Credit:</h4>
-                    <ul className="list-none space-y-2 text-sm text-muted-foreground">
+                    <ul className="list-none space-y-2 text-[15px] leading-relaxed text-muted-foreground">
                       <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-gold-contrast mt-0.5 flex-shrink-0" /><span>Sumă finanțată: 3.000 - 150.000 RON</span></li>
                       <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-gold-contrast mt-0.5 flex-shrink-0" /><span>Timp de răspuns: 15 min - 120 min</span></li>
                     </ul>
@@ -212,7 +212,7 @@ const Finantare = () => {
 
                   <div className="space-y-2">
                     <h4 className="font-semibold text-gold-contrast">Criterii pentru Venituri din Străinătate:</h4>
-                    <ul className="list-none space-y-2 text-sm text-muted-foreground">
+                    <ul className="list-none space-y-2 text-[15px] leading-relaxed text-muted-foreground">
                       <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-gold-contrast mt-0.5 flex-shrink-0" /><span>Contract de muncă pe perioadă nedeterminată, cu o vechime de minim 6 luni.</span></li>
                       <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-gold-contrast mt-0.5 flex-shrink-0" /><span>Dacă aveți Istoric Creditare în România în ultimii 5 ani, nu aveți nevoie de girant. Dacă nu, este nevoie de un girant angajat de minim 3 luni (se acceptă și pensionari).</span></li>
                     </ul>
@@ -227,7 +227,7 @@ const Finantare = () => {
 
                   <div className="space-y-3">
                     <h4 className="font-semibold text-gold-contrast">Criterii de Eligibilitate:</h4>
-                    <ul className="list-none space-y-2.5 text-sm text-muted-foreground">
+                    <ul className="list-none space-y-2.5 text-[15px] leading-relaxed text-muted-foreground">
                       <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-gold-contrast mt-0.5 flex-shrink-0" /><span>Cifră de afaceri minimă: 500.000 RON</span></li>
                       <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-gold-contrast mt-0.5 flex-shrink-0" /><span>Cifră de afaceri minimă (transport și construcții): 1.500.000 RON</span></li>
                       <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-gold-contrast mt-0.5 flex-shrink-0" /><span>Vechime firmă: minim 1 an</span></li>
@@ -237,7 +237,7 @@ const Finantare = () => {
 
                   <div className="space-y-3">
                     <h4 className="font-semibold text-gold-contrast">Detalii Finanțare:</h4>
-                    <ul className="list-none space-y-2 text-sm text-muted-foreground">
+                    <ul className="list-none space-y-2 text-[15px] leading-relaxed text-muted-foreground">
                       <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-gold-contrast mt-0.5 flex-shrink-0" /><span>Sumă maximă finanțată: 250.000 RON</span></li>
                       <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-gold-contrast mt-0.5 flex-shrink-0" /><span>Se finanțează până la 10% din cifra de afaceri.</span></li>
                     </ul>
@@ -263,7 +263,7 @@ const Finantare = () => {
                 <div className="space-y-4">
                   <h3 className="text-lg font-bold mb-3 text-gold-contrast">Caracteristici Produs</h3>
                   
-                  <ul className="list-none space-y-3 text-sm text-muted-foreground">
+                  <ul className="list-none space-y-3 text-[15px] leading-relaxed text-muted-foreground">
                     <li><strong className="text-foreground">Tip bun:</strong> Autoturism rulat</li>
                     <li><strong className="text-foreground">Perioadă maximă:</strong> Până la 5 ani</li>
                     <li><strong className="text-foreground">Dobândă:</strong> Fixă pe toată perioada creditului</li>
@@ -272,7 +272,7 @@ const Finantare = () => {
                     <li><strong className="text-foreground">Asigurare de viață:</strong> Opțională</li>
                     <li>
                       <strong className="text-foreground">Avans minim:</strong>
-                      <ul className="list-['-_'] list-outside pl-5 mt-1 space-y-1 text-xs">
+                      <ul className="list-['-_'] list-outside pl-5 mt-1 space-y-1 text-[13px] leading-relaxed">
                         <li><strong>0%</strong> pentru credite de până la 150.000 RON</li>
                         <li><strong>10%</strong> pentru credite între 150.001 și 200.000 RON</li>
                         <li><strong>20%</strong> pentru credite de peste 200.000 RON</li>
@@ -285,10 +285,10 @@ const Finantare = () => {
                 <div className="space-y-4">
                   <h3 className="text-lg font-bold mb-3 text-gold-contrast">Condiții de Acordare (Persoane Fizice)</h3>
                   
-                  <p className="text-sm text-muted-foreground">Vârsta între <strong className="text-foreground">22 și 70 de ani</strong> (la finalizarea contractului).</p>
+                  <p className="text-[15px] leading-relaxed text-muted-foreground">Vârsta între <strong className="text-foreground">22 și 70 de ani</strong> (la finalizarea contractului).</p>
 
                   <h4 className="font-semibold text-gold-contrast pt-2">Documente Necesare:</h4>
-                  <ul className="list-none space-y-2 text-sm text-muted-foreground">
+                  <ul className="list-none space-y-2 text-[15px] leading-relaxed text-muted-foreground">
                     <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-gold-contrast mt-0.5 flex-shrink-0" /><span>Actul de identitate</span></li>
                     <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-gold-contrast mt-0.5 flex-shrink-0" /><span>Acord de consultare ANAF (se completează la locație)</span></li>
                     <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-gold-contrast mt-0.5 flex-shrink-0" /><span>Documente doveditoare pentru alte venituri (chirii, dividente, etc.)</span></li>
@@ -319,7 +319,7 @@ const Finantare = () => {
                   </div>
                   <div>
                     <h4 className="font-bold text-foreground">Identificare Reprezentant Legal</h4>
-                    <p className="text-sm text-muted-foreground">Copie a actului de identitate pentru administratorul sau reprezentantul legal al firmei.</p>
+                    <p className="text-[15px] leading-relaxed text-muted-foreground">Copie a actului de identitate pentru administratorul sau reprezentantul legal al firmei.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
@@ -328,7 +328,7 @@ const Finantare = () => {
                   </div>
                   <div>
                     <h4 className="font-bold text-foreground">Certificat de Înregistrare</h4>
-                    <p className="text-sm text-muted-foreground">Copie a Certificatului de Înregistrare a companiei (CUI).</p>
+                    <p className="text-[15px] leading-relaxed text-muted-foreground">Copie a Certificatului de Înregistrare a companiei (CUI).</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
@@ -337,7 +337,7 @@ const Finantare = () => {
                   </div>
                   <div>
                     <h4 className="font-bold text-foreground">Bilanțuri Contabile</h4>
-                    <p className="text-sm text-muted-foreground">Ultimele bilanțuri contabile anuale.</p>
+                    <p className="text-[15px] leading-relaxed text-muted-foreground">Ultimele bilanțuri contabile anuale.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
@@ -346,7 +346,7 @@ const Finantare = () => {
                   </div>
                   <div>
                     <h4 className="font-bold text-foreground">Balanță Contabilă Lunară</h4>
-                    <p className="text-sm text-muted-foreground">Cea mai recentă balanță contabilă lunară.</p>
+                    <p className="text-[15px] leading-relaxed text-muted-foreground">Cea mai recentă balanță contabilă lunară.</p>
                   </div>
                 </li>
               </ul>
@@ -370,23 +370,35 @@ const Finantare = () => {
             <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-ink-foreground lg:text-4xl">
               Partenerii Noștri de Încredere
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm text-ink-muted sm:text-base">
+            <p className="mx-auto mt-3 max-w-2xl text-[15px] text-ink-muted sm:text-base">
               Colaborăm cu lideri de piață pentru a vă oferi cele mai avantajoase și flexibile soluții de finanțare.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start max-w-5xl mx-auto">
+          <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-12">
             {/* Credit Auto */}
             <div className="rounded-2xl border border-ink-border bg-ink-raised p-6 text-center space-y-5">
               <h3 className="text-xl font-bold text-gold">Credit Auto</h3>
-              <div className="grid grid-cols-2 gap-6 pt-2">
-                <div className="flex flex-col items-center justify-center gap-3">
-                  <img src={unicreditLogo} alt="Logo UniCredit Consumer Financing" className="h-16 w-auto object-contain" />
-                  <p className="text-xs font-semibold text-ink-muted">UniCredit Consumer Financing</p>
+              <div className="grid grid-cols-2 gap-4 pt-1">
+                <div className="flex flex-col items-center gap-3">
+                  <div className="flex h-24 w-full items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.04] px-3">
+                    <img
+                      src={unicreditLogo}
+                      alt="Logo UniCredit Consumer Financing"
+                      className="h-[52px] w-auto max-w-full object-contain"
+                    />
+                  </div>
+                  <p className="text-center text-[13px] font-semibold leading-snug text-ink-foreground/80">UniCredit Consumer Financing</p>
                 </div>
-                <div className="flex flex-col items-center justify-center gap-3">
-                  <img src={tbiLogo} alt="TBI Bank Logo" className="h-14 w-auto object-contain" />
-                  <p className="text-xs font-semibold text-ink-muted">TBI Bank</p>
+                <div className="flex flex-col items-center gap-3">
+                  <div className="flex h-24 w-full items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.04] px-3">
+                    <img
+                      src={tbiLogo}
+                      alt="TBI Bank Logo"
+                      className="h-[76px] w-auto max-w-full object-contain"
+                    />
+                  </div>
+                  <p className="text-center text-[13px] font-semibold leading-snug text-ink-foreground/80">TBI Bank</p>
                 </div>
               </div>
             </div>
@@ -394,9 +406,17 @@ const Finantare = () => {
             {/* Leasing Auto */}
             <div className="rounded-2xl border border-ink-border bg-ink-raised p-6 text-center space-y-5">
               <h3 className="text-xl font-bold text-gold">Leasing Auto</h3>
-              <div className="flex flex-col items-center justify-center gap-3 pt-2">
-                <img src={porscheLogo} alt="Porsche Leasing Logo" className="h-16 w-auto object-contain" />
-                <p className="text-xs font-semibold text-ink-muted">Porsche Leasing</p>
+              <div className="pt-1">
+                <div className="mx-auto flex w-full max-w-[15rem] flex-col items-center gap-3">
+                  <div className="flex h-24 w-full items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.04] px-3">
+                    <img
+                      src={porscheLogo}
+                      alt="Porsche Leasing Logo"
+                      className="max-h-[52px] w-auto max-w-full rounded-[3px] object-contain"
+                    />
+                  </div>
+                  <p className="text-center text-[13px] font-semibold leading-snug text-ink-foreground/80">Porsche Leasing</p>
+                </div>
               </div>
             </div>
           </div>

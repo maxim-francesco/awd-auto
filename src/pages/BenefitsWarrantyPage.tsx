@@ -122,7 +122,7 @@ const BenefitsWarrantyPage = () => {
             <h1 className="text-[2rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-ink-foreground sm:text-4xl lg:text-[2.65rem]">
               Liniștea Ta Este Prioritatea Noastră
             </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-muted sm:text-base">
               Află detalii despre pachetul de garanție PLUS inclus la fiecare achiziție și despre opțiunile de upgrade disponibile pentru liniștea ta completă.
             </p>
           </AnimatedSection>
@@ -136,7 +136,7 @@ const BenefitsWarrantyPage = () => {
             <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-foreground sm:text-4xl">
               Pachete de Garanție Extinsă
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
               Oferite prin partenerul nostru de încredere <strong className="font-semibold text-foreground">Defend Insurance</strong>, pentru o experiență fără griji.
             </p>
           </AnimatedSection>
@@ -151,7 +151,7 @@ const BenefitsWarrantyPage = () => {
                 }`}>
                   <div className={`h-1 w-full ${plan.isIncluded ? "bg-gold" : "bg-gold/30"}`} />
                   {plan.isIncluded && (
-                    <div className="absolute right-4 top-4 rounded-full bg-gold px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-ink">
+                    <div className="absolute right-4 top-4 rounded-full bg-gold px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-ink">
                       INCLUS ÎN PREȚ
                     </div>
                   )}
@@ -163,7 +163,7 @@ const BenefitsWarrantyPage = () => {
                       Programul {plan.title}
                     </h3>
                     {plan.isUpgrade && (
-                      <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                      <p className="mt-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                         Opțiune de Upgrade
                       </p>
                     )}
@@ -171,38 +171,38 @@ const BenefitsWarrantyPage = () => {
 
                   <div className="flex flex-grow flex-col gap-4 p-5">
                     <div className="rounded-xl border border-[#ECEAE3] bg-[#FAF9F6] p-3.5">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Eligibilitate</p>
+                      <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Eligibilitate</p>
                       <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1.5">
                         <div className="flex items-center gap-1.5">
                           <Calendar className="h-3.5 w-3.5 shrink-0 text-gold-contrast" />
-                          <span className="text-xs font-semibold text-foreground">Maxim {plan.eligibility.age} ani</span>
+                          <span className="text-[13px] font-semibold text-foreground">Maxim {plan.eligibility.age} ani</span>
                         </div>
                         <div className="flex items-center gap-1.5">
                           <Target className="h-3.5 w-3.5 shrink-0 text-gold-contrast" />
-                          <span className="text-xs font-semibold text-foreground">Maxim {plan.eligibility.mileage.toLocaleString()} km</span>
+                          <span className="text-[13px] font-semibold text-foreground">Maxim {plan.eligibility.mileage.toLocaleString()} km</span>
                         </div>
                       </div>
                     </div>
 
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Acoperire</p>
-                      <p className="mt-1.5 text-[12.5px] leading-relaxed text-foreground">{plan.coverage}</p>
+                      <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Acoperire</p>
+                      <p className="mt-1.5 text-[14px] leading-relaxed text-foreground">{plan.coverage}</p>
                     </div>
 
                     {plan.claimLimit && (
                       <div>
-                        <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Limită de îndeplinire</p>
-                        <p className="mt-1.5 text-[12.5px] font-semibold text-foreground">{plan.claimLimit}</p>
+                        <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Limită de îndeplinire</p>
+                        <p className="mt-1.5 text-[14px] font-semibold text-foreground">{plan.claimLimit}</p>
                       </div>
                     )}
 
                     <Separator className="bg-[#ECEAE3]" />
 
                     <div>
-                      <h4 className="text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Exemple de componente acoperite</h4>
+                      <h4 className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Exemple de componente acoperite</h4>
                       <ul className="mt-2.5 grid grid-cols-2 gap-x-2 gap-y-1.5">
                         {plan.coveredComponents.map((comp, i) => (
-                          <li key={i} className="flex items-start gap-1.5 text-[11.5px] leading-snug text-foreground/80">
+                          <li key={i} className="flex items-start gap-1.5 text-[13px] leading-snug text-foreground/90">
                             <Check className="mt-0.5 h-3 w-3 shrink-0 text-gold-contrast" />
                             <span>{comp}</span>
                           </li>
@@ -211,8 +211,8 @@ const BenefitsWarrantyPage = () => {
                     </div>
 
                     <div className="mt-auto border-t border-[#ECEAE3] pt-3.5">
-                      <h4 className="text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Parametri Opționali</h4>
-                      <p className="mt-1.5 text-xs">
+                      <h4 className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Parametri Opționali</h4>
+                      <p className="mt-1.5 text-[13px]">
                         <span className="text-muted-foreground">Perioadă:</span>{" "}
                         <span className="font-semibold text-foreground">{plan.period}</span>
                       </p>
@@ -228,7 +228,7 @@ const BenefitsWarrantyPage = () => {
               <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-gold-contrast sm:mt-0" />
               <div>
                 <h4 className="text-sm font-bold text-foreground sm:text-base">Notă importantă pentru vehicule hibrid</h4>
-                <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">Pentru mașinile de tip PHEV (Plug-in Hybrid) și HEV (Hybrid), pachetele de garanție acoperă și componentele specifice sistemului de propulsie hibrid.</p>
+                <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">Pentru mașinile de tip PHEV (Plug-in Hybrid) și HEV (Hybrid), pachetele de garanție acoperă și componentele specifice sistemului de propulsie hibrid.</p>
               </div>
             </div>
           </AnimatedSection>
@@ -254,7 +254,7 @@ const BenefitsWarrantyPage = () => {
                   <h3 className="mt-4 text-[15px] font-bold leading-snug text-foreground">
                     {benefit.title}
                   </h3>
-                  <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground">
+                  <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
                     {benefit.description}
                   </p>
                 </div>
@@ -279,7 +279,7 @@ const BenefitsWarrantyPage = () => {
                 <AccordionTrigger className="px-5 py-4 text-left text-[15px] font-bold text-foreground hover:no-underline sm:px-6 sm:text-base">
                   {item.question}
                 </AccordionTrigger>
-                <AccordionContent className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground sm:px-6">
+                <AccordionContent className="px-5 pb-5 text-[15px] leading-relaxed text-muted-foreground sm:px-6">
                   {item.answer}
                 </AccordionContent>
               </AccordionItem>

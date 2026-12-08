@@ -64,13 +64,13 @@ const CarCard = ({ listing, tone = 'light' }: CarCardProps) => {
         />
 
         {isVatDeductible && !isSold && (
-          <span className="absolute right-3 top-3 z-10 rounded-md bg-gold px-2 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-ink shadow-sm">
+          <span className="absolute right-3 top-3 z-10 rounded-md bg-gold px-2 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-ink shadow-sm">
             TVA Deductibil
           </span>
         )}
 
         {isSold && (
-          <span className="absolute bottom-3 left-3 inline-flex items-center rounded-md border border-black/5 bg-[#F5F4F0]/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-ink-deep shadow-sm">
+          <span className="absolute bottom-3 left-3 inline-flex items-center rounded-md border border-black/5 bg-[#F5F4F0]/95 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-deep shadow-sm">
             Vândut
           </span>
         )}
@@ -82,7 +82,7 @@ const CarCard = ({ listing, tone = 'light' }: CarCardProps) => {
           {!isSold ? (
             <Link to={`/masini-disponibile/${listing.id}`} state={{ listing }} className="block">
               <h3 className={cn(
-                "line-clamp-2 text-[1.05rem] font-bold leading-snug transition-colors",
+                "text-[1.18rem] font-bold leading-snug transition-colors sm:text-[1.08rem] lg:text-[1.1rem]",
                 isDarkTone ? "text-white/90 group-hover:text-gold" : "text-foreground group-hover:text-gold-contrast"
               )}>
                 {listing.title}
@@ -90,7 +90,7 @@ const CarCard = ({ listing, tone = 'light' }: CarCardProps) => {
             </Link>
           ) : (
             <h3 className={cn(
-              "line-clamp-2 text-[1.05rem] font-bold leading-snug",
+              "text-[1.18rem] font-bold leading-snug sm:text-[1.08rem] lg:text-[1.1rem]",
               isDarkTone ? "text-white/80" : "text-muted-foreground"
             )}>
               {listing.title}
@@ -99,23 +99,23 @@ const CarCard = ({ listing, tone = 'light' }: CarCardProps) => {
 
           {!isSold && (
             <div className={cn(
-              "mt-4 grid grid-cols-2 gap-x-3 gap-y-2.5 border-t pt-4 text-[12px]",
-              isDarkTone ? "border-white/[0.08] text-steel" : "border-[#ECEAE3] text-muted-foreground"
+              "mt-4 grid grid-cols-2 gap-x-3 gap-y-2.5 border-t pt-4 text-[15px] sm:text-[14px] lg:text-[14.5px]",
+              isDarkTone ? "border-white/[0.08] text-ink-muted" : "border-[#ECEAE3] text-muted-foreground"
             )}>
               <div className="flex min-w-0 items-center gap-2">
-                <Gauge className={cn("h-3.5 w-3.5 shrink-0", isDarkTone ? "text-gold/75" : "text-gold-contrast/70")} />
+                <Gauge className={cn("h-4 w-4 shrink-0", isDarkTone ? "text-gold/80" : "text-gold-contrast/75")} />
                 <span className="truncate">{mileage ? `${mileage} km` : "N/A"}</span>
               </div>
               <div className="flex min-w-0 items-center gap-2">
-                <Calendar className={cn("h-3.5 w-3.5 shrink-0", isDarkTone ? "text-gold/75" : "text-gold-contrast/70")} />
+                <Calendar className={cn("h-4 w-4 shrink-0", isDarkTone ? "text-gold/80" : "text-gold-contrast/75")} />
                 <span className="truncate">{year || "N/A"}</span>
               </div>
               <div className="flex min-w-0 items-center gap-2">
-                <Fuel className={cn("h-3.5 w-3.5 shrink-0", isDarkTone ? "text-gold/75" : "text-gold-contrast/70")} />
+                <Fuel className={cn("h-4 w-4 shrink-0", isDarkTone ? "text-gold/80" : "text-gold-contrast/75")} />
                 <span className="truncate">{fuelType || "N/A"}</span>
               </div>
               <div className="flex min-w-0 items-center gap-2">
-                <Settings className={cn("h-3.5 w-3.5 shrink-0", isDarkTone ? "text-gold/75" : "text-gold-contrast/70")} />
+                <Settings className={cn("h-4 w-4 shrink-0", isDarkTone ? "text-gold/80" : "text-gold-contrast/75")} />
                 <span className="truncate">{transmission || "N/A"}</span>
               </div>
             </div>
@@ -146,7 +146,7 @@ const CarCard = ({ listing, tone = 'light' }: CarCardProps) => {
               to={`/masini-disponibile/${listing.id}`}
               state={{ listing }}
               className={cn(
-                "mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-4 text-[13px] font-semibold transition-colors",
+                "mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-4 text-[14px] font-semibold transition-colors",
                 isDarkTone
                   ? "bg-gold text-ink hover:brightness-105"
                   : "bg-ink text-white hover:bg-ink-deep"
@@ -160,7 +160,7 @@ const CarCard = ({ listing, tone = 'light' }: CarCardProps) => {
               type="button"
               disabled
               className={cn(
-                "mt-4 flex min-h-11 w-full cursor-not-allowed items-center justify-center rounded-lg px-4 text-[13px] font-semibold opacity-50",
+                "mt-4 flex min-h-11 w-full cursor-not-allowed items-center justify-center rounded-lg px-4 text-[14px] font-semibold opacity-50",
                 isDarkTone ? "bg-gold text-ink" : "bg-ink text-white"
               )}
             >

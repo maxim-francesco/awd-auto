@@ -73,7 +73,7 @@ const Contact = () => {
             <h1 className="text-[2rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-ink-foreground sm:text-4xl lg:text-[2.65rem]">
               Contactează AWD Auto - Parc Auto în Cluj-Napoca
             </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-muted sm:text-base">
               Suntem aici să vă ajutăm să găsiți mașina perfectă pentru dumneavoastră. Contactați-ne pentru mai multe informații.
             </p>
           </div>
@@ -97,8 +97,8 @@ const Contact = () => {
                       <MapPin className="h-4.5 w-4.5" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Adresa</h3>
-                      <p className="mt-1.5 text-[13px] leading-relaxed text-foreground">
+                      <h3 className="text-[12px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Adresa</h3>
+                      <p className="mt-1.5 text-[14.5px] leading-relaxed text-foreground">
                         Strada Plevnei 117<br />
                         Cluj-Napoca, 400394, România
                       </p>
@@ -110,11 +110,11 @@ const Contact = () => {
                       <Phone className="h-4.5 w-4.5" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Telefon</h3>
-                      <a href="tel:0752228593" className="mt-1.5 block text-[13px] font-semibold text-foreground transition-colors hover:text-gold-contrast">
+                      <h3 className="text-[12px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Telefon</h3>
+                      <a href="tel:0752228593" className="mt-1.5 block text-[14.5px] font-semibold text-foreground transition-colors hover:text-gold-contrast">
                         0752 228 593
                       </a>
-                      <a href="tel:0752575616" className="mt-0.5 block text-[13px] font-semibold text-foreground transition-colors hover:text-gold-contrast">
+                      <a href="tel:0752575616" className="mt-0.5 block text-[14.5px] font-semibold text-foreground transition-colors hover:text-gold-contrast">
                         0752 575 616
                       </a>
                     </div>
@@ -125,11 +125,11 @@ const Contact = () => {
                       <Mail className="h-4.5 w-4.5" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Email</h3>
-                      <a href="mailto:contact@awdauto.ro" className="mt-1.5 block break-all text-[13px] font-semibold text-foreground transition-colors hover:text-gold-contrast">
+                      <h3 className="text-[12px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Email</h3>
+                      <a href="mailto:contact@awdauto.ro" className="mt-1.5 block break-all text-[14.5px] font-semibold text-foreground transition-colors hover:text-gold-contrast">
                         contact@awdauto.ro
                       </a>
-                      <a href="mailto:vanzari@awdauto.ro" className="mt-0.5 block break-all text-[13px] font-semibold text-foreground transition-colors hover:text-gold-contrast">
+                      <a href="mailto:vanzari@awdauto.ro" className="mt-0.5 block break-all text-[14.5px] font-semibold text-foreground transition-colors hover:text-gold-contrast">
                         vanzari@awdauto.ro
                       </a>
                     </div>
@@ -140,8 +140,8 @@ const Contact = () => {
                       <Clock className="h-4.5 w-4.5" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Program</h3>
-                      <div className="mt-1.5 space-y-0.5 text-[13px] leading-relaxed text-foreground">
+                      <h3 className="text-[12px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Program</h3>
+                      <div className="mt-1.5 space-y-0.5 text-[14.5px] leading-relaxed text-foreground">
                         <p>Luni - Vineri: 09:00 - 18:00</p>
                         <p>Sâmbătă: 09:00 - 14:00</p>
                         <p>Duminică: Închis</p>
@@ -177,32 +177,32 @@ const Contact = () => {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="firstName" className="text-xs font-semibold text-foreground">Prenume</Label>
+                    <Label htmlFor="firstName" className="text-[13px] font-semibold text-foreground">Prenume</Label>
                     <Input
                       id="firstName"
                       placeholder="Prenumele tău"
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
                       required
-                      className="min-h-[44px] border-[#DFDDD6] bg-white text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold"
+                      className="min-h-[46px] border-[#DFDDD6] bg-white text-[15px] text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold md:text-[15px]"
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="lastName" className="text-xs font-semibold text-foreground">Nume</Label>
+                    <Label htmlFor="lastName" className="text-[13px] font-semibold text-foreground">Nume</Label>
                     <Input
                       id="lastName"
                       placeholder="Numele tău"
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
                       required
-                      className="min-h-[44px] border-[#DFDDD6] bg-white text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold"
+                      className="min-h-[46px] border-[#DFDDD6] bg-white text-[15px] text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold md:text-[15px]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="email" className="text-xs font-semibold text-foreground">Email</Label>
+                    <Label htmlFor="email" className="text-[13px] font-semibold text-foreground">Email</Label>
                     <Input
                       id="email"
                       type="email"
@@ -210,40 +210,40 @@ const Contact = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
-                      className="min-h-[44px] border-[#DFDDD6] bg-white text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold"
+                      className="min-h-[46px] border-[#DFDDD6] bg-white text-[15px] text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold md:text-[15px]"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="phone" className="text-xs font-semibold text-foreground">Telefon</Label>
+                    <Label htmlFor="phone" className="text-[13px] font-semibold text-foreground">Telefon</Label>
                     <Input
                       id="phone"
                       type="tel"
                       placeholder="+40 722 123 456"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="min-h-[44px] border-[#DFDDD6] bg-white text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold"
+                      className="min-h-[46px] border-[#DFDDD6] bg-white text-[15px] text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold md:text-[15px]"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="subject" className="text-xs font-semibold text-foreground">Subiect</Label>
+                  <Label htmlFor="subject" className="text-[13px] font-semibold text-foreground">Subiect</Label>
                   <Input
                     id="subject"
                     placeholder="Subiectul mesajului"
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    className="min-h-[44px] border-[#DFDDD6] bg-white text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold"
+                    className="min-h-[46px] border-[#DFDDD6] bg-white text-[15px] text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold md:text-[15px]"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="message" className="text-xs font-semibold text-foreground">Mesajul tău</Label>
+                  <Label htmlFor="message" className="text-[13px] font-semibold text-foreground">Mesajul tău</Label>
                   <Textarea
                     id="message"
                     placeholder="Spune-ne cum te putem ajuta..."
-                    className="min-h-[120px] border-[#DFDDD6] bg-white text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold"
+                    className="min-h-[120px] border-[#DFDDD6] bg-white text-[15px] text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-gold md:text-[15px]"
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     required
@@ -257,7 +257,7 @@ const Contact = () => {
                     onCheckedChange={(checked) => setIsGdprChecked(checked as boolean)}
                     className="mt-0.5 border-[#CFCBC0] data-[state=checked]:bg-gold data-[state=checked]:text-ink"
                   />
-                  <Label htmlFor="gdpr-contact" className="cursor-pointer text-xs font-normal leading-snug text-muted-foreground">
+                  <Label htmlFor="gdpr-contact" className="cursor-pointer text-[13px] font-normal leading-relaxed text-muted-foreground">
                     Am citit și sunt de acord cu <a href="/politica-confidentialitate" target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-contrast underline hover:text-foreground">Politica de Confidențialitate</a> a site-ului.
                   </Label>
                 </div>

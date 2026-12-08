@@ -159,7 +159,7 @@ const Index = () => {
           </div>
 
           <AnimatedSection className="mt-10 text-center lg:mt-12">
-            <Button asChild variant="outline" size="lg" className="min-h-12 px-6 text-sm font-semibold">
+            <Button asChild variant="outline" size="lg" className="min-h-12 px-6 text-[15px] font-semibold">
               <Link to="/masini-disponibile">Vezi Tot Stocul</Link>
             </Button>
           </AnimatedSection>
@@ -213,7 +213,7 @@ const Index = () => {
           )}
 
           <AnimatedSection className="mt-10 text-center lg:mt-12">
-            <Button asChild variant="outline-light" size="lg" className="min-h-12 px-6 text-sm font-semibold">
+            <Button asChild variant="outline-light" size="lg" className="min-h-12 px-6 text-[15px] font-semibold">
               <Link to="/masini-vandute">Vezi toate vândute</Link>
             </Button>
           </AnimatedSection>
@@ -244,7 +244,7 @@ const Index = () => {
                   <h3 className="mt-4 text-[15px] font-bold leading-snug text-foreground sm:text-base">
                     {benefit.title}
                   </h3>
-                  <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground sm:text-[13px]">
+                  <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
                     {benefit.description}
                   </p>
                 </div>
