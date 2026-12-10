@@ -1,34 +1,8 @@
 import { useState, useEffect } from 'react';
-import { API_BASE_URL, BUSINESS_ID } from '@/config/apiConfig';
-import { buildFilterParams } from '@/lib/filterKeyMap';
+import { API_BASE_URL, BUSINESS_ID, VEHICLE_CATEGORY_ID } from '@/config/apiConfig';
+import type { APIListing } from '@/lib/attributes';
 
-
-// Tipuri partajate, ar putea fi mutate într-un fișier dedicat de tipuri
-export interface ListingImage {
-  url: string;
-}
-
-export interface Attribute {
-  attribute: {
-    name: string;
-    type: string;
-  };
-  stringValue?: string;
-  numberValue?: number;
-  booleanValue?: boolean;
-}
-
-export interface APIListing {
-  id: string;
-  title: string;
-  description: string;
-  price: number | null;
-  createdAt: string;
-  status?: 'AVAILABLE' | 'SOLD'; // Added optional status
-  youtubeVideoId?: string | null;
-  attributeValues: Attribute[];
-  images: ListingImage[];
-}
+export type { APIListing } from '@/lib/attributes';
 
 // Interfață pentru obiectul de paginare returnat de API
 export interface PaginationData {
@@ -38,6 +12,27 @@ export interface PaginationData {
     totalPages: number;
 }
 
+// The catalog is filtered and sorted client-side, so the hook must load the
+// complete inventory. Requests stay bounded: 100 per page and a hard ceiling of
+// 20 pages. If a dealership ever exceeds that, the hook fails loudly instead of
+// silently handing a partial catalog to filters and price sorting.
+const LISTINGS_PAGE_SIZE = 100;
+const LISTINGS_MAX_PAGES = 20;
+
+interface ListingsSearchResponse {
+  data?: unknown;
+  pagination?: {
+    total?: unknown;
+    page?: unknown;
+    limit?: unknown;
+    totalPages?: unknown;
+  };
+}
+
+const toPositiveInteger = (value: unknown, fallback: number): number => {
+  const parsed = typeof value === 'number' ? value : parseInt(String(value), 10);
+  return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : fallback;
+};
 
 const useListings = () => {
   const [listings, setListings] = useState<APIListing[]>([]);
@@ -46,49 +41,81 @@ const useListings = () => {
   const [error, setError] = useState<Error | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
+
     const fetchListings = async () => {
       try {
         setLoading(true);
         setError(null);
-        
-        const businessId = BUSINESS_ID;
-        const categoryId = "cmg5m9pkm017bs52coh75y43d";
-        
-        // The backend defaults to 10 listings if limit is absent.
-        // This site performs filtering client-side over the entire catalog.
-        // limit=200 is a ceiling for client-side filtering, not a hard guarantee.
-        const params = new URLSearchParams({
-          businessId,
-          categoryId,
-          limit: '200'
+
+        const byId = new Map<string, APIListing>();
+        let page = 1;
+        let total = 0;
+        let totalPages = 1;
+
+        do {
+          const params = new URLSearchParams({
+            businessId: BUSINESS_ID,
+            categoryId: VEHICLE_CATEGORY_ID,
+            limit: String(LISTINGS_PAGE_SIZE),
+            page: String(page),
+            sortBy: 'newest',
+          });
+
+          const response = await fetch(
+            `${API_BASE_URL}/api/public/listings/search?${params.toString()}`,
+          );
+
+          if (!response.ok) {
+            throw new Error(`Network response was not ok (${response.status})`);
+          }
+
+          const result = (await response.json()) as ListingsSearchResponse;
+          if (!result || !Array.isArray(result.data)) {
+            throw new Error('Unexpected inventory response.');
+          }
+
+          for (const listing of result.data as APIListing[]) {
+            if (listing && typeof listing.id === 'string' && listing.id) {
+              byId.set(listing.id, listing);
+            }
+          }
+
+          total = toPositiveInteger(result.pagination?.total, byId.size);
+          totalPages = toPositiveInteger(result.pagination?.totalPages, 1);
+
+          if (totalPages > LISTINGS_MAX_PAGES && page === 1) {
+            throw new Error(
+              `Inventory exposes ${total} listings, above the supported ${LISTINGS_PAGE_SIZE * LISTINGS_MAX_PAGES}. Refusing to filter a partial catalog.`,
+            );
+          }
+
+          page += 1;
+        } while (page <= totalPages && page <= LISTINGS_MAX_PAGES);
+
+        if (cancelled) return;
+
+        setListings(Array.from(byId.values()));
+        setPagination({
+          total,
+          page: 1,
+          limit: LISTINGS_PAGE_SIZE,
+          totalPages,
         });
-        
-        const url = `${API_BASE_URL}/api/public/listings/search?${params.toString()}`;
-        console.log('%c URL Final apelat de hook:', 'color: blue; font-weight: bold;', url);
-
-        const response = await fetch(url);
-
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-
-        const result = await response.json();
-        console.log('%c Răspuns RAW de la server:', 'color: purple; font-weight: bold;', result);
-
-        const rawListings: APIListing[] = result.data || [];
-        
-        setListings(rawListings);
-        setPagination(result.pagination || null);
-
-      } catch (e: any) {
-        setError(e);
-        console.error("Failed to fetch listings:", e);
+      } catch (e) {
+        if (cancelled) return;
+        setError(e instanceof Error ? e : new Error(String(e)));
+        console.error('Failed to fetch listings:', e);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     fetchListings();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return { listings, pagination, loading, error };

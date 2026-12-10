@@ -12,10 +12,14 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { AlertCircle, Shield, Search, Handshake, ShieldCheck } from "lucide-react"
 import heroBg from '@/assets/logos/herocar.jpg';
 import GoogleReviewsSection from '@/components/GoogleReviewsSection';
+import { WeeklyPromotionsSection } from '@/components/home/WeeklyPromotionsSection';
+import { WeeklyDiscountsSection } from '@/components/home/WeeklyDiscountsSection';
+import { usePromotionPricing } from '@/hooks/usePromotionPricing';
 
 const Index = () => {
   const { listings, loading, error } = useLatestListings();
   const { soldListings, loading: soldLoading, error: soldError } = useSoldListings(4);
+  const { getPriceForListing } = usePromotionPricing();
 
   const benefits = [
     {
@@ -119,6 +123,9 @@ const Index = () => {
         </Container>
       </section>
 
+      <WeeklyPromotionsSection />
+      <WeeklyDiscountsSection />
+
       {/* Latest inventory */}
       <section className="bg-background py-16 text-foreground lg:py-24">
         <Container>
@@ -154,7 +161,13 @@ const Index = () => {
                 <p className="mt-1 text-sm text-red-700/90">Nu am putut prelua ultimele noutăți. Te rugăm să încerci din nou mai târziu.</p>
               </div>
             ) : (
-              listings.map(listing => <CarCard key={listing.id} listing={listing} />)
+              listings.map(listing => (
+                <CarCard
+                  key={listing.id}
+                  listing={listing}
+                  pricing={getPriceForListing(listing)}
+                />
+              ))
             )}
           </div>
 

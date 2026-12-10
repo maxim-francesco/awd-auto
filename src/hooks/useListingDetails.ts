@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import { API_BASE_URL } from '@/config/apiConfig';
+import { API_BASE_URL, BUSINESS_ID } from '@/config/apiConfig';
 
-import type { APIListing, Attribute } from './useListings'; // Refolosim tipurile
+import type { APIListing } from './useListings'; // Refolosim tipurile
 
 const useListingDetails = (listingId: string | undefined) => {
   const [listing, setListing] = useState<APIListing | null>(null);
@@ -21,7 +21,7 @@ const useListingDetails = (listingId: string | undefined) => {
         setLoading(true);
         setError(null);
         
-        const url = `${API_BASE_URL}/api/public/listings/${listingId}`;
+        const url = `${API_BASE_URL}/api/public/listings/${listingId}?businessId=${encodeURIComponent(BUSINESS_ID)}`;
         console.log(`%c Fetching details from: ${url}`, 'color: cyan');
 
         const response = await fetch(url);

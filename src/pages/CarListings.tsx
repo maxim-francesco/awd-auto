@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo } from "react"
+import { useCallback, useMemo } from "react"
 import { useSearchParams } from "react-router-dom"
 import Layout from "@/components/layout/Layout"
 import CarCard from "@/components/CarCard"
@@ -13,10 +13,16 @@ import Container from "@/components/ui/Container"
 import { StockFilters, DesktopFilterSidebar, useStockFacets } from "@/components/StockFilters"
 import { FilterState, getAttributeValueById } from "@/lib/attributes"
 import { Button } from "@/components/ui/luxury-button"
+import { usePromotionPricing } from "@/hooks/usePromotionPricing"
 
 const CarListings = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const { listings: allListings, loading, error } = useListings();
+  const { getPriceForListing } = usePromotionPricing();
+  const getEffectivePrice = useCallback(
+    (listing: APIListing) => getPriceForListing(listing).effectivePrice,
+    [getPriceForListing],
+  );
 
   // 1. Parse FilterState from useSearchParams
   const filters: FilterState = useMemo(() => {
@@ -40,15 +46,15 @@ const CarListings = () => {
   const sortOption = searchParams.get("sort") || "newest";
 
   // 2. Call useStockFacets ONCE
-  const facets = useStockFacets(allListings, filters);
+  const facets = useStockFacets(allListings, filters, getEffectivePrice);
 
   // 3. Client-side Sort of filteredListings
   const sortedFilteredListings = useMemo(() => {
     const list = [...facets.filteredListings];
     if (sortOption === "price_asc") {
-      list.sort((a, b) => (a.price ?? 0) - (b.price ?? 0));
+      list.sort((a, b) => (getEffectivePrice(a) ?? 0) - (getEffectivePrice(b) ?? 0));
     } else if (sortOption === "price_desc") {
-      list.sort((a, b) => (b.price ?? 0) - (a.price ?? 0));
+      list.sort((a, b) => (getEffectivePrice(b) ?? 0) - (getEffectivePrice(a) ?? 0));
     } else if (sortOption === "mileage_asc") {
       list.sort((a, b) => {
         const kmA = getAttributeValueById(a, ["attr:mileage"], ["kilometraj", "rulaj"]);
@@ -70,7 +76,7 @@ const CarListings = () => {
       list.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
     }
     return list;
-  }, [facets.filteredListings, sortOption]);
+  }, [facets.filteredListings, sortOption, getEffectivePrice]);
 
   // 4. Filter change handler updating searchParams
   const handleFilterChange = (newFilters: FilterState) => {
@@ -173,7 +179,11 @@ const CarListings = () => {
     return (
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 xl:gap-6">
         {sortedFilteredListings.map((listing: APIListing) => (
-          <CarCard key={listing.id} listing={listing} />
+          <CarCard
+            key={listing.id}
+            listing={listing}
+            pricing={getPriceForListing(listing)}
+          />
         ))}
       </div>
     );

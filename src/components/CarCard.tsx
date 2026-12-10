@@ -4,16 +4,18 @@ import { Link } from "react-router-dom"
 import { Calendar, Fuel, Gauge, Settings, ArrowRight } from "lucide-react"
 import { APIListing, getAttributeValueById } from "@/lib/attributes"
 import { cn } from "@/lib/utils"
+import type { PriceResolution } from "@/services/promotionPricing"
 
 interface CarCardProps {
   listing: APIListing;
   tone?: 'light' | 'dark';
+  pricing?: PriceResolution;
 }
 
 // Neutral placeholder SVG when a listing genuinely has no photos
 const PLACEHOLDER_IMAGE = "data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%22800%22%20height%3D%22500%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20500%22%20fill%3D%22%2316181C%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23101215%22%2F%3E%3Cpath%20d%3D%22M260%20270l40-60h160l40%2060H260zm-30%2030c0-11%209-20%2020-20s20%209%2020%2020-9%2020-20%2020-20-9-20-20zm260%200c0-11%209-20%2020-20s20%209%2020%2020-9%2020-20%2020-20-9-20-20z%22%20fill%3D%22%23858A91%22%20opacity%3D%220.4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2268%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23858A91%22%20font-family%3D%22sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%3EFotografie%20indisponibil%C4%83%3C%2Ftext%3E%3C%2Fsvg%3E";
 
-const CarCard = ({ listing, tone = 'light' }: CarCardProps) => {
+const CarCard = ({ listing, tone = 'light', pricing }: CarCardProps) => {
   const isSold = listing.status === 'SOLD';
   const isDarkTone = tone === 'dark';
 
@@ -38,7 +40,13 @@ const CarCard = ({ listing, tone = 'light' }: CarCardProps) => {
     ? listing.images[0].url
     : PLACEHOLDER_IMAGE;
 
-  const priceVal = `€${(listing.price || 0).toLocaleString()}`;
+  const effectivePrice = pricing?.effectivePrice ?? listing.price;
+  const isDiscounted = Boolean(pricing?.isDiscounted);
+  const referencePrice = isDiscounted ? pricing?.referencePrice ?? null : null;
+  const priceVal =
+    typeof effectivePrice === "number" && Number.isFinite(effectivePrice) && effectivePrice > 0
+      ? `€${effectivePrice.toLocaleString("ro-RO")}`
+      : "Preț la cerere";
 
   return (
     <div className={cn(
@@ -66,6 +74,12 @@ const CarCard = ({ listing, tone = 'light' }: CarCardProps) => {
         {isVatDeductible && !isSold && (
           <span className="absolute right-3 top-3 z-10 rounded-md bg-gold px-2 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-ink shadow-sm">
             TVA Deductibil
+          </span>
+        )}
+
+        {isDiscounted && !isSold && (
+          <span className="absolute left-3 top-3 z-10 rounded-md bg-ink/90 px-2 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-gold-soft shadow-sm backdrop-blur-sm">
+            Reducere
           </span>
         )}
 
@@ -128,16 +142,41 @@ const CarCard = ({ listing, tone = 'light' }: CarCardProps) => {
             "flex items-baseline justify-between gap-3 border-t pt-4",
             isDarkTone ? "border-white/[0.08]" : "border-[#ECEAE3]"
           )}>
-            <div>
-              <span className={cn(
-                "block text-[1.65rem] font-extrabold leading-none tracking-[-0.04em]",
-                isSold && isDarkTone && "text-white/75",
-                isSold && !isDarkTone && "text-foreground/65",
-                !isSold && isDarkTone && "text-white",
-                !isSold && !isDarkTone && "text-foreground"
-              )}>
+            <div className="min-w-0">
+              {isDiscounted && !isSold && (
+                <p className={cn(
+                  "mb-1 text-[10px] font-bold uppercase tracking-[0.12em]",
+                  isDarkTone ? "text-gold-soft" : "text-gold-contrast"
+                )}>
+                  Preț promoțional
+                </p>
+              )}
+              <span
+                data-testid="car-card-price"
+                className={cn(
+                  "block text-[1.65rem] font-extrabold leading-none tracking-[-0.04em]",
+                  isSold && isDarkTone && "text-white/75",
+                  isSold && !isDarkTone && "text-foreground/65",
+                  !isSold && isDarkTone && "text-white",
+                  !isSold && !isDarkTone && "text-foreground"
+                )}
+              >
                 {priceVal}
               </span>
+              {referencePrice !== null && (
+                <p
+                  data-testid="car-card-reference-price"
+                  className={cn(
+                    "mt-1.5 text-[12px]",
+                    isDarkTone ? "text-white/55" : "text-muted-foreground"
+                  )}
+                >
+                  Preț anterior:{" "}
+                  <span className="font-medium line-through">
+                    €{referencePrice.toLocaleString("ro-RO")}
+                  </span>
+                </p>
+              )}
             </div>
           </div>
 

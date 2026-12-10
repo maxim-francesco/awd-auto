@@ -33,6 +33,19 @@ import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext
 import { toast } from "sonner"
 import { API_BASE_URL, BUSINESS_ID } from "@/config/apiConfig"
 import { formatVideoUrl } from "@/lib/videoUtils"
+import { usePromotionPricing } from "@/hooks/usePromotionPricing"
+
+function formatReferenceDate(value: string | null | undefined): string | null {
+  if (!value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toLocaleDateString("ro-RO", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    timeZone: "Europe/Bucharest",
+  });
+}
 
 const CarDetails = () => {
   const { listingId } = useParams<{ listingId: string }>()
@@ -41,8 +54,10 @@ const CarDetails = () => {
 
   const listingFromState = location.state?.listing as APIListing | undefined;
   const { listing: fetchedCar, loading: apiLoading, error: apiError } = useListingDetails(listingId);
+  const { getPriceForListing } = usePromotionPricing();
 
   const car = fetchedCar || listingFromState;
+  const pricing = car ? getPriceForListing(car) : null;
 
   // State to control if the fullscreen gallery is open
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
@@ -220,11 +235,20 @@ const CarDetails = () => {
   const hpString = getAttrVal(["attr:powerHp"], ["putere (cp)", "putere"]);
   const formattedHp = hpString !== "N/A" ? `${hpString} CP` : "N/A";
 
+  const referenceStart = formatReferenceDate(pricing?.referencePeriodStart);
+  const referenceEnd = formatReferenceDate(pricing?.referencePeriodEnd);
+  const referencePeriodLabel =
+    pricing?.isDiscounted && referenceStart && referenceEnd
+      ? `Preț de referință conform perioadei ${referenceStart} – ${referenceEnd}${
+          pricing.referenceCoverageDays ? ` (${pricing.referenceCoverageDays} zile)` : ""
+        }`
+      : null;
+
   const carData = {
     title: car.title,
     year: getAttrVal(["attr:year"], ["an"]),
     variant: getAttrVal(["attr:bodyType"], ["caroserie"]),
-    price: car.price ?? 0,
+    price: pricing?.effectivePrice ?? car.price ?? 0,
     images: car.images,
     description: car.description.replace(/"/g, '\\"'), // Escape quotes for JSON
     specs: [
@@ -313,12 +337,38 @@ const CarDetails = () => {
                 </div>
 
                 <div className="border-t border-white/[0.08] pt-5">
+                  {pricing?.isDiscounted && (
+                    <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-gold-soft">
+                      Preț promoțional
+                    </p>
+                  )}
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span className="text-4xl font-extrabold tracking-[-0.04em] text-gold-soft sm:text-5xl">
-                      {carData.price.toLocaleString()} €
+                    <span
+                      data-testid="vehicle-price"
+                      className="text-4xl font-extrabold tracking-[-0.04em] text-gold-soft sm:text-5xl"
+                    >
+                      {carData.price.toLocaleString("ro-RO")} €
                     </span>
                     <span className="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-ink-muted">(TVA Inclus)</span>
                   </div>
+                  {pricing?.isDiscounted && pricing.referencePrice !== null && (
+                    <div className="mt-2 space-y-1">
+                      <p
+                        data-testid="vehicle-reference-price"
+                        className="text-[13.5px] text-ink-muted"
+                      >
+                        Preț anterior:{" "}
+                        <span className="font-semibold line-through">
+                          {pricing.referencePrice.toLocaleString("ro-RO")} €
+                        </span>
+                      </p>
+                      {referencePeriodLabel && (
+                        <p className="text-[11px] leading-relaxed text-ink-muted/85">
+                          {referencePeriodLabel}
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap">
