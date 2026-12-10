@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef } from "react";
+import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import { FilterState, APIListing, getAttributeValueById, normalizeText } from "@/lib/attributes";
 import { SlidersHorizontal, X, Search, ChevronDown, ChevronUp } from "lucide-react";
 import { Button } from "@/components/ui/luxury-button";
@@ -21,7 +21,18 @@ import {
   SheetClose,
 } from "@/components/ui/sheet";
 
-export function useStockFacets(allListings: APIListing[], filters: FilterState) {
+type EffectivePriceGetter = (listing: APIListing) => number | null | undefined;
+
+export function useStockFacets(
+  allListings: APIListing[],
+  filters: FilterState,
+  getEffectivePrice?: EffectivePriceGetter,
+) {
+  const getPrice = useCallback((listing: APIListing): number | null => {
+    const value = getEffectivePrice ? getEffectivePrice(listing) : listing.price;
+    return typeof value === "number" && Number.isFinite(value) ? value : null;
+  }, [getEffectivePrice]);
+
   const matchListingExcluding = (car: APIListing, excludeKeys: string[]) => {
     // 1. Text search
     if (!excludeKeys.includes("q") && filters.q.trim()) {
@@ -104,10 +115,11 @@ export function useStockFacets(allListings: APIListing[], filters: FilterState) 
       }
     }
 
-    // 8. Preț
-    if (!excludeKeys.includes("pret") && car.price !== null && car.price !== undefined) {
-      if (filters.pret_min && car.price < Number(filters.pret_min)) return false;
-      if (filters.pret_max && car.price > Number(filters.pret_max)) return false;
+    // 8. Preț — customer-visible effective price, never the raw stock price.
+    const effectivePrice = getPrice(car);
+    if (!excludeKeys.includes("pret") && effectivePrice !== null) {
+      if (filters.pret_min && effectivePrice < Number(filters.pret_min)) return false;
+      if (filters.pret_max && effectivePrice > Number(filters.pret_max)) return false;
     }
 
     // 9. Kilometraj
@@ -270,9 +282,10 @@ export function useStockFacets(allListings: APIListing[], filters: FilterState) 
     let minPrice = Infinity;
     let maxPrice = -Infinity;
     pretSubset.forEach((c) => {
-      if (c.price !== null && c.price !== undefined) {
-        if (c.price < minPrice) minPrice = c.price;
-        if (c.price > maxPrice) maxPrice = c.price;
+      const price = getPrice(c);
+      if (price !== null) {
+        if (price < minPrice) minPrice = price;
+        if (price > maxPrice) maxPrice = price;
       }
     });
     const priceBounds =
@@ -310,7 +323,7 @@ export function useStockFacets(allListings: APIListing[], filters: FilterState) 
       kmBounds,
       filteredListings,
     };
-  }, [allListings, filters]);
+  }, [allListings, filters, getPrice]);
 }
 
 // Subcomponent: Option List for a Facet (with search filter & expand/collapse)

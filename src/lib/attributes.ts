@@ -20,9 +20,13 @@ export interface ListingImage {
 
 export interface APIListing {
   id: string;
+  businessId?: string;
+  categoryId?: string;
+  category?: { name?: string } | null;
   title: string;
   description: string;
   price: number | null;
+  mileage?: number | null;
   createdAt: string;
   status?: 'AVAILABLE' | 'SOLD';
   youtubeVideoId?: string | null;
