@@ -6,6 +6,7 @@ import Header from "./Header"
 import Footer from "./Footer"
 import MobileBottomNav from "./MobileBottomNav"
 import FloatingWhatsAppButton from "../ui/FloatingWhatsAppButton"
+import FloatingSocialLinks from "../ui/FloatingSocialLinks"
 
 
 interface LayoutProps {
@@ -32,7 +33,8 @@ const Layout = ({ children }: LayoutProps) => {
       </AnimatePresence>
       <Footer />
       <MobileBottomNav />
-       <FloatingWhatsAppButton />
+      <FloatingWhatsAppButton />
+      <FloatingSocialLinks />
     </div>
   )
 }

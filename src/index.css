@@ -15,8 +15,10 @@
     --ink: #101215;
     --ink-deep: #08090B;
     --ink-raised: #16181C;
-    --ink-foreground: #F5F4F0;
-    --ink-muted: #A5A9B0;
+    /* Warm off-white hierarchy for text on dark surfaces. */
+    --ink-foreground: #F2F0EB;
+    --ink-secondary: #D6D4CF;
+    --ink-muted: #B8B6B1;
     --ink-border: #2A2D31;
     --steel: #858A91;
 
