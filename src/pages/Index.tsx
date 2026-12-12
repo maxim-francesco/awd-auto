@@ -10,7 +10,10 @@ import useSoldListings from "@/hooks/useSoldListings"
 import CarCard from "@/components/CarCard"
 import { Skeleton } from "@/components/ui/skeleton"
 import { AlertCircle, Shield, Search, Handshake, ShieldCheck } from "lucide-react"
-import heroBg from '@/assets/logos/herocar.jpg';
+import heroDesktop1400 from '@/assets/hero/volvo-xc40-desktop-1400.webp';
+import heroDesktop2021 from '@/assets/hero/volvo-xc40-desktop-2021.webp';
+import heroMobile800 from '@/assets/hero/volvo-xc40-mobile-800.webp';
+import heroMobile1200 from '@/assets/hero/volvo-xc40-mobile-1200.webp';
 import GoogleReviewsSection from '@/components/GoogleReviewsSection';
 import { WeeklyPromotionsSection } from '@/components/home/WeeklyPromotionsSection';
 import { WeeklyDiscountsSection } from '@/components/home/WeeklyDiscountsSection';
@@ -46,80 +49,61 @@ const Index = () => {
 
   return (
     <Layout>
-      {/* Hero — restored 1:1 from main */}
-      <section
-        className="awd-original-hero relative bg-cover bg-center py-24 md:py-32"
-        style={{ backgroundImage: `url(${heroBg})` }}
-      >
-        <style>{`
-          .awd-original-hero {
-            --primary: 43 59% 59%;
-          }
-          .awd-original-hero h1 {
-            font-family: 'Poppins', sans-serif;
-            letter-spacing: -0.025em;
-          }
-          .awd-original-hero .awd-original-hero-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            white-space: nowrap;
-            border-radius: 12px;
-            border: 0 solid rgb(44, 49, 58);
-            padding: 16px 40px;
-            font-family: sans-serif;
-            font-size: 18px;
-            font-weight: 600;
-            line-height: 28px;
-            color: rgb(0, 0, 0);
-            background-image: linear-gradient(to right, rgb(212, 177, 89), rgb(212, 177, 89));
-            transition: all 0.3s;
-          }
-          .awd-original-hero .awd-original-hero-button:hover {
-            background-image: linear-gradient(to right, hsl(43 62% 66%), hsl(43 62% 66%));
-            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
-            transform: scale(1.05);
-          }
-          .awd-original-hero .awd-original-hero-button-outline {
-            border-width: 2px;
-            border-style: solid;
-            border-color: rgb(212, 177, 89);
-            color: rgb(212, 177, 89);
-            background-image: none;
-          }
-          .awd-original-hero .awd-original-hero-button-outline:hover {
-            background-color: rgb(212, 177, 89);
-            background-image: none;
-            color: rgb(0, 0, 0);
-            box-shadow: none;
-            transform: none;
-          }
-          .awd-original-hero .awd-original-hero-button:focus-visible {
-            outline: 2px solid rgb(212, 177, 89);
-            outline-offset: 2px;
-            box-shadow: 0 0 0 2px rgb(20, 22, 26);
-          }
-          .awd-original-hero .awd-original-hero-button:not(.awd-original-hero-button-outline):focus-visible:hover {
-            box-shadow: 0 0 0 2px rgb(20, 22, 26), 0 25px 50px -12px rgb(0 0 0 / 0.25);
-          }
-        `}</style>
+      {/* Hero — Volvo XC40 art direction */}
+      <section className="relative isolate flex flex-col overflow-hidden bg-[#121418] text-ink-foreground">
+        <div aria-hidden="true" className="relative order-2 bg-[#121418] lg:absolute lg:bottom-0 lg:right-0 lg:order-none lg:aspect-[2021/778] lg:w-[72vw]">
+          <picture>
+            <source
+              media="(min-width: 1024px)"
+              srcSet={`${heroDesktop1400} 1400w, ${heroDesktop2021} 2021w`}
+              sizes="72vw"
+            />
+            <img
+              src={heroMobile1200}
+              srcSet={`${heroMobile800} 800w, ${heroMobile1200} 1200w`}
+              sizes="100vw"
+              width={1200}
+              height={624}
+              {...{ fetchpriority: "high" }}
+              alt="Volvo XC40 alb pe fundal antracit, disponibil la AWD Auto"
+              className="awd-hero-media block h-auto w-full select-none lg:absolute lg:inset-0 lg:h-full lg:w-full lg:object-cover"
+              loading="eager"
+              decoding="async"
+            />
+          </picture>
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-[#121418] to-transparent lg:hidden" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[28%] bg-gradient-to-r from-[#121418] via-[#121418]/75 to-transparent lg:block" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 hidden h-[18%] bg-gradient-to-b from-[#121418] via-[#121418]/55 to-transparent lg:block" />
+          <div className="h-3 bg-[#121418] lg:hidden" />
+          <div className="h-8 bg-gradient-to-b from-[#121418] to-background lg:hidden" />
+        </div>
 
-        <div className="absolute inset-0 bg-black/60"></div>
-
-        <Container className="relative z-10">
-          <AnimatedSection className="max-w-4xl mx-auto text-center">
-            <h1 className="font-luxury text-4xl md:text-5xl font-bold leading-relaxed max-w-3xl mx-auto mb-8 bg-gradient-to-r from-primary to-ink-foreground text-transparent bg-clip-text drop-shadow-md">
-              Explorează oferta parcului nostru auto. Toate vehiculele sunt verificate și disponibile pentru test drive.
-            </h1>
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link to="/masini-disponibile" className="awd-original-hero-button">
-                Vezi Toate Mașinile Disponibile
-              </Link>
-              <a href="tel:0752228593" className="awd-original-hero-button awd-original-hero-button-outline">
-                Suna-ne
-              </a>
-            </div>
-          </AnimatedSection>
+        <Container className="relative z-10 order-1">
+          <div className="flex flex-col pt-10 lg:min-h-[520px] lg:justify-center lg:pt-0 xl:min-h-[560px]">
+            <AnimatedSection className="w-full pb-9 sm:pb-11 lg:w-[44%] lg:pb-0">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold-soft sm:text-xs">
+                Parc auto · Cluj-Napoca
+              </p>
+              <h1 className="mt-4 text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-ink-foreground sm:text-[2.125rem] lg:text-[2.25rem] xl:text-[2.5rem]">
+                Explorează oferta parcului nostru auto. Toate vehiculele sunt{" "}
+                <span className="text-gold-soft">verificate</span> și disponibile pentru test drive.
+              </h1>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link
+                  to="/masini-disponibile"
+                  className="btn-gold min-h-[50px] w-full px-6 text-[15px] font-bold text-ink sm:w-auto"
+                >
+                  Vezi Toate Mașinile Disponibile
+                </Link>
+                <a
+                  href="tel:0752228593"
+                  className="btn-outline-light min-h-[50px] w-full px-6 text-[15px] font-semibold sm:w-auto"
+                >
+                  Suna-ne
+                </a>
+              </div>
+            </AnimatedSection>
+          </div>
         </Container>
       </section>
 

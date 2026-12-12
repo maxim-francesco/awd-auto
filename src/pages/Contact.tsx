@@ -69,11 +69,11 @@ const Contact = () => {
       <section className="relative overflow-hidden border-b border-white/[0.08] bg-ink-deep text-ink-foreground">
         <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/3 bg-[radial-gradient(ellipse_at_right,rgba(217,172,70,0.12),transparent_65%)] lg:block" />
         <Container className="relative">
-          <div className="max-w-3xl py-10 sm:py-12 lg:py-14">
-            <h1 className="text-[2rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-ink-foreground sm:text-4xl lg:text-[2.65rem]">
-              Contactează AWD Auto - Parc Auto în Cluj-Napoca
+          <div className="max-w-3xl py-9 sm:py-11 lg:py-12">
+            <h1 className="text-[1.75rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-ink-foreground sm:text-[2rem] lg:text-[2.25rem]">
+              Contactează AWD Auto
             </h1>
-            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-muted sm:text-base">
+            <p className="mt-3.5 max-w-2xl text-[15px] leading-relaxed text-ink-muted sm:text-base">
               Suntem aici să vă ajutăm să găsiți mașina perfectă pentru dumneavoastră. Contactați-ne pentru mai multe informații.
             </p>
           </div>
