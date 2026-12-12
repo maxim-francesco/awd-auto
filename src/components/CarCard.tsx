@@ -52,7 +52,7 @@ const CarCard = ({ listing, tone = 'light', pricing }: CarCardProps) => {
     <div className={cn(
       "group relative flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-300",
       isDarkTone
-        ? "border-white/[0.09] bg-[#141619] text-white shadow-[0_20px_50px_-32px_rgba(0,0,0,0.9)]"
+        ? "border-white/[0.09] bg-[#141619] text-ink-foreground shadow-[0_20px_50px_-32px_rgba(0,0,0,0.9)]"
         : "border-[#E4E1D8] bg-white shadow-[0_1px_2px_rgba(16,18,21,0.04),0_18px_40px_-30px_rgba(16,18,21,0.32)]",
       !isSold && !isDarkTone && "hover:-translate-y-1 hover:border-gold/45 hover:shadow-[0_22px_48px_-26px_rgba(16,18,21,0.32)]",
       !isSold && isDarkTone && "hover:-translate-y-1 hover:border-gold/40",
@@ -97,7 +97,7 @@ const CarCard = ({ listing, tone = 'light', pricing }: CarCardProps) => {
             <Link to={`/masini-disponibile/${listing.id}`} state={{ listing }} className="block">
               <h3 className={cn(
                 "text-[1.18rem] font-bold leading-snug transition-colors sm:text-[1.08rem] lg:text-[1.1rem]",
-                isDarkTone ? "text-white/90 group-hover:text-gold" : "text-foreground group-hover:text-gold-contrast"
+                isDarkTone ? "text-ink-foreground group-hover:text-gold" : "text-foreground group-hover:text-gold-contrast"
               )}>
                 {listing.title}
               </h3>
@@ -105,7 +105,7 @@ const CarCard = ({ listing, tone = 'light', pricing }: CarCardProps) => {
           ) : (
             <h3 className={cn(
               "text-[1.18rem] font-bold leading-snug sm:text-[1.08rem] lg:text-[1.1rem]",
-              isDarkTone ? "text-white/80" : "text-muted-foreground"
+              isDarkTone ? "text-ink-secondary" : "text-muted-foreground"
             )}>
               {listing.title}
             </h3>
@@ -155,9 +155,9 @@ const CarCard = ({ listing, tone = 'light', pricing }: CarCardProps) => {
                 data-testid="car-card-price"
                 className={cn(
                   "block text-[1.65rem] font-extrabold leading-none tracking-[-0.04em]",
-                  isSold && isDarkTone && "text-white/75",
+                  isSold && isDarkTone && "text-ink-secondary",
                   isSold && !isDarkTone && "text-foreground/65",
-                  !isSold && isDarkTone && "text-white",
+                  !isSold && isDarkTone && "text-ink-foreground",
                   !isSold && !isDarkTone && "text-foreground"
                 )}
               >
@@ -168,7 +168,7 @@ const CarCard = ({ listing, tone = 'light', pricing }: CarCardProps) => {
                   data-testid="car-card-reference-price"
                   className={cn(
                     "mt-1.5 text-[12px]",
-                    isDarkTone ? "text-white/55" : "text-muted-foreground"
+                    isDarkTone ? "text-ink-muted" : "text-muted-foreground"
                   )}
                 >
                   Preț anterior:{" "}
@@ -188,7 +188,7 @@ const CarCard = ({ listing, tone = 'light', pricing }: CarCardProps) => {
                 "mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-4 text-[14px] font-semibold transition-colors",
                 isDarkTone
                   ? "bg-gold text-ink hover:brightness-105"
-                  : "bg-ink text-white hover:bg-ink-deep"
+                  : "bg-ink text-ink-foreground hover:bg-ink-deep"
               )}
             >
               <span>Vezi Detalii</span>
@@ -200,7 +200,7 @@ const CarCard = ({ listing, tone = 'light', pricing }: CarCardProps) => {
               disabled
               className={cn(
                 "mt-4 flex min-h-11 w-full cursor-not-allowed items-center justify-center rounded-lg px-4 text-[14px] font-semibold opacity-50",
-                isDarkTone ? "bg-gold text-ink" : "bg-ink text-white"
+                isDarkTone ? "bg-gold text-ink" : "bg-ink text-ink-foreground"
               )}
             >
               Vândut

@@ -1,8 +1,15 @@
 "use client"
 
 import { Link } from "react-router-dom"
-import { Facebook, Instagram, Phone, Mail, MapPin } from "lucide-react"
+import { Phone, Mail, MapPin } from "lucide-react"
+import { FaFacebookF, FaTiktok, type IconType } from "react-icons/fa6"
 import awdLogo from "@/assets/awd_final.png"
+import { SOCIAL_PROFILES, type SocialProfile } from "@/config/socialLinks"
+
+const SOCIAL_ICONS: Record<SocialProfile["id"], IconType> = {
+  facebook: FaFacebookF,
+  tiktok: FaTiktok,
+}
 
 const Footer = () => {
   const currentYear = new Date().getFullYear()
@@ -24,7 +31,7 @@ const Footer = () => {
               AWD Auto - Partenerul tău de încredere pentru achiziționarea mașinii perfecte. Calitate, transparență și servicii premium în Cluj-Napoca.
             </p>
             <div className="space-y-1 pt-1 text-[12.5px] leading-relaxed text-ink-muted/90">
-              <p className="font-semibold text-white">AWD Auto Trade SRL</p>
+              <p className="font-semibold text-ink-foreground">AWD Auto Trade SRL</p>
               <p>Sediul social: Cluj-Napoca, Str. Beclean Nr. 3, Ap. 1</p>
               <p>J12/306/2022</p>
               <p>CUI: RO45508352</p>
@@ -35,25 +42,25 @@ const Footer = () => {
           <div>
             <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.17em] text-gold">Link-uri Utile</h3>
             <nav className="mt-5 flex flex-col space-y-2.5" aria-label="Link-uri utile">
-              <Link to="/" className="text-[14.5px] text-ink-muted transition-colors hover:text-white">
+              <Link to="/" className="text-[14.5px] text-ink-muted transition-colors hover:text-ink-foreground">
                 Acasă
               </Link>
-              <Link to="/masini-disponibile" className="text-[14.5px] text-ink-muted transition-colors hover:text-white">
+              <Link to="/masini-disponibile" className="text-[14.5px] text-ink-muted transition-colors hover:text-ink-foreground">
                 Mașini Disponibile
               </Link>
-              <Link to="/masini-la-comanda" className="text-[14.5px] text-ink-muted transition-colors hover:text-white">
+              <Link to="/masini-la-comanda" className="text-[14.5px] text-ink-muted transition-colors hover:text-ink-foreground">
                 Mașini la Comandă
               </Link>
-              <Link to="/finantare" className="text-[14.5px] text-ink-muted transition-colors hover:text-white">
+              <Link to="/finantare" className="text-[14.5px] text-ink-muted transition-colors hover:text-ink-foreground">
                 Finanțare
               </Link>
-              <Link to="/beneficii-si-garantie" className="text-[14.5px] text-ink-muted transition-colors hover:text-white">
+              <Link to="/beneficii-si-garantie" className="text-[14.5px] text-ink-muted transition-colors hover:text-ink-foreground">
                 Beneficii & Garanție
               </Link>
-              <Link to="/despre-noi" className="text-[14.5px] text-ink-muted transition-colors hover:text-white">
+              <Link to="/despre-noi" className="text-[14.5px] text-ink-muted transition-colors hover:text-ink-foreground">
                 Despre Noi
               </Link>
-              <Link to="/contact" className="text-[14.5px] text-ink-muted transition-colors hover:text-white">
+              <Link to="/contact" className="text-[14.5px] text-ink-muted transition-colors hover:text-ink-foreground">
                 Contact
               </Link>
             </nav>
@@ -65,13 +72,13 @@ const Footer = () => {
             <div className="mt-5 space-y-3.5">
               <a href="tel:0752228593" className="group flex min-h-6 items-start gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                <span className="text-[14.5px] text-ink-muted transition-colors group-hover:text-white">
+                <span className="text-[14.5px] text-ink-muted transition-colors group-hover:text-ink-foreground">
                   0752 228 593
                 </span>
               </a>
               <a href="tel:0752575616" className="group flex min-h-6 items-start gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                <span className="text-[14.5px] text-ink-muted transition-colors group-hover:text-white">
+                <span className="text-[14.5px] text-ink-muted transition-colors group-hover:text-ink-foreground">
                   0752 575 616
                 </span>
               </a>
@@ -83,7 +90,7 @@ const Footer = () => {
               </div>
               <a href="mailto:contact@awdauto.ro" className="group flex min-h-6 items-start gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                <span className="text-[14.5px] text-ink-muted transition-colors group-hover:text-white">
+                <span className="text-[14.5px] text-ink-muted transition-colors group-hover:text-ink-foreground">
                   contact@awdauto.ro
                 </span>
               </a>
@@ -99,38 +106,38 @@ const Footer = () => {
           <div>
             <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.17em] text-gold">Legal și Social</h3>
             <div className="mt-5 flex flex-col space-y-2.5">
-              <Link to="/termeni-conditii" className="text-[14.5px] text-ink-muted transition-colors hover:text-white">
+              <Link to="/termeni-conditii" className="text-[14.5px] text-ink-muted transition-colors hover:text-ink-foreground">
                 Termeni și Condiții
               </Link>
-              <Link to="/politica-confidentialitate" className="text-[14.5px] text-ink-muted transition-colors hover:text-white">
+              <Link to="/politica-confidentialitate" className="text-[14.5px] text-ink-muted transition-colors hover:text-ink-foreground">
                 Politica de Confidențialitate
               </Link>
               <a
                 href="https://anpc.ro/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[14.5px] leading-relaxed text-ink-muted transition-colors hover:text-white"
+                className="text-[14.5px] leading-relaxed text-ink-muted transition-colors hover:text-ink-foreground"
               >
                 Soluționarea litigiilor (ANPC)
               </a>
             </div>
             <div className="mt-5 flex gap-2.5">
-              <a
-                href="https://www.facebook.com/profile.php?id=100063581410840"
-                className="grid h-11 w-11 place-items-center rounded-lg border border-white/[0.09] bg-white/[0.03] text-steel transition-colors hover:border-gold/40 hover:text-gold"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook AWD Auto"
-              >
-                <Facebook className="h-4 w-4" />
-              </a>
-              <a
-                href="#"
-                className="grid h-11 w-11 place-items-center rounded-lg border border-white/[0.09] bg-white/[0.03] text-steel transition-colors hover:border-gold/40 hover:text-gold"
-                aria-label="Instagram AWD Auto"
-              >
-                <Instagram className="h-4 w-4" />
-              </a>
+              {SOCIAL_PROFILES.map((profile) => {
+                const Icon = SOCIAL_ICONS[profile.id]
+
+                return (
+                  <a
+                    key={profile.id}
+                    href={profile.href}
+                    className="grid h-11 w-11 place-items-center rounded-lg border border-white/[0.09] bg-white/[0.03] text-steel transition-colors hover:border-gold/40 hover:text-gold"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={profile.ariaLabel}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                )
+              })}
             </div>
           </div>
         </div>
@@ -144,12 +151,12 @@ const Footer = () => {
               href="https://prezentareauto.maximfrancesco.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-white transition-colors hover:text-gold"
+              className="font-medium text-ink-foreground transition-colors hover:text-gold"
             >
               Maxim Francesco
             </a>
             <span className="mx-1.5 text-steel/40">|</span>
-            <a href="tel:+40783117797" className="font-medium text-white transition-colors hover:text-gold">
+            <a href="tel:+40783117797" className="font-medium text-ink-foreground transition-colors hover:text-gold">
               +40783117797
             </a>
           </p>

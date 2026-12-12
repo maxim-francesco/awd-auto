@@ -46,7 +46,7 @@ const MobileBottomNav = () => {
               to={item.href}
               aria-current={active ? "page" : undefined}
               className={`flex min-h-[3.5rem] flex-1 flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-semibold leading-none transition-colors ${
-                active ? "text-gold-soft" : "text-white/70 hover:text-white"
+                active ? "text-gold-soft" : "text-ink-secondary hover:text-ink-foreground"
               }`}
             >
               <Icon className="h-5 w-5" strokeWidth={active ? 2.2 : 1.8} />

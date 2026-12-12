@@ -63,8 +63,10 @@ export default {
           DEFAULT: "#101215",
           deep: "#08090B",
           raised: "#16181C",
-          foreground: "#F4F4F6",
-          muted: "#A1A1AA",
+          // Warm off-white hierarchy for text on dark surfaces.
+          foreground: "#F2F0EB",
+          secondary: "#D6D4CF",
+          muted: "#B8B6B1",
           border: "rgba(255, 255, 255, 0.08)",
         },
         steel: "#858A91",
