@@ -78,16 +78,24 @@ const Index = () => {
           <div className="h-8 bg-gradient-to-b from-[#121418] to-background lg:hidden" />
         </div>
 
-        <Container className="relative z-10 order-1">
-          <div className="flex flex-col pt-10 lg:min-h-[520px] lg:justify-center lg:pt-0 xl:min-h-[560px]">
-            <AnimatedSection className="w-full pb-9 sm:pb-11 lg:w-[44%] lg:pb-0">
+        <Container className="relative z-10 order-1 w-full">
+          <div className="flex flex-col pt-10 lg:min-h-[480px] lg:justify-center lg:pt-0 xl:min-h-[490px]">
+            <AnimatedSection className="w-full pb-9 sm:pb-10 lg:w-[54%] lg:max-w-[640px] lg:pb-0">
               <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold-soft sm:text-xs">
-                Parc auto · Cluj-Napoca
+                PARC AUTO · CLUJ-NAPOCA
               </p>
-              <h1 className="mt-4 text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-ink-foreground sm:text-[2.125rem] lg:text-[2.25rem] xl:text-[2.5rem]">
-                Explorează oferta parcului nostru auto. Toate vehiculele sunt{" "}
-                <span className="text-gold-soft">verificate</span> și disponibile pentru test drive.
+              <h1 className="mt-4 text-[1.75rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-ink-foreground min-[390px]:text-[1.875rem] sm:text-[2rem] md:text-[2.375rem] lg:text-[2.5rem] xl:text-[3.375rem]">
+                <span className="block">Cumperi în siguranță.</span>{" "}
+                <span className="block">
+                  Conduci cu <span className="text-gold-soft">încredere.</span>
+                </span>
               </h1>
+              <p
+                data-testid="hero-description"
+                className="mt-5 max-w-[500px] text-balance text-base leading-[1.55] text-ink-secondary sm:text-[1.0625rem] lg:text-[1.125rem] xl:text-[1.25rem]"
+              >
+                Autoturisme verificate, cu istoric transparent, kilometraj garantat și garanție de până la 36 de luni.
+              </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
                   to="/masini-disponibile"
@@ -111,11 +119,11 @@ const Index = () => {
       <WeeklyDiscountsSection />
 
       {/* Latest inventory */}
-      <section className="bg-background py-16 text-foreground lg:py-24">
+      <section className="bg-background py-16 text-foreground lg:pb-24 lg:pt-20">
         <Container>
           <AnimatedSection className="mb-10 text-center lg:mb-12">
             <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-foreground sm:text-4xl">
-              Ultimele Noutăți în Stoc
+              Recent adăugate în stoc
             </h2>
           </AnimatedSection>
 
